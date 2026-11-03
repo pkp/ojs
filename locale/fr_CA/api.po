@@ -1,12 +1,12 @@
 # Marie-Hélène Vézina [UdeMontréal] <marie-helene.vezina@umontreal.ca>, 2022.
 # Pierre Lasou <pierre.lasou@bibl.ulaval.ca>, 2023.
-# Nicolas Dickner <dickner.nicolas@uqam.ca>, 2025.
+# Nicolas Dickner <dickner.nicolas@uqam.ca>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-10-15T14:05:03-07:00\n"
-"PO-Revision-Date: 2025-04-16 13:34+0000\n"
+"PO-Revision-Date: 2026-11-04 02:17+0000\n"
 "Last-Translator: Nicolas Dickner <dickner.nicolas@uqam.ca>\n"
 "Language-Team: French (Canada) <http://translate.pkp.sfu.ca/projects/ojs/api/"
 "fr_CA/>\n"
@@ -33,7 +33,7 @@ msgid "api.submissions.403.cantChangeContext"
 msgstr "Vous ne pouvez pas changer la revue d'une soumission."
 
 msgid "api.submissions.403.unpublishedIssues"
-msgstr "Vous n'êtes pas autorisé-e à faire afficher les numéros non publiés."
+msgstr "Vous n'avez pas l'autorisation d'afficher les numéros non publiés."
 
 msgid "api.contexts.403.requestedDisabledContexts"
 msgstr "Vous ne pouvez faire afficher que les revues qui ont été activées."
@@ -50,10 +50,10 @@ msgid "api.contexts.403.requiresContext"
 msgstr "Vous ne pouvez pas modifier cette revue à partir de l'API du site."
 
 msgid "api.contexts.403.notAllowedEdit"
-msgstr "Vous n'êtes pas autorisé-e à modifier cette revue."
+msgstr "Vous n'avez pas l'autorisation de modifier cette revue."
 
 msgid "api.contexts.403.notAllowedDelete"
-msgstr "Vous n'êtes pas autorisé-e à supprimer cette revue."
+msgstr "Vous n'avez pas l'autorisation de supprimer cette revue."
 
 msgid "api.contexts.404.contextNotFound"
 msgstr "La revue que vous avez demandée n'a pas été trouvée."
