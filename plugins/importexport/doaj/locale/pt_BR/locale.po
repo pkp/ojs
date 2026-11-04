@@ -1,10 +1,10 @@
-# Diego José Macêdo <diegojmacedo@gmail.com>, 2022.
+# Diego José Macêdo <diegojmacedo@gmail.com>, 2022, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-09-30T11:58:34-07:00\n"
-"PO-Revision-Date: 2022-10-19 20:01+0000\n"
+"PO-Revision-Date: 2026-11-05 02:56+0000\n"
 "Last-Translator: Diego José Macêdo <diegojmacedo@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <http://translate.pkp.sfu.ca/projects/ojs/"
 "importexport-doaj/pt_BR/>\n"
@@ -13,25 +13,25 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.13.1\n"
+"X-Generator: Weblate 4.18.2\n"
 
 msgid "plugins.importexport.doaj.displayName"
 msgstr "Exportação para DOAJ"
 
-#, fuzzy
 msgid "plugins.importexport.doaj.description"
 msgstr ""
-"Exportar revista para o DOAJ, incluindo dados da revista para inclusão."
+"Exportar metadados dos artigos para o Diretório de Revistas de Acesso Aberto "
+"(DOAJ)."
 
 msgid "plugins.importexport.doaj.export.contact"
 msgstr "Solicitar inclusão ao DOAJ"
 
-#, fuzzy
 msgid "plugins.importexport.doaj.registrationIntro"
 msgstr ""
-"Se você deseja registrar artigos a partir do OJS, insira sua chave API do "
-"DOAJ. Caso contrário, você poderá exportar para o formato XML do DOAJ, mas "
-"não poderá registrar seus artigos no DOAJ a partir do OJS."
+"Para registrar artigos diretamente no DOAJ a partir do OJS, informe sua "
+"chave de API do DOAJ. Sem uma chave de API, você ainda poderá exportar os "
+"artigos no formato XML do DOAJ, mas precisará submetê-los manualmente ao "
+"DOAJ."
 
 msgid "plugins.importexport.doaj.settings.form.apiKey"
 msgstr "Chave API do DOAJ"
