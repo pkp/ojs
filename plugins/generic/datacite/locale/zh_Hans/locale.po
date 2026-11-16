@@ -4,8 +4,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-04T08:59:13-08:00\n"
-"PO-Revision-Date: 2025-05-15 21:54+0000\n"
-"Last-Translator: wenshao521！ <wainixueer3334@gmail.com>\n"
+"PO-Revision-Date: 2026-11-16 10:43+0000\n"
+"Last-Translator: zhinanwu <zhinanwu@126.com>\n"
 "Language-Team: Chinese (Simplified) <http://translate.pkp.sfu.ca/projects/"
 "plugins/datacite/zh_Hans/>\n"
 "Language: zh_Hans\n"
@@ -54,9 +54,8 @@ msgstr ""
 "OJS 将自动将 DOI 存入 DataCite。 请注意，这可能需要在发布后用一小段时间来处理"
 "（这可能取决于您的 cronjob 配置）。 您可以检查所有未注册的DOI。"
 
-#, fuzzy
 msgid "plugins.importexport.datacite.settings.form.testMode.description"
-msgstr "使用 DataCite 测试前缀进行DOI注册。 请不要忘记在生产环境中删除此选项。"
+msgstr "使用DataCite测试前缀进行DOI注册。 请不要忘记在生产环境中删除此选项。"
 
 msgid "plugins.importexport.datacite.settings.form.testUsername"
 msgstr "测试用户名"
@@ -67,9 +66,8 @@ msgstr "测试密码"
 msgid "plugins.importexport.datacite.settings.form.testDOIPrefix"
 msgstr "测试 DOI 前缀"
 
-#, fuzzy
 msgid "plugins.importexport.datacite.settings.form.testDOIPrefixRequired"
-msgstr "当选择“使用测试前缀进行 DOI 注册”时，必须填写测试 DOI 前缀。"
+msgstr "当选择“使用测试前缀进行DOI 注册”时，必须填写测试 DOI 前缀。"
 
 msgid "plugins.importexport.datacite.senderTask.name"
 msgstr "DataCite 自动注册任务"
