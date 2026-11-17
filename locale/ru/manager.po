@@ -1,12 +1,13 @@
 # Pavel Pisklakov <ppv1979@mail.ru>, 2021, 2022, 2023.
 # Aleksandr Rakhmangulov <prtrans@gmail.com>, 2025.
+# Mahmut  VURAL <mahmut.vural@outlook.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:49:31+00:00\n"
-"PO-Revision-Date: 2025-06-21 23:39+0000\n"
-"Last-Translator: Aleksandr Rakhmangulov <prtrans@gmail.com>\n"
+"PO-Revision-Date: 2026-11-18 17:06+0000\n"
+"Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Russian <http://translate.pkp.sfu.ca/projects/ojs/manager/ru/>"
 "\n"
 "Language: ru\n"
@@ -2664,3 +2665,9 @@ msgstr ""
 
 msgid "emailTemplate.variable.issue.issueTableOfContents"
 msgstr "Содержание выпуска, как список всех связанных материалов."
+
+msgid "manager.setup.enableEnrollmentMasthead.description"
+msgstr ""
+"При желании выходные данные могут формироваться автоматически на основе "
+"назначений пользователей, включая даты начала и окончания. См. также "
+"Настройки > Журнал > Выходные данные."
