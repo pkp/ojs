@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-05-06 16:49+0000\n"
+"PO-Revision-Date: 2026-11-18 17:06+0000\n"
 "Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Kyrgyz <http://translate.pkp.sfu.ca/projects/ojs/invitation/"
 "ky/>\n"
@@ -19,11 +19,8 @@ msgstr ""
 msgid "acceptInvitation.accountDetails.stepLabel"
 msgstr "{$step} - OJS эсебин түзүү"
 
-#, fuzzy
 msgid "invitation.wizard.pageTitleDescription"
-msgstr ""
-"Сиз колдонуучуну OJSте роль алууга чакырып жатасыз жана журналдын титулдук "
-"барагында көрсөтүлөт"
+msgstr "Сиз колдонуучуну OJS'те роль алууга чакырып жатасыз"
 
 msgid "userInvitation.enterDetails.stepDescription"
 msgstr "Аларды OJSте роль алууга чакыра аласыз"
