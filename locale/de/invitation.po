@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-08-21 10:16+0000\n"
+"PO-Revision-Date: 2026-11-18 17:06+0000\n"
 "Last-Translator: Kristin Ameis <kristin.ameis@sub.uni-hamburg.de>\n"
 "Language-Team: German <http://translate.pkp.sfu.ca/projects/ojs/invitation/"
 "de/>\n"
@@ -26,11 +26,8 @@ msgstr "Details ansehen, um mit Ihrer neuen Rolle in OJS zu arbeiten"
 msgid "invitation.role.masthead"
 msgstr "Impressum der Zeitschrift"
 
-#, fuzzy
 msgid "invitation.wizard.pageTitleDescription"
-msgstr ""
-"Sie laden eine/n Benutzer/in dazu ein, eine Rolle in OJS anzunehmen, sowie "
-"im Impressum der Zeitschrift zu erscheinen"
+msgstr "Sie laden eine/n Benutzer/in dazu ein, eine Rolle in OJS anzunehmen"
 
 msgid "userInvitation.enterDetails.stepDescription"
 msgstr ""
