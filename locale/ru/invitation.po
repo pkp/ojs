@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-18 17:06+0000\n"
+"PO-Revision-Date: 2026-11-21 01:06+0000\n"
 "Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Russian <http://translate.pkp.sfu.ca/projects/ojs/invitation/"
 "ru/>\n"
@@ -65,8 +65,9 @@ msgstr "Вы можете пригласить их занять роль в OJS
 
 msgid "userInvitation.modal.message"
 msgstr ""
-"{$email} Пользователь успешно приглашен. На указанный адрес электронной "
-"почты отправлено письмо со ссылкой для принятия приглашения."
+"{$email} приглашен(а) на новую роль в OJS. Узнать о решении пользователя "
+"можно на странице «Пользователи и роли», в уведомлениях OJS и/или по "
+"электронной почте"
 
 msgid "userInvitation.searchUser.stepDescription"
 msgstr ""
