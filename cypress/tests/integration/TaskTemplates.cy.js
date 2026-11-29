@@ -157,6 +157,7 @@ describe('Tasks & Discussions Templates', function() {
 
 		clickModalSave();
 		waitForModalClose();
+		cy.focused().should('contain', 'Add template');
 
 		// Verify template exists and auto-add is enabled (from include checkbox)
 		cy.contains(editableTemplateName).should('exist');
