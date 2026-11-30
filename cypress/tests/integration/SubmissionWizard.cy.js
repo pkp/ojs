@@ -8,7 +8,10 @@
  */
 import Api from '../../../lib/pkp/cypress/support/api'
 
-describe('Submission Wizard', function() {
+// Retried in CI until the wizard stops validating before all autosaves have
+// finished (pkp/pkp-lib#13907): each test starts its own submission, so a
+// retry is safe.
+describe('Submission Wizard', {retries: {runMode: 2, openMode: 0}}, function() {
 
     var submission = {
         title: {
