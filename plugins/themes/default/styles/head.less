@@ -25,10 +25,16 @@
 	display: flex;
 	align-items: center;
 	min-height: @nav-menu-height;
-	height: auto;
+
+	@media (max-width: (@screen-desktop - 1)) {
+		.pkp_head_wrapper & {
+			padding-left: 0;
+		}
+	}
 
 	@media (min-width: @screen-desktop) {
-		height: auto;
+		display: block;
+		min-height: 0;
 	}
 }
 
@@ -39,7 +45,6 @@
 	margin-left: @nav-menu-height;
 	padding-left: @base;
 	text-align: left;
-	overflow: visible;
 	overflow-wrap: anywhere;
 	color: @text-bg-base;
 	font-family: @font-site-title;
@@ -56,6 +61,7 @@
 
 	.is_img {
 		display: inline-block;
+		vertical-align: top; // Avoid baseline gap below the logo
 		margin-top: @half;
 		margin-bottom: @half;
 		padding: 0;
@@ -74,6 +80,7 @@
 	}
 
 	.is_text {
+		display: inline-block;
 		font-family: @font-site-title;
 		font-size: @font-sml;
 		font-weight: @bold;
@@ -199,16 +206,13 @@
 	.pkp_site_name {
 		position: relative;
 		width: 100%;
-		left: auto;
-		right: auto;
 		margin-left: 0;
 		padding: 0;
-		white-space: normal;
 		font-size: 2em; // Prevents extra vertical space after logos
 		background: transparent;
-		overflow: visible;
 
 		.is_text {
+			display: inline;
 			font-family: @font-site-title;
 			font-size: @font-header;
 			line-height: @line-header;
