@@ -527,12 +527,10 @@ describe('Data suite: Amwandenga', function() {
 		cy.get('button').contains('Save').click();
 		cy.get('[role="status"]').contains('Saved');
 
-		// Publish version
-		cy.get('button').contains('Publish').click();
-		cy.wait(1000);
-		cy.get('[data-cy="active-modal"]').find('select[name="issueId"]').select('Vol. 1 No. 2 (2014)');
-		cy.get('[data-cy="active-modal"] button:Contains("Confirm")').click();
-		cy.wait(1000);
+		// Publish version. Reload so the page has the saved version: it now has its
+		// stage and issue, so Publish goes straight to the confirmation.
+		cy.reload();
+		cy.get('[data-cy="active-modal"] button').contains('Publish').click();
 		cy.contains('All publication requirements have been met.');
 		cy.get('.pkpWorkflow__publishModal button').contains('Publish').click();
 		cy.logout();
