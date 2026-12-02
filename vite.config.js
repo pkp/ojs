@@ -75,6 +75,25 @@ export default defineConfig(({mode}) => {
 						src: 'node_modules/@mathjax/mathjax-newcm-font/svg/dynamic/*.js',
 						dest: 'js/build/mathjax-fonts/mathjax-newcm-font/svg/dynamic',
 					},
+					// The body text editor fetches the citation processor, and the
+					// citation style and locales in use, on demand (see
+					// citationStyleLoader). citeproc-js is published as CommonJS
+					// only, so it is wrapped into a module the browser can import.
+					{
+						src: 'node_modules/citeproc/citeproc_commonjs.js',
+						dest: 'js/build/citeproc',
+						rename: 'citeproc.js',
+						transform: (source) =>
+							`const module = {exports: {}};\n${source}\nexport default module.exports;\n`,
+					},
+					{
+						src: 'lib/ui-library/src/components/BodyTextEditor/csl/styles/*',
+						dest: 'js/build/citation-styles',
+					},
+					{
+						src: 'lib/ui-library/src/components/BodyTextEditor/csl/locales/*',
+						dest: 'js/build/citation-locales',
+					},
 				],
 			}),
 		],
