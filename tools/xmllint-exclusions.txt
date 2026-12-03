@@ -6,6 +6,7 @@
 ./lib/pkp/tests/phpunit.xml
 ./lib/ui-library/node_modules
 ./lib/ui-library/src/components/BodyTextEditor/csl
+./js/build/citation-locales
 ./node_modules
 ./phpdoc.dist.xml
 ./plugins/generic/citationStyleLanguage/lib/vendor
