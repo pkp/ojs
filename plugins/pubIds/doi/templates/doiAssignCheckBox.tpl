@@ -10,7 +10,7 @@
  *}
 
 {capture assign=translatedObjectType}{translate key="plugins.pubIds.doi.editor.doiObjectType"|cat:$pubObjectType}{/capture}
-{capture assign=assignCheckboxLabel}{translate key="plugins.pubIds.doi.editor.assignDoi" pubId=$pubId pubObjectType=$translatedObjectType}{/capture}
+{capture assign=assignCheckboxLabel}{translate key="plugins.pubIds.doi.editor.assignDoi" pubId=$pubId|escape pubObjectType=$translatedObjectType}{/capture}
 {fbvFormSection list=true}
 	{fbvElement type="checkbox" id="assignDoi" checked="true" value="1" label=$assignCheckboxLabel translate=false disabled=$disabled}
 {/fbvFormSection}
