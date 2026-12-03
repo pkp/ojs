@@ -457,7 +457,7 @@ class DOIPubIdPlugin extends PubIdPlugin {
 		// Use a simplified view when only assigning to the publication
 		} else if (!$galleyDoiEnabled) {
 			if ($form->publication->getData('pub-id::doi')) {
-				$msg = __('plugins.pubIds.doi.editor.preview.publication', ['doi' => $form->publication->getData('pub-id::doi')]);
+				$msg = __('plugins.pubIds.doi.editor.preview.publication', ['doi' => htmlspecialchars($form->publication->getData('pub-id::doi'))]);
 			} else {
 				$msg = '<div class="pkpNotification pkpNotification--warning">' . $warningIconHtml . __('plugins.pubIds.doi.editor.preview.publication.none') . '</div>';
 			}
@@ -472,7 +472,7 @@ class DOIPubIdPlugin extends PubIdPlugin {
 			$doiTableRows = [];
 			if ($publicationDoiEnabled) {
 				if ($form->publication->getData('pub-id::doi')) {
-					$doiTableRows[] = [$form->publication->getData('pub-id::doi'), 'Publication'];
+					$doiTableRows[] = [htmlspecialchars($form->publication->getData('pub-id::doi')), 'Publication'];
 				} else {
 					$doiTableRows[] = [$warningIconHtml . __('submission.status.unassigned'), 'Publication'];
 				}
@@ -480,9 +480,9 @@ class DOIPubIdPlugin extends PubIdPlugin {
 			if ($galleyDoiEnabled) {
 				foreach ((array) $form->publication->getData('galleys') as $galley) {
 					if ($galley->getStoredPubId('doi')) {
-						$doiTableRows[] = [$galley->getStoredPubId('doi'), __('plugins.pubIds.doi.editor.preview.galleys', ['galleyLabel' => $galley->getGalleyLabel()])];
+						$doiTableRows[] = [htmlspecialchars($galley->getStoredPubId('doi')), __('plugins.pubIds.doi.editor.preview.galleys', ['galleyLabel' => htmlspecialchars($galley->getGalleyLabel())])];
 					} else {
-						$doiTableRows[] = [$warningIconHtml . __('submission.status.unassigned'),__('plugins.pubIds.doi.editor.preview.galleys', ['galleyLabel' => $galley->getGalleyLabel()])];
+						$doiTableRows[] = [$warningIconHtml . __('submission.status.unassigned'),__('plugins.pubIds.doi.editor.preview.galleys', ['galleyLabel' => htmlspecialchars($galley->getGalleyLabel())])];
 					}
 				}
 			}
