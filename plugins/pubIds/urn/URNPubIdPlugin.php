@@ -417,7 +417,7 @@ class URNPubIdPlugin extends PubIdPlugin
         // Use a simplified view when only assigning to the publication
         } elseif (!$galleyUrnEnabled) {
             if ($form->publication->getData('pub-id::other::urn')) {
-                $msg = __('plugins.pubIds.urn.editor.preview.publication', ['urn' => $form->publication->getData('pub-id::other::urn')]);
+                $msg = __('plugins.pubIds.urn.editor.preview.publication', ['urn' => htmlspecialchars($form->publication->getData('pub-id::other::urn'))]);
             } else {
                 $msg = '<div class="pkpNotification pkpNotification--warning">' . $warningIconHtml . __('plugins.pubIds.urn.editor.preview.publication.none') . '</div>';
             }
@@ -432,7 +432,7 @@ class URNPubIdPlugin extends PubIdPlugin
             $urnTableRows = [];
             if ($publicationUrnEnabled) {
                 if ($form->publication->getData('pub-id::other::urn')) {
-                    $urnTableRows[] = [$form->publication->getData('pub-id::other::urn'), 'Publication'];
+                    $urnTableRows[] = [htmlspecialchars($form->publication->getData('pub-id::other::urn')), 'Publication'];
                 } else {
                     $urnTableRows[] = [$warningIconHtml . __('submission.status.unassigned'), 'Publication'];
                 }
@@ -440,9 +440,9 @@ class URNPubIdPlugin extends PubIdPlugin
             if ($galleyUrnEnabled) {
                 foreach ($form->publication->getData('galleys') as $galley) {
                     if ($galley->getStoredPubId('other::urn')) {
-                        $urnTableRows[] = [$galley->getStoredPubId('other::urn'), __('plugins.pubIds.urn.editor.preview.galleys', ['galleyLabel' => $galley->getGalleyLabel()])];
+                        $urnTableRows[] = [htmlspecialchars($galley->getStoredPubId('other::urn')), __('plugins.pubIds.urn.editor.preview.galleys', ['galleyLabel' => htmlspecialchars($galley->getGalleyLabel())])];
                     } else {
-                        $urnTableRows[] = [$warningIconHtml . __('submission.status.unassigned'),__('plugins.pubIds.urn.editor.preview.galleys', ['galleyLabel' => $galley->getGalleyLabel()])];
+                        $urnTableRows[] = [$warningIconHtml . __('submission.status.unassigned'),__('plugins.pubIds.urn.editor.preview.galleys', ['galleyLabel' => htmlspecialchars($galley->getGalleyLabel())])];
                     }
                 }
             }
