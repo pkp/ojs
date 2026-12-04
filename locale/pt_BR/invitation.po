@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-05-13 21:39+0000\n"
+"PO-Revision-Date: 2026-11-05 02:56+0000\n"
 "Last-Translator: Diego José Macêdo <diegojmacedo@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <http://translate.pkp.sfu.ca/projects/ojs/"
 "invitation/pt_BR/>\n"
@@ -44,7 +44,7 @@ msgstr ""
 msgid "userInvitation.sendMail.stepDescription"
 msgstr ""
 "Envie um e-mail ao usuário para informá-lo sobre o convite, os próximos "
-"passos, as políticas de GDPR da revista e a verificação do ORCID"
+"passos, as políticas de LGPD da revista e a verificação do ORCID"
 
 msgid "acceptInvitation.accountDetails.stepDescription"
 msgstr ""
@@ -56,9 +56,10 @@ msgstr "Revise os detalhes para iniciar seus novos papeis no OJS"
 
 msgid "acceptInvitation.modal.message"
 msgstr ""
-"Parabéns pela sua novo papel no OJS! Agora você pode ter acesso a novas "
-"opções. Se precisar de ajuda para entender o sistema, clique no botão “Ajuda”"
-" disponível em todo o sistema para obter orientações."
+"Parabéns pelo seu novo papel no OJS! Agora você poderá ter acesso a novas "
+"opções. Se precisar de ajuda para compreender o funcionamento do sistema, "
+"clique no botão “Ajuda”, disponível em diferentes áreas do sistema, para "
+"obter orientações."
 
 #, fuzzy
 msgid "acceptInvitation.verifyOrcid.stepDescription"
@@ -67,11 +68,8 @@ msgstr ""
 "pular agora, poderá verificar seu iD ORCID posteriormente na seção de perfil "
 "do OJS"
 
-#, fuzzy
 msgid "invitation.wizard.pageTitleDescription"
-msgstr ""
-"Você está convidando um usuário para assumir um papel no OJS, além de "
-"aparecer no expediente da revista"
+msgstr "Você está convidando um usuário para assumir um papel no OJS"
 
 msgid "invitation.role.masthead"
 msgstr "Expediente da Revista"

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-10-21 10:59+0000\n"
-"Last-Translator: Potatuev Dmitriy <sfedu08@yandex.ru>\n"
+"PO-Revision-Date: 2026-11-21 01:06+0000\n"
+"Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Russian <http://translate.pkp.sfu.ca/projects/ojs/invitation/"
 "ru/>\n"
 "Language: ru\n"
@@ -22,9 +22,7 @@ msgid "acceptInvitation.accountDetails.stepName"
 msgstr "Создание учетной записи OJS"
 
 msgid "invitation.wizard.pageTitleDescription"
-msgstr ""
-"Вы приглашаете пользователя на роль в OJS с отображением в выходных данных "
-"журнала"
+msgstr "Вы приглашаете пользователя на роль в OJS"
 
 msgid "acceptInvitation.verifyOrcid.stepDescription"
 msgstr ""
@@ -67,8 +65,9 @@ msgstr "Вы можете пригласить их занять роль в OJS
 
 msgid "userInvitation.modal.message"
 msgstr ""
-"{$email} Пользователь успешно приглашен. На указанный адрес электронной "
-"почты отправлено письмо со ссылкой для принятия приглашения."
+"{$email} приглашен(а) на новую роль в OJS. Узнать о решении пользователя "
+"можно на странице «Пользователи и роли», в уведомлениях OJS и/или по "
+"электронной почте"
 
 msgid "userInvitation.searchUser.stepDescription"
 msgstr ""

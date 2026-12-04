@@ -1,7 +1,7 @@
-# Osman Durmaz <osmandurmaz@hotmail.de>, 2023.
+# Osman Durmaz <osmandurmaz@hotmail.de>, 2023, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2023-06-03 08:24+0000\n"
+"PO-Revision-Date: 2026-11-14 15:48+0000\n"
 "Last-Translator: Osman Durmaz <osmandurmaz@hotmail.de>\n"
 "Language-Team: Azerbaijani <http://translate.pkp.sfu.ca/projects/ojs/manager/"
 "az/>\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.13.1\n"
+"X-Generator: Weblate 4.18.2\n"
 
 msgid "manager.distribution.access"
 msgstr "Giriş"
@@ -273,7 +273,7 @@ msgid "manager.sections.editors"
 msgstr "Bölmə redaktorları"
 
 msgid "manager.sections.form.abbrevRequired"
-msgstr "Bölmə üçün qısaldılmış bir başlıq məcburidir."
+msgstr "Bölmə üçün qısaldılmış bir başlıq məcburidir"
 
 msgid "manager.sections.identifyType"
 msgstr ""
@@ -1270,10 +1270,10 @@ msgstr ""
 
 msgid "manager.payment.authorFeesDescription"
 msgstr ""
-"Müəllif ödənişlərini aktivlədirmək üçün ödəniş miqdarını aşağıya daxil edin"
+"Müəllif ödənişlərini aktivlədirmək üçün ödəniş miqdarını aşağıya daxil edin."
 
 msgid "manager.payment.generalFeesDescription"
-msgstr "Dərnək üzvlüyü, Jurnal Haqqında səhifəsində Politikalar altındadır"
+msgstr "Dərnək üzvlüyü, Jurnal Haqqında səhifəsində Politikalar altındadır."
 
 msgid "manager.payment.currencymessage"
 msgstr ""
@@ -1284,7 +1284,7 @@ msgstr ""
 msgid "manager.payment.options.acceptSubscriptionPayments"
 msgstr ""
 "Bu, abunələr üçün ödənişləri aktivləşdirir. Növlər, dəyər, müddət və "
-"abunəliklər Jurnal (Abunəlik) idarəçisi tərəfindən idarə edilir"
+"abunəliklər Jurnal (Abunəlik) idarəçisi tərəfindən idarə edilir."
 
 msgid "manager.payment.options.enablePayments"
 msgstr ""
@@ -1320,10 +1320,10 @@ msgstr ""
 "sinxronlaşdırar."
 
 msgid "manager.sections.hideTocAuthor"
-msgstr "Bu bölmədə, nömrənin mündəricat cədvəlində müəllif adlarını göstərmə"
+msgstr "Bu bölmədə, nömrənin mündəricat cədvəlində müəllif adlarını göstərmə."
 
 msgid "manager.sections.noneCreated"
-msgstr "Heç bir bölmə yaradılmadı"
+msgstr "Heç bir bölmə yaradılmadı."
 
 msgid "manager.setup.homepageContentDescription"
 msgstr ""
@@ -1345,10 +1345,10 @@ msgstr ""
 "tarixi və nəşr heyətinə istiqamətlənmiş məlumatlar verilir."
 
 msgid "manager.setup.details.description"
-msgstr "Jurnalın adı, ISSN, əlaqə, sponsorlar və axtarış motorları"
+msgstr "Jurnalın adı, ISSN, əlaqə, sponsorlar və axtarış motorları."
 
 msgid "manager.setup.displayCurrentIssue"
-msgstr "Son nömrənin mündəricat bölməsini əlavə edin (varsa)"
+msgstr "Son nömrənin mündəricat bölməsini əlavə edin (varsa)."
 
 msgid "manager.setup.emailSignature.description"
 msgstr ""
@@ -1402,7 +1402,7 @@ msgstr ""
 
 msgid "manager.setup.journalThumbnail.description"
 msgstr ""
-"Jurnal siyahısında istifadə edilə bilən kiçik loqo və ya Jurnalın təmsili"
+"Jurnal siyahısında istifadə edilə bilən kiçik loqo və ya Jurnalın təmsili."
 
 msgid "manager.setup.clockssEnable"
 msgstr ""
@@ -1416,10 +1416,10 @@ msgstr ""
 "və son oxuma."
 
 msgid "manager.setup.noImageFileUploaded"
-msgstr "Şəkil faylı yüklənmədi"
+msgstr "Şəkil faylı yüklənmədi."
 
 msgid "manager.setup.noStyleSheetUploaded"
-msgstr "Formatlama stili yüklənmədi"
+msgstr "Formatlama stili yüklənmədi."
 
 msgid "manager.setup.notifications.submissionAckDisabled"
 msgstr ""
@@ -1463,7 +1463,7 @@ msgstr ""
 msgid "manager.setup.reviewOptions.reviewerAccessKeysEnabled.label"
 msgstr ""
 "rəyçilərə göndərilən dəvət emailinə təhlükəsiz bir şəkildə giriş linki əlavə "
-"edin"
+"edin."
 
 msgid "manager.setup.submissions.description"
 msgstr "Müəllif bələdçiləri, müəllif hüququ və indeksləmə (qeydiyyat daxil)"
@@ -1492,7 +1492,7 @@ msgstr ""
 "etiketlənə bilər."
 
 msgid "manager.statistics.statistics.makePublic"
-msgstr "Jurnal haqqında qismində oxucuların görməsini istədiklərinizi seçin"
+msgstr "Jurnal haqqında qismində oxucuların görməsini istədiklərinizi seçin."
 
 msgid "manager.statistics.statistics.note"
 msgstr ""
@@ -1505,7 +1505,7 @@ msgstr ""
 "bölmələrini seçin."
 
 msgid "manager.subscriptionPolicies.enableSubscriptionExpiryReminderBeforeMonthsValid"
-msgstr "Zəhmət olmasa verilən təsdiq qutusunu istifadə edin"
+msgstr "Zəhmət olmasa verilən təsdiq qutusunu istifadə edin."
 
 msgid "manager.subscriptionPolicies.expiryFullDescription"
 msgstr ""
@@ -1515,12 +1515,12 @@ msgstr ""
 msgid "manager.subscriptionPolicies.expiryReminderAfterWeeks"
 msgstr ""
 "Abunəlik müddətlərinin başa çatmasından sonra abunələri email ilə "
-"məlumatlandırın"
+"məlumatlandırın."
 
 msgid "manager.subscriptionPolicies.enableSubscriptionOnlinePaymentNotificationPurchaseIndividual"
 msgstr ""
 "Bir fərdi abunənin onlayn abunəlik alması halında Abunə İdarəsini "
-"məlumatlandırın"
+"məlumatlandırın."
 
 msgid "manager.subscriptionPolicies.enableSubscriptionOnlinePaymentNotificationPurchaseInstitutional"
 msgstr ""
@@ -1545,7 +1545,7 @@ msgid "manager.subscriptions.form.typeIdValid"
 msgstr "Zəhmət olmasa etibarlı bir abunəlik növü seçin."
 
 msgid "manager.subscriptions.form.institutionIdValid"
-msgstr "Zəhmət olmasa keçərli bir qurum seçin"
+msgstr "Zəhmət olmasa keçərli bir qurum seçin."
 
 msgid "manager.subscriptions.form.membershipRequired"
 msgstr "Seçilmiş abunəlik növləri üzvlük məlumatı tələb edir."
@@ -1703,66 +1703,53 @@ msgstr "Abunəliyin müddəti tezliklə başa çatır"
 msgid "mailable.subscriptionExpired.name"
 msgstr "Abunə müddəti bitdi"
 
-#, fuzzy
 msgid "mailable.subscriptionExpiredLast.name"
-msgstr "Abunəliyin son müddəti bitdi"
+msgstr "Abunəliyin bitməsi barədə son bildiriş"
 
-#, fuzzy
 msgid "mailable.subscriptionPurchaseInstitutional.name"
-msgstr "İnstitusional Abunə alın"
+msgstr "Qurum abunəliyinin alınması"
 
-#, fuzzy
 msgid "mailable.subscriptionRenewIndividual.name"
-msgstr "Fərdi abunəliyinizi yeniləyin"
+msgstr "Fərdi abunəliyin yenilənməsi"
 
-#, fuzzy
 msgid "mailable.subscriptionRenewInstitutional.name"
-msgstr "İnstitusional abunəliyi bərpa edin"
+msgstr "Qurum abunəliyinin yenilənməsi"
 
-#, fuzzy
 msgid "mailable.openAccessNotify.name"
-msgstr "İctimai giriş bildirişi"
+msgstr "Açıq giriş bildirişi"
 
-#, fuzzy
 msgid "mailable.openAccessNotify.description"
 msgstr ""
-"Bu e-poçt, problem açıq giriş üçün əlçatan olduqda e-poçt bildirişi tələb "
-"edən qeydiyyatdan keçmiş oxuculara göndərilir."
+"Bu e-poçt jurnalın nömrəsi açıq girişə keçdikdə bildiriş almaq istəyən "
+"qeydiyyatdan keçmiş oxuculara göndərilir."
 
-#, fuzzy
 msgid "mailable.issuePublishNotify.name"
-msgstr "Nəşr olunmuş buraxılış bildirişi"
+msgstr "Yeni nömrənin dərc edilməsi barədə bildiriş"
 
-#, fuzzy
 msgid "manager.manageEmails.description"
-msgstr "Bu jurnaldan e-poçtla göndərilən mesajları redaktə edin."
+msgstr "Bu jurnaldan göndərilən e-poçt mətnlərini redaktə edin."
 
-#, fuzzy
 msgid "mailable.layoutComplete.name"
-msgstr "Qalereyalar tamamlandı"
+msgstr "Nəşr maketləri hazırdır"
 
-#, fuzzy
 msgid "mailable.publicationVersionNotify.name"
 msgstr "Yeni versiya yaradıldı"
 
-#, fuzzy
 msgid "mailable.publicationVersionNotify.description"
 msgstr ""
-"Bu e-poçt, göndərilən materialın yeni bir versiyasının yaradılması barədə "
-"təyin olunmuş redaktorları avtomatik olaraq xəbərdar edir."
+"Təqdimatın yeni versiyası yaradıldıqda bu e-poçt təyin olunmuş redaktorlara "
+"avtomatik bildiriş göndərir."
 
-#, fuzzy
 msgid "mailable.paymentRequest.name"
-msgstr "Ödəniş tələbi"
+msgstr "Ödəniş sorğusu"
 
-#, fuzzy
 msgid "mailable.paymentRequest.description"
 msgstr ""
-"Bu avtomatik e-poçt müəllifə ərizəsi qəbul edildikdə nəşr haqqını ödəmək "
-"tələbi ilə göndərilir."
+"Təqdimat qəbul edildikdə nəşr haqqının ödənilməsini istəmək üçün müəllifə "
+"avtomatik e-poçt göndərilir."
 
 msgid "manager.languages.primaryLocaleInstructions"
-msgstr "Bu jurnal saytı üçün defolt dil olacaq"
+msgstr "Bu jurnal saytı üçün defolt dil olacaq."
 
 msgid "manager.people.mergeUsers.from.description"
 msgstr ""
@@ -1811,16 +1798,16 @@ msgstr ""
 "olduğundan əmin olun."
 
 msgid "manager.sections.form.reviewFormId"
-msgstr "Zəhmət olmasa etibarlı bir dəyərləndirmə formu seçdiyinizdən əmin olun"
+msgstr "Zəhmət olmasa etibarlı bir dəyərləndirmə formu seçdiyinizdən əmin olun."
 
 msgid "manager.sections.form.titleRequired"
 msgstr "Bölmə üçün başlıq məcburidir."
 
 msgid "manager.sections.hideTocTitle"
-msgstr "Bu bölmənin başlığını nömrənin mündəricat cədvəlində göstərmə"
+msgstr "Bu bölmənin başlığını nömrənin mündəricat cədvəlində göstərmə."
 
 msgid "manager.setup.announcementsIntroduction.description"
-msgstr "Elan səhifəsində göstəriləcək əlavə məlumat daxil edin"
+msgstr "Elan səhifəsində göstəriləcək əlavə məlumat daxil edin."
 
 msgid "manager.setup.competingInterests.requireReviewers"
 msgstr ""
@@ -1830,7 +1817,7 @@ msgstr ""
 msgid "manager.setup.disableUserRegistration"
 msgstr ""
 "Jurnal İdarəçisi bütün istifadəçiləri, redaktor və ya bölmə redaktorları "
-"sadəcə rəyçiləri yadda saxlaya bilər"
+"sadəcə rəyçiləri yadda saxlaya bilər."
 
 msgid "manager.setup.disciplineDescription"
 msgstr ""
@@ -1838,14 +1825,14 @@ msgstr ""
 "çalışmalarını akademik sahələrə görə göndərsələr, bu mümkündür."
 
 msgid "manager.setup.emailBounceAddress.description"
-msgstr "Təslim edilməyən emaillər bu adresə bir xəta mesajı kimi göndərilər"
+msgstr "Təslim edilməyən emaillər bu adresə bir xəta mesajı kimi göndərilər."
 
 msgid "manager.setup.emailBounceAddress.disabled"
 msgstr ""
-"<strong>Not:</strong> Bu seçimi aktivləşdirmək üçün ADS konfiqurasiya "
-"faylında <code>allow_envelope_sender</code> seçimi aktiv olmalıdır. Bu "
-"funksiyanın istifadə edilə bilməsi üçün server (bütün serverlərdə işləməyə "
-"bilər) tənzimlərində də dəyişiklik edilməsi lazımdır."
+"Çatdırılmayan e-poçtların geri qaytarma ünvanına göndərilməsi üçün sayt "
+"administratoru saytın konfiqurasiya faylında <code>allow_envelope_sender</"
+"code> seçimini aktivləşdirməlidir. OJS sənədlərində göstərildiyi kimi, "
+"serverin konfiqurasiyasını dəyişmək lazım ola bilər."
 
 msgid "manager.setup.numAnnouncementsHomepage.description"
 msgstr ""
@@ -1858,7 +1845,7 @@ msgstr "Ziyarətçilər jurnalda istifadəçi olaraq qeydiyyatdan keçə bilər.
 msgid "manager.setup.focusAndScope.description"
 msgstr ""
 "Müəlliflər, oxucular və kitabxanaçılara jurnalın nəşr edəcəyi və digər "
-"elementləri açıqlayın"
+"elementləri açıqlayın."
 
 msgid "manager.setup.forAuthorsToIndexTheirWorkDescription"
 msgstr ""
@@ -1876,19 +1863,19 @@ msgid "manager.setup.form.issnInvalid"
 msgstr "Göstərilən ISSN etibarlı deyil."
 
 msgid "manager.setup.form.contactEmailRequired"
-msgstr "Əsas əlaqə email adresi tələb olunur"
+msgstr "Əsas əlaqə email adresi tələb olunur."
 
 msgid "manager.setup.form.contactNameRequired"
-msgstr "Əsas əlaqə adı tələb olunur"
+msgstr "Əsas əlaqə adı tələb olunur."
 
 msgid "manager.setup.form.journalInitialsRequired"
-msgstr "Jurnalın baş hərfləri tələb olunur"
+msgstr "Jurnalın baş hərfləri tələb olunur."
 
 msgid "manager.setup.form.journalTitleRequired"
-msgstr "Jurnal adı tələb olunur"
+msgstr "Jurnal adı tələb olunur."
 
 msgid "manager.setup.form.numReviewersPerSubmission"
-msgstr "Məqalə başına təyin ediləcək rəyçi sayı tələb olunur"
+msgstr "Məqalə başına təyin ediləcək rəyçi sayı tələb olunur."
 
 msgid "manager.setup.itemsPerPage.description"
 msgstr ""
@@ -1914,7 +1901,7 @@ msgstr ""
 msgid "manager.setup.selectCountry"
 msgstr ""
 "Bu Jurnalın olduğu ölkəni və ya Jurnal ya da naşirin email adresinin olduğu "
-"ölkəni seçin"
+"ölkəni seçin."
 
 msgid "manager.setup.journalSetupUpdated"
 msgstr "Jurnalın konfiqurasiya tənzimləri yeniləndi."
@@ -1922,7 +1909,7 @@ msgstr "Jurnalın konfiqurasiya tənzimləri yeniləndi."
 msgid "manager.setup.journalStyleSheetInvalid"
 msgstr ""
 "Formatlandırma səhifəsi üçün etibarsız fayl formatı. Dəstəklərən fayl "
-"formatı .css dir"
+"formatı .css dir."
 
 msgid "manager.setup.plnDescription"
 msgstr ""
@@ -1950,16 +1937,11 @@ msgstr ""
 
 msgid "manager.setup.lockssRegister"
 msgstr ""
-"Jurnalın qeydiyyatda olduğu və saxlandığı 6-10 kitabxana tərif edin. "
-"Məsələn, redaktor və ya nəşriyyat heyəti üzvləri LOCKSS‚Äôde yer alan "
-"təşkilatlara müraciət edin. Jurnalın qeytiyyatlı olduğu və gizləndiyi 6-10 "
-"kitabxana müəyyən edin. Məsələn, redaktor və ya redaksiya heyəti üzvləri "
-"LOCKSS-da olan quruluşlara müraciət edin. <a href=\"http://lockss.org/lockss/"
-"Libraries\" target=\"_blank\">İştirak edən kitabxanaları buradan görə "
-"bilərsiniz</a>. (i) Müraciət edərkən <a href=\"{$lockssExistingArchiveUrl}\" "
-"target=\"_blank\">LOCKSS-da vəzifəli kitabxanalar</a> və ya (ii) <a href=\""
-"{$lockssNewArchiveUrl}\" target=\"_blank\">LOCKSS-da hələki yer almayan "
-"kitabxanalar</a> və hazır dəvət yazıları üçün klikləyin."
+"Jurnalı qeydiyyatdan keçirib arxiv nüsxəsini saxlayacaq 6–10 kitabxana "
+"müəyyən edin. Məsələn, redaktorların və ya redaksiya heyəti üzvlərinin "
+"çalışdığı qurumlara və ya artıq LOCKSS-da iştirak edən qurumlara müraciət "
+"edin. <a href=\"https://www.lockss.org/join-lockss/partner-communities\" "
+"target=\"_blank\">LOCKSS icması</a> ilə tanış olun."
 
 msgid "manager.setup.clockssRegister"
 msgstr ""
@@ -1972,7 +1954,7 @@ msgstr ""
 "format səhifəsi."
 
 msgid "manager.setup.navigationBarDescription"
-msgstr "Yönləndirmə çubuğuna element əlavə edin və ya çıxarın"
+msgstr "Yönləndirmə çubuğuna element əlavə edin və ya çıxarın."
 
 msgid "manager.setup.proofingInstructionsDescription"
 msgstr ""
@@ -2050,10 +2032,10 @@ msgstr ""
 "qədər nəşr edilən məzmuna girişini saxlayın."
 
 msgid "manager.subscriptionPolicies.expiryReminderBeforeMonths"
-msgstr "Abunəlik müddəti başa çatmazdan əvvəl email ilə məlumatlandırın"
+msgstr "Abunəlik müddəti başa çatmazdan əvvəl email ilə məlumatlandırın."
 
 msgid "manager.subscriptionPolicies.expiryReminderBeforeWeeks"
-msgstr "Abunəlik müddəti başa çatmazdan əvvəl email ilə məlumatlandırın"
+msgstr "Abunəlik müddəti başa çatmazdan əvvəl email ilə məlumatlandırın."
 
 msgid "manager.subscriptionPolicies.expiryRemindersDescription"
 msgstr ""
@@ -2077,27 +2059,27 @@ msgstr ""
 msgid "manager.subscriptionPolicies.numMonthsAfterSubscriptionExpiryReminderValid"
 msgstr ""
 "Zəhmət olmasa abunəlik bitdiyində neçə ay sonra xəbər vermək istədiyinizi "
-"qeyd edin"
+"qeyd edin."
 
 msgid "manager.subscriptionPolicies.numMonthsBeforeSubscriptionExpiryReminderValid"
 msgstr ""
 "Zəhmət olmasa abunəlik bitdiyində neçə ay əvvəl xəbər vermək istədiyinizi "
-"qeyd edin"
+"qeyd edin."
 
 msgid "manager.subscriptionPolicies.numWeeksAfterSubscriptionExpiryReminderValid"
 msgstr ""
 "Zəhmət olmasa abunəlik bitdiyində neçə həftə sonra xəbər vermək istədiyinizi "
-"qeyd edin"
+"qeyd edin."
 
 msgid "manager.subscriptionPolicies.numWeeksBeforeSubscriptionExpiryReminderValid"
 msgstr ""
 "Zəhmət olmasa abunəlik bitdiyində neçə həftə əvvəl xəbər vermək istədiyinizi "
-"qeyd edin"
+"qeyd edin."
 
 msgid "manager.subscriptionPolicies.openAccessNotificationDescription"
 msgstr ""
 "Qeydiyyatlı oxucuların, açıq giriş açıldığı zaman email ilə Jurnal məzmununu "
-"almalarına icazə verin"
+"almalarına icazə verin."
 
 msgid "manager.subscriptionPolicies.enableSubscriptionOnlinePaymentNotificationRenewIndividual"
 msgstr ""
@@ -2171,7 +2153,7 @@ msgstr ""
 "etməyin."
 
 msgid "manager.subscriptions.form.dateEndValid"
-msgstr "Zəhmət olmasa etibarlı bir abunəlik bitmə tarixi seçin"
+msgstr "Zəhmət olmasa etibarlı bir abunəlik bitmə tarixi seçin."
 
 msgid "manager.subscriptions.form.userProfileInstructions"
 msgstr ""
@@ -2532,46 +2514,69 @@ msgstr ""
 "ID-si üçün \"%a\", OJS dizayn tablası ID-si üçün %g, OJS fayl ID-si üçün %f, "
 "səhifə nömrəsi üçün %p ve \"Xüsusi tərifedici\" üçün %x  istifadə edin. "
 
-#, fuzzy
 msgid "mailable.subscriptionPurchaseIndividual.name"
-msgstr "Fərdi abunə alın"
+msgstr "Fərdi abunəliyin alınması"
 
-#, fuzzy
 msgid "mailable.subscriptionPurchaseIndividual.description"
 msgstr ""
-"Bu e-poçt abunə menecerinə fərdi abunəliyin onlayn satın alındığını "
-"bildirir. Abunə haqqında qısa məlumat və satın alınan abunəliyə tez daxil "
-"olmaq üçün bir keçid var."
+"Bu e-poçt abunəlik menecerinə fərdi abunəliyin onlayn alındığını bildirir. E-"
+"poçtda abunəlik haqqında qısa məlumat və alınmış abunəliyə birbaşa keçid "
+"verilir."
 
-#, fuzzy
 msgid "mailable.subscriptionPurchaseInstitutional.description"
 msgstr ""
-"Bu e-poçt abunə menecerinə institusional abunəliyin onlayn satın alındığını "
-"bildirir. Abunə haqqında qısa məlumat və satın alınan abunəliyə tez daxil "
-"olmaq üçün bir keçid var."
+"Bu e-poçt abunəlik menecerinə qurum abunəliyinin onlayn alındığını bildirir. "
+"E-poçtda abunəlik haqqında qısa məlumat və alınmış abunəliyə birbaşa keçid "
+"verilir."
 
-#, fuzzy
 msgid "mailable.subscriptionRenewIndividual.description"
 msgstr ""
-"Bu e-poçt abunə menecerinə fərdi abunəliyin onlayn yeniləndiyini bildirir. "
-"Abunə haqqında qısa məlumat və yenilənmiş abunəliyə tez daxil olmaq üçün bir "
-"keçid var."
+"Bu e-poçt abunəlik menecerinə fərdi abunəliyin onlayn yeniləndiyini "
+"bildirir. E-poçtda abunəlik haqqında qısa məlumat və yenilənmiş abunəliyə "
+"birbaşa keçid verilir."
 
-#, fuzzy
 msgid "mailable.subscriptionRenewInstitutional.description"
 msgstr ""
-"Bu e-poçt abunə menecerinə institusional abunəliyin onlayn yeniləndiyini "
-"bildirir. Abunə haqqında qısa məlumat və yenilənmiş abunəliyə tez daxil "
-"olmaq üçün bir keçid var."
+"Bu e-poçt abunəlik menecerinə qurum abunəliyinin onlayn yeniləndiyini "
+"bildirir. E-poçtda abunəlik haqqında qısa məlumat və yenilənmiş abunəliyə "
+"birbaşa keçid verilir."
 
-#, fuzzy
 msgid "mailable.issuePublishNotify.description"
 msgstr ""
-"Bu e-poçt Yeni buraxılış dərc edildikdə avtomatik olaraq qeydiyyatdan keçmiş "
-"istifadəçilərə göndərilir."
+"Yeni nömrə dərc edildikdə bu e-poçt qeydiyyatdan keçmiş istifadəçilərə "
+"avtomatik göndərilir."
 
-#, fuzzy
 msgid "mailable.submissionNeedsEditor.description"
 msgstr ""
-"Bu e-poçt Yeni ərizə daxil olduqda və redaktorlar təyin edilmədikdə jurnal "
-"menecerlərinə göndərilir."
+"Yeni təqdimat daxil olduqda və ona redaktor təyin edilmədikdə bu e-poçt "
+"jurnal menecerlərinə göndərilir."
+
+msgid "emailTemplate.variable.issue.issueTableOfContents"
+msgstr ""
+"Nömrənin mündəricatı, məsələn, həmin nömrəyə aid bütün təqdimatların "
+"siyahısı."
+
+msgid "mailable.subscriptionExpired.description"
+msgstr ""
+"Bu e-poçt abunəçiyə abunəliyinin başa çatdığını bildirmək üçün avtomatik "
+"göndərilir."
+
+msgid "manager.setup.contextSummary.description"
+msgstr "Jurnalın məzmununu və məqsədini izah edən qısa təsvir yazın."
+
+msgid "manager.setup.enableEnrollmentMasthead.description"
+msgstr ""
+"İstəyə görə, istifadəçilərə təyin edilmiş rollar əsasında redaksiya "
+"heyətinin siyahısı başlanğıc və bitmə tarixləri ilə birlikdə avtomatik "
+"yaradıla bilər. Həmçinin Parametrlər > Jurnal > Redaksiya heyəti bölməsinə "
+"baxın."
+
+msgid "mailable.subscriptionExpiresSoon.description"
+msgstr ""
+"Bu e-poçt abunəçiyə abunəliyinin tezliklə başa çatacağını bildirmək üçün "
+"avtomatik göndərilir."
+
+msgid "mailable.subscriptionExpiredLast.description"
+msgstr ""
+"Bu e-poçt abunəçiyə abunəliyinin başa çatdığını ikinci dəfə bildirmək üçün "
+"avtomatik göndərilir"

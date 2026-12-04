@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-05-04 06:23+0000\n"
+"PO-Revision-Date: 2026-11-11 22:00+0000\n"
 "Last-Translator: Primož Svetek <primoz.svetek@gmail.com>\n"
 "Language-Team: Slovenian <http://translate.pkp.sfu.ca/projects/ojs/"
 "invitation/sl/>\n"
@@ -37,10 +37,8 @@ msgstr ""
 msgid "invitation.role.masthead"
 msgstr "Kolofon revije"
 
-#, fuzzy
 msgid "invitation.wizard.pageTitleDescription"
-msgstr ""
-"Uporabnika vabite, da prevzame vlogo v OJS in se pojavi v kolofonu revije"
+msgstr "Uporabnika vabite, da prevzame vlogo v OJS"
 
 msgid "userInvitation.enterDetails.stepDescription"
 msgstr "Lahko jih povabite, da prevzamejo vlogo v OJS"

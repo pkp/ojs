@@ -1,7 +1,7 @@
-# Osman Durmaz <osmandurmaz@hotmail.de>, 2023.
+# Osman Durmaz <osmandurmaz@hotmail.de>, 2023, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2023-06-01 22:17+0000\n"
+"PO-Revision-Date: 2026-11-14 13:31+0000\n"
 "Last-Translator: Osman Durmaz <osmandurmaz@hotmail.de>\n"
 "Language-Team: Azerbaijani <http://translate.pkp.sfu.ca/projects/ojs/"
 "importexport-doaj/az/>\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.13.1\n"
+"X-Generator: Weblate 4.18.2\n"
 
 msgid "plugins.importexport.doaj.displayName"
 msgstr "DOAJ transfer qoşması"
@@ -44,14 +44,13 @@ msgstr ""
 "{$scriptName} {$pluginName} transfer edin [xmlFileName] [journal_path] "
 "articles objectId1 [objectId2] ...\n"
 
-#, fuzzy
 msgid "plugins.importexport.doaj.description"
-msgstr "Jurnalı DOAJ üçün ixrac edin."
+msgstr ""
+"Məqalələrin metaməlumatlarını Açıq Girişli Jurnallar Kataloquna (DOAJ) ixrac "
+"edin."
 
-#, fuzzy
 msgid "plugins.importexport.doaj.registrationIntro"
 msgstr ""
-"Əgər məqalələri OJS içindən birbaşa yadda saxlamaq istəyirsinizsə, zəhmət "
-"olmasa DOAJ API Açarınızı daxil edin. API açarınız yoxdursa, dataları DOAJ "
-"XML formatında ixrac edə bilərsiniz; ancaq məqalələriniz DOAJ-a OJS içində "
-"yadda saxlaya bilməzsiniz."
+"Məqalələri birbaşa OJS-dən DOAJ-da qeydiyyatdan keçirmək üçün DOAJ API "
+"açarınızı daxil edin. API açarınız yoxdursa, məqalələri DOAJ XML formatında "
+"ixrac edə bilərsiniz. Bu halda onları DOAJ-a özünüz göndərməlisiniz."

@@ -1,7 +1,7 @@
 # Mahmut  VURAL <mahmut.vural@outlook.com>, 2024, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-01-26 14:55+0000\n"
+"PO-Revision-Date: 2026-11-18 17:06+0000\n"
 "Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Kyrgyz <http://translate.pkp.sfu.ca/projects/ojs/"
 "importexport-doaj/ky/>\n"
@@ -12,9 +12,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 4.18.2\n"
 
-#, fuzzy
 msgid "plugins.importexport.doaj.description"
-msgstr "Журналды DOAJ үчүн экспорттоо."
+msgstr ""
+"Макалалардын метаберилиштерин Ачык жеткиликтүү журналдар каталогуна (DOAJ) "
+"экспорттоо."
 
 msgid "plugins.importexport.doaj.settings.form.apiKey"
 msgstr "DOAJ API ачкычы"
@@ -40,12 +41,11 @@ msgstr "DOAJ экспорт плагини"
 msgid "plugins.importexport.doaj.export.contact"
 msgstr "DOAJ менен байланышып, кошуу өтүнүчүн жөнөтүү"
 
-#, fuzzy
 msgid "plugins.importexport.doaj.registrationIntro"
 msgstr ""
-"Эгер макалаларды OJS ичинен каттоону кааласаңыз, DOAJ API ачкычыңызды "
-"киргизиңиз. Болбосо, DOAJ XML форматына экспорттой аласыз, бирок макалаларды "
-"OJS ичинен DOAJга каттай албайсыз."
+"Макалаларды OJS аркылуу түздөн-түз DOAJда каттоо үчүн DOAJ API ачкычыңызды "
+"киргизиңиз. API ачкычы болбосо да, макалаларды DOAJ XML форматында "
+"экспорттой аласыз, бирок аларды DOAJга өзүңүз жөнөтүшүңүз керек болот."
 
 msgid ""
 "plugins.importexport.doaj.settings.form.automaticRegistration.description"

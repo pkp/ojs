@@ -1,7 +1,7 @@
-# Osman Durmaz <osmandurmaz@hotmail.de>, 2023.
+# Osman Durmaz <osmandurmaz@hotmail.de>, 2023, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2023-06-02 22:43+0000\n"
+"PO-Revision-Date: 2026-11-14 13:31+0000\n"
 "Last-Translator: Osman Durmaz <osmandurmaz@hotmail.de>\n"
 "Language-Team: Azerbaijani <http://translate.pkp.sfu.ca/projects/ojs/"
 "paymethod-manual-emails/az/>\n"
@@ -10,22 +10,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.13.1\n"
+"X-Generator: Weblate 4.18.2\n"
 
 msgid "emails.manualPaymentNotification.subject"
 msgstr "Əl ilə ödəniş bildirişi"
 
-#, fuzzy
 msgid "emails.manualPaymentNotification.body"
 msgstr ""
-"{$ContextName} jurnalı və {senderName} istifadəçisi (istifadəçi adı \""
-"{$senderUsername}\") üçün ödənişi əl ilə emal etmək lazımdır.<br />\n"
+"{$contextName} jurnalı və &quot;{$senderUsername}&quot; istifadəçisi üçün "
+"ödəniş əl ilə emal edilməlidir.<br />\n"
 "<br />\n"
-"Ödənişli məhsula \"{$paymentName}\"deyilir.<br />\n"
-"Dəyəri {$PaymentAmount} ({$paymentCurrencyCode}).<br />\n"
+"Ödənişin təyinatı: &quot;{$paymentName}&quot;.<br />\n"
+"Məbləğ: {$paymentAmount} ({$paymentCurrencyCode}).<br />\n"
 "<br />\n"
-"Bu e-poçt açıq jurnal sistemləri əl ilə ödəmə plaginindən istifadə edərək "
-"yaradıldı."
+"Bu e-poçt Open Journal Systems-in əl ilə ödəniş plagini tərəfindən yaradılıb."
 
 msgid "emails.manualPaymentNotification.description"
 msgstr ""

@@ -1,7 +1,7 @@
-# Osman Durmaz <osmandurmaz@hotmail.de>, 2023.
+# Osman Durmaz <osmandurmaz@hotmail.de>, 2023, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2023-06-03 08:24+0000\n"
+"PO-Revision-Date: 2026-11-14 13:31+0000\n"
 "Last-Translator: Osman Durmaz <osmandurmaz@hotmail.de>\n"
 "Language-Team: Azerbaijani <http://translate.pkp.sfu.ca/projects/ojs/"
 "themes-default/az/>\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.13.1\n"
+"X-Generator: Weblate 4.18.2\n"
 
 msgid "plugins.themes.default.name"
 msgstr "Defolt tema"
@@ -95,3 +95,9 @@ msgid "plugins.themes.default.option.useHomepageImageAsHeader.description"
 msgstr ""
 "Bir ana səhifə şəkli yükləndiyində, ana səhifədəki normal başlıq yerinə "
 "başlığın arxa planında baxın."
+
+msgid "plugins.themes.default.nextSlide"
+msgstr "Növbəti slayd"
+
+msgid "plugins.themes.default.prevSlide"
+msgstr "Əvvəlki slayd"
