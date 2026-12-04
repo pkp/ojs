@@ -1,8 +1,8 @@
 OJS 3.4.0 Release Notes
-Git tag: 3_4_0-10
+Git tag: 3_4_0-13
 
-Release date: November 21, 2025
-===============================
+Release date: December 4, 2026
+==============================
 
 Configuration Changes
 ---------------------
@@ -45,6 +45,99 @@ New config.inc.php section for queues is added, with the following parameters:
 New config.inc.php parameters added for emails:
     - default (default value: sendmail), being the default mailer driver to be used for email delivery
     - sendmail_path (default value: "/usr/sbin/sendmail -bs"), being the path to the sendmail program on the server
+
+3.4.0-13 Build
+--------------
+	#11758: [Upgrade to >= 3.4] | I8866_DispatchRegionCodesFixingJobs - FixRegionCodes Job
+	#12977: Disable external XML entity loading
+	#13154: [API] | Apply consistent anonymization in submissions API
+	#13567: [CI] Pin GitHub Actions to ubuntu-24.04 ahead of the ubuntu-latest migration to 26.04
+	#13687: [Submission File] | download-file returns 500 (not 404) when the requested revision no longer exists (3.3 / 3.4)
+	#13693: installPluginVersion.php tool: foreach() warning in Plugin::installEmailTemplates()
+	#13711: [Issue Galley] | issue/download/<issueId> without a galley segment returns 500 instead of 404
+	#13779: Upgrade from 3.3: submission help text "before you begin" uses the journal name in the wrong language
+	#13807: Crossref receives a title or subtitle typed with "&" or an italic word as the codes `&amp;` and `<i>…</i>`
+	#13821: Authors with the same sequence are returned in an inconsistent order on 3.4 and 3.5
+	#13843: Properly escape submission titles
+	#13847: [ORCID] | ORCID identifier validation not correct
+	#13860: DOI deposit error message is lost when the deposit job runs from the CLI worker
+	#13895: Update existing filter groups from filterConfig.xml on upgrade
+	#13914: Form type="post" is not a valid form action
+	#13933: TinyMCE content handling improvements
+	#13939: Custom page preview improvements
+	#13950: Lens Galley plugin: tidy up bundled library files
+	#13952: Template output handling improvements
+	#13958: Export plugin error page display improvements
+	#13966: Public identifier plugins: label display improvements
+	#13967: Ensure specified submission file ID is allowed only for the appropriate operations in FileUploadWizardHandler
+	#13971: Restrict open redirect on signOutAsUser
+
+3.4.0-12 Build
+--------------
+	#10813: Wrong translation between actual date of data point in statistics views and date label
+	#13426: [Plugin Gallery] | Search filtering results in data about the wrong plugin being presented
+	#13432: [Publisher Library] | Ensure that access policies are applied to the publisher library
+	#13434: [Email Log] | Ensure email ID and submission IDs correlate
+	#13437: [Login] | Properly escape user disable reason when presenting to the user
+	#13438: [API] | Ensure at least partial user administration level when serving user information via API
+	#13442: [API] | Ensure writeOnly / apiSummary are used correctly in user and author/contributor API endpoints
+	#13482: Validate user group IDs when enrolling/creating reviewers in editorial workflow
+	#13494: Ensure merge target has appropriate administration level
+	#13513: Editorial report email: "Active submissions" counts are not limited to the journal
+	#13560: Improve hygeine of public file management
+	#13566: A journal's own OAI address leaves out its deleted records and lists the first journal's instead
+	#13571: Properly json_encode LessCSS base URL
+	#13581: Ensure files match parent ID expectations
+	#13599: [DOAJ Export] | DOAJ deposit drops page numbers and author affiliations
+	#13608: Updating a plugin can overwrite the OJS core version
+	#13616: Disable isEvalSupported in pdf.js to avoid CVE-2024-4367
+	#13621: Escape the submission title in the reviewer's page title
+	#13623: Properly escape copyright statement
+	#13637: Revise/fix galley file revision policies
+	#13650: [Plugins] | Tighten API validation for plugin-defined schema properties
+	#13663: Ensure matching IDs
+
+3.4.0-11 Build
+--------------
+	#12163: [Controlled Vocabularies] | Publication metadata - Suggestions for Controlled Vocabulary entires are fetched from all existing submissions, even rejected and in editing
+	#12189: Update counterBots submodule
+	#12291: Hooks | $issueId parameter missing from call to IssueAction::subscribedDomain
+	#12003: [OPS] | Server Categories - Category forms and pages, paths are incorrect for OPS
+	#12977: Disable external XML entity loading
+	#13014: Properly escape galley title in PDF viewer plugin
+	#13024: Pass plugin category through whitelist before loading
+	#13030: Constrain file extension in native import plugin
+	#13036: [Chapter Authors] | Creating a new publication version incorrectly copies chapter authors (OMP)
+	#13294: Review submission ID / file ID cross-checking in SubmissionDocumentsFilesGridHandler
+	#13335: Limit image extensions by purpose
+	#13343: Authors should not be able to confirm open reviews
+	#13344: Ensure article cover images are image files
+	#9859: Staled session IDs might lead to minor request failures
+	#12182: Crossref plugin uppercases names when it should not
+	#12091: [Workflow] | Review Round – Cannot Start Discussion When Only One Participant Selected
+	#13154: [API] | Apply consistent anonymization in submissions API
+	#12140: Back port decision lost solution for 3.4 which introduced for 3.5/main upgrade
+	#11759: Upgrade | OPS 3.3.0 to 3.4.0 (or 3.5.0) may cause fatal errors on CrossRef plugin
+	#12173: [Citations] | Publication Metadata - references fields, cannot be saved when empty
+	#12232: [DOI] | DOI management, Publications without issues cause fatal errors when minting DOIs
+	#12264: Issue deletion never sets current issue
+	#10496: Null pointer in the Editorial Reminder if the user has blocked notifications
+	#12394: [Administration] | Remove a journal - Unable to delete a journal due to integrity constraint violation on review assignments/forms
+	#12125: Can't re-assign reviewer if they are a manager and have reviewed a previous round
+	#10862: Context menu of TinyMCE is overriding the default context menu
+	#12486: Fatal error in user/subscriptions with institutional subscriptions
+	#12497: [Main Feature] | Workflow Section - Recommend only option
+	#12508: UserGroup Collector, order by name fix - use scalar correlated subqueries to fix MySQL error
+	#11758: [Upgrade to >= 3.4] | I8866_DispatchRegionCodesFixingJobs - FixRegionCodes Job
+	#12553: [Crossref] | Versioned preprint deposits fail
+	#12637: [DOI] | Null custom suffix pattern causes Type
+	#10971: Users XML plugin | Export - missing username in user selection
+	#12883: [Datacite plugin] | Datacite plugin settings, Test username validation is incorrect
+	#12940: Fix CrossrefReferenceLinking plugin to work when jobs are run via CLI worker
+	#13013: Ensure author reordering checks specified author IDs for appropriateness
+	#13235: Properly escape submission title in HTML article galley plugin
+	#13302: Stats issue filter ignores selected issue and returns all published submissions
+	#12183: OJS 3.4.0-10 ships with WebFeed for 3.5.0-x, leading to fatal errors in log
 
 3.4.0-10 Build
 --------------

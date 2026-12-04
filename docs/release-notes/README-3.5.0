@@ -1,7 +1,7 @@
 OJS 3.5.0 LTS Release Notes
-Git tag: 3_5_0-6
+Git tag: 3_5_0-7
 
-Release date: October 31, 2026
+Release date: December 4, 2026
 ==============================
 
 Configuration Changes
@@ -39,6 +39,57 @@ The following (previously optional) settings have been removed from the config.i
         - api_url
     - In the [orcidProfilePlugin] section:
         - orcid_redirect_base_url
+
+3.5.0-7 Build (LTS)
+-------------------
+	#9353: [A11Y] Very low contrast (4.47:1) on the New Submission Stepper
+	#11758: [Upgrade to >= 3.4] | I8866_DispatchRegionCodesFixingJobs - FixRegionCodes Job
+	#12226: [Remote Galleys] | Workflow Publication - Galleys - Add Galley
+	#12520: [ROR Affiliations] | Submission Workflow - Contributor Form, when editing a contributor with an existing ROR affiliation and submission locale has a 3-letter lang code there is an error blocking the user
+	#12681: [A11Y] OPS Editorial View - Statistics preprint graph data points not accessible via keyboard
+	#12719: [A11Y] Editorial View - Navigation top link  announced as "common.help"
+	#12720: [A11Y] All Editorial View - Settings area, the settings tabs are difficult to use and lack screenreader usability
+	#12839: [A11Y] OJS Editorial View - Incorrect use of scope attribute on table data cells
+	#12899: Fix ROR ID regex: [^ILOU] doesn't match the ROR identifier spec
+	#12977: Disable external XML entity loading
+	#13180: TinyMCE getContent() throws while saving a multilingual review form in OJS 3.5.0-5
+	#13459: Provide a CLI tool for users affected with the wrong migration of affiliations to RORs
+	#13527: [Localization] | Locale keys used by the code but not defined in any locale
+	#13552: Roles column empty in the administration users grid after upgrading to 3.5
+	#13562: 3.5 upgrade (I9707_WeblateUILocales) migrates supportedDefaultSubmissionLocale only by the first context's value; other journals keep old codes and the submission wizard fatals
+	#13567: [CI] Pin GitHub Actions to ubuntu-24.04 ahead of the ubuntu-latest migration to 26.04
+	#13591: A DOI deposit that cannot connect to Crossref or DataCite reads "Submitted" for good, with no error
+	#13644: [Web Feed Plugin] | Web feed plugin prints "Array" for keywords, subjects and disciplines
+	#13646: [OMP] English locale strings that use journal, sections or articles, or contain typos
+	#13687: [Submission File] | download-file returns 500 (not 404) when the requested revision no longer exists (3.3 / 3.4)
+	#13690: [OJS/OMP/OPS 3.5] | Plugins - PluginSettingsDAO, deleteSetting() and deleteSettingsByPlugin() fail on PostgreSQL
+	#13693: installPluginVersion.php tool: foreach() warning in Plugin::installEmailTemplates()
+	#13694: An older version's PDF opens a reader with no document, and its "Download" gets no file
+	#13711: [Issue Galley] | issue/download/<issueId> without a galley segment returns 500 instead of 404
+	#13744: Searching the DOIs page by a DOI misses some DOIs on each app, and fails on a preprint server
+	#13778: Upgrade to 3.5 creates English, untranslated, empty or missing default texts for locales renamed in 3.5 (e.g. fr_FR)
+	#13779: Upgrade from 3.3: submission help text "before you begin" uses the journal name in the wrong language
+	#13789: Sitemap misses articles and the editorial masthead, and uses URLs inconsistent with Google Scholar
+	#13807: Crossref receives a title or subtitle typed with "&" or an italic word as the codes `&amp;` and `<i>…</i>`
+	#13821: Authors with the same sequence are returned in an inconsistent order on 3.4 and 3.5
+	#13837: Central Kurdish (ckb) locale is rendered LTR — add ckb to RTL languages in LocaleMetadata
+	#13847: [ORCID] | ORCID identifier validation not correct
+	#13860: DOI deposit error message is lost when the deposit job runs from the CLI worker
+	#13877: Editing a contributor through the API without `affiliations` deletes their affiliations (and logs PHP warnings on 3.5)
+	#13882: Editing a contributor without an affiliation throws an error in Quick Submit
+	#13895: Update existing filter groups from filterConfig.xml on upgrade
+	#13914: Form type="post" is not a valid form action
+	#13933: TinyMCE content handling improvements
+	#13939: Custom page preview improvements
+	#13946: Add new hook to install plugins
+	#13950: Lens Galley plugin: tidy up bundled library files
+	#13952: Template output handling improvements
+	#13958: Export plugin error page display improvements
+	#13964: Reviewer submission details window display improvements
+	#13966: Public identifier plugins: label display improvements
+	#13967: Ensure specified submission file ID is allowed only for the appropriate operations in FileUploadWizardHandler
+	#13971: Restrict open redirect on signOutAsUser
+	pkp/pflPlugin#74: Peer reviewers count for other articles is from the one journal not the external average
 
 3.5.0-6 Build (LTS)
 -------------------

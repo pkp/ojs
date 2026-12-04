@@ -1,8 +1,8 @@
 OJS 3.3.0 Release Notes
-Git tag: 3_3_0-22
+Git tag: 3_3_0-25
 
-Release date: November 19, 2025
-===============================
+Release date: December 4, 2026
+==============================
 
 Configuration Changes
 ---------------------
@@ -29,6 +29,68 @@ configuration parameters.
   - email.smtp_oauth_refreshtoken
 - The setting general.session_samesite (default value: Lax) has been added to control the "SameSite" setting for the session cookie.
 - The setting security.force_ssl, when enabled, will also set the "Secure" flag for the session cookie.
+
+3.3.0-25 Build
+--------------
+	#12977: Disable external XML entity loading
+	#13154: [API] | Apply consistent anonymization in submissions API
+	#13567: [CI] Pin GitHub Actions to ubuntu-24.04 ahead of the ubuntu-latest migration to 26.04
+	#13687: [Submission File] | download-file returns 500 (not 404) when the requested revision no longer exists (3.3 / 3.4)
+	#13693: installPluginVersion.php tool: foreach() warning in Plugin::installEmailTemplates()
+	#13711: [Issue Galley] | issue/download/<issueId> without a galley segment returns 500 instead of 404
+	#13786: [3.3 only][Theme] Default theme requests the journal directory as the header background when no homepage image is set
+	#13843: Properly escape submission titles
+	#13847: [ORCID] | ORCID identifier validation not correct
+	#13867: Remove unused bccSender ability to copy sender on outgoing email
+	#13914: Form type="post" is not a valid form action
+	#13933: TinyMCE content handling improvements
+	#13939: Custom page preview improvements
+	#13950: Lens Galley plugin: tidy up bundled library files
+	#13952: Template output handling improvements
+	#13958: Export plugin error page display improvements
+	#13966: Public identifier plugins: label display improvements
+	#13967: Ensure specified submission file ID is allowed only for the appropriate operations in FileUploadWizardHandler
+	#13971: Restrict open redirect on signOutAsUser
+
+3.3.0-24 Build
+--------------
+	#13426: [Plugin Gallery] | Search filtering results in data about the wrong plugin being presented
+	#13434: [Email Log] | Ensure email ID and submission IDs correlate
+	#13437: [Login] | Properly escape user disable reason when presenting to the user
+	#13438: [API] | Ensure at least partial user administration level when serving user information via API
+	#13482: Validate user group IDs when enrolling/creating reviewers in editorial workflow
+	#13494: Ensure merge target has appropriate administration level
+	#13560: Improve hygeine of public file management
+	#13571: Properly json_encode LessCSS base URL
+	#13581: Ensure files match parent ID expectations
+	#13599: [DOAJ Export] | DOAJ deposit drops page numbers and author affiliations
+	#13608: Updating a plugin can overwrite the OJS core version
+	#13616: Disable isEvalSupported in pdf.js to avoid CVE-2024-4367
+	#13621: Escape the submission title in the reviewer's page title
+	#13623: Properly escape copyright statement
+	#13637: Revise/fix galley file revision policies
+	#13663: Ensure matching IDs
+
+3.3.0-23 Build
+--------------
+	#12163: Publication metadata - Suggestions for Controlled Vocabulary entires are fetched from all existing submissions, even rejected and in editing
+	#12189: Update counterBots submodule
+	#12291: $issueId parameter missing from call to IssueAction::subscribedDomain
+	#12003: Server Categories - Category forms and pages, paths are incorrect for OPS
+	#11995: [NativeXML plugin] | Failure when exporting authorless publications
+	#12977: Disable external XML entity loading
+	#13014: Properly escape galley title in PDF viewer plugin
+	#13024: Pass plugin category through whitelist before loading
+	#13030: Constrain file extension in native import pluginSecurityAn issue related to the security of the software.
+	#13036: [Chapter Authors] | Creating a new publication version incorrectly copies chapter authors (OMP)
+	#13294: Review submission ID / file ID cross-checking in SubmissionDocumentsFilesGridHandler
+	#13335: Limit image extensions by purpose
+	#13343: Authors should not be able to confirm open reviews
+	#13344: Ensure article cover images are image files
+	#9859: Staled session IDs might lead to minor request failures
+	#11832: [Email Templates] | Edit Templates - Review Email, Editorial signature is not being displayed correctly in the templates
+	#12182: Crossref plugin uppercases names when it should not
+	#12091: [Workflow] | Review Round – Cannot Start Discussion When Only One Participant Selected
 
 3.3.0-22 Build
 --------------
