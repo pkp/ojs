@@ -42,7 +42,7 @@ The following (previously optional) settings have been removed from the config.i
 
 3.5.0-6 Build (LTS)
 -------------------
-	#9347: [ A11Y] The asterisk "*" on titles and labels are being read by screenreader and might become a annoying distraction
+	#9347: [A11Y] The asterisk "*" on titles and labels are being read by screenreader and might become a annoying distraction
 	#9357: [A11Y] In the reference text area, there is an invalid state WAI-ARIA
 	#10813: Wrong translation between actual date of data point in statistics views and date label
 	#11565: Create a phpUnit test for adding Title Abbreviation to PubMed exports
