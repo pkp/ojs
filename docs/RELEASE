@@ -1,7 +1,7 @@
 OJS 3.3.0 Release Notes
-Git tag: 3_3_0-24
+Git tag: 3_3_0-25
 
-Release date: October 30, 2026
+Release date: December 4, 2026
 ==============================
 
 Configuration Changes
@@ -29,6 +29,28 @@ configuration parameters.
   - email.smtp_oauth_refreshtoken
 - The setting general.session_samesite (default value: Lax) has been added to control the "SameSite" setting for the session cookie.
 - The setting security.force_ssl, when enabled, will also set the "Secure" flag for the session cookie.
+
+3.3.0-25 Build
+--------------
+	#12977: Disable external XML entity loading
+	#13154: [API] | Apply consistent anonymization in submissions API
+	#13567: [CI] Pin GitHub Actions to ubuntu-24.04 ahead of the ubuntu-latest migration to 26.04
+	#13687: [Submission File] | download-file returns 500 (not 404) when the requested revision no longer exists (3.3 / 3.4)
+	#13693: installPluginVersion.php tool: foreach() warning in Plugin::installEmailTemplates()
+	#13711: [Issue Galley] | issue/download/<issueId> without a galley segment returns 500 instead of 404
+	#13786: [3.3 only][Theme] Default theme requests the journal directory as the header background when no homepage image is set
+	#13843: Properly escape submission titles
+	#13847: [ORCID] | ORCID identifier validation not correct
+	#13867: Remove unused bccSender ability to copy sender on outgoing email
+	#13914: Form type="post" is not a valid form action
+	#13933: TinyMCE content handling improvements
+	#13939: Custom page preview improvements
+	#13950: Lens Galley plugin: tidy up bundled library files
+	#13952: Template output handling improvements
+	#13958: Export plugin error page display improvements
+	#13966: Public identifier plugins: label display improvements
+	#13967: Ensure specified submission file ID is allowed only for the appropriate operations in FileUploadWizardHandler
+	#13971: Restrict open redirect on signOutAsUser
 
 3.3.0-24 Build
 --------------
