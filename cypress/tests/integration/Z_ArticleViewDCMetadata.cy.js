@@ -411,7 +411,20 @@ describe('Article View Metadata - DC Plugin', function() {
 
 		// Go to metadata
 		cy.openWorkflowMenu('Metadata').click();
-		cy.get('button').contains('French').click();
+		// The Title & Abstract form, with French already shown, stays on the
+		// page until the Metadata form has loaded. Wait for a Metadata field
+		// so the locale toggle below is not clicked on the outgoing form.
+		cy.get('#metadata-keywords-control-en').should('be.visible');
+		cy.get('#metadata-keywords-control-en')
+			.closest('form')
+			.find('button.pkpFormLocales__locale')
+			.contains('French')
+			.click();
+		cy.get('#metadata-keywords-control-en')
+			.closest('form')
+			.find('button.pkpFormLocales__locale')
+			.contains('French')
+			.should('have.class', 'pkpFormLocales__locale--isActive');
 
 		// Add the metadata to the submission
 		submission.localeMetadata.forEach((locale) => {
