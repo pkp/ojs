@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-03-26 10:42+0000\n"
+"PO-Revision-Date: 2026-11-13 00:02+0000\n"
 "Last-Translator: Cyril Kamburov <cc@intermedia.bg>\n"
 "Language-Team: Bulgarian <http://translate.pkp.sfu.ca/projects/ojs/"
 "invitation/bg/>\n"
@@ -37,7 +37,6 @@ msgstr ""
 msgid "invitation.role.masthead"
 msgstr "Титул на списанието (заглавна страница с екип на изданието)"
 
-#, fuzzy
 msgid "invitation.wizard.pageTitleDescription"
 msgstr ""
 "Каните потребител да участва в OJS, както и да се появи в титула на "

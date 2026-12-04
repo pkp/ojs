@@ -1,5 +1,5 @@
 # Ricardo Gómez-López <ricardogomezlopez@gmail.com>, 2023, 2025.
-# Informatikaria <informatikaria@ueu.eus>, 2023, 2025.
+# Informatikaria <informatikaria@ueu.eus>, 2023, 2025, 2026.
 # Oihan Odriozola <oodriozola@euskaltzaindia.eus>, 2025.
 # Aitor Renobales <aitor.renobales@ehu.eus>, 2025.
 msgid ""
@@ -7,8 +7,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T10:49:21+00:00\n"
-"PO-Revision-Date: 2025-10-29 12:34+0000\n"
-"Last-Translator: Oihan Odriozola <oodriozola@euskaltzaindia.eus>\n"
+"PO-Revision-Date: 2026-11-09 11:41+0000\n"
+"Last-Translator: Informatikaria <informatikaria@ueu.eus>\n"
 "Language-Team: Basque <http://translate.pkp.sfu.ca/projects/ojs/locale/eu/>\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
@@ -637,10 +637,10 @@ msgid "submission.event.general.articlePublished"
 msgstr "Artikulua argitaratu da"
 
 msgid "submission.event.author.authorRevision"
-msgstr "Egilearen berrikuspena bidali da"
+msgstr "Egilearen zuzenketa bidali da"
 
 msgid "submission.event.general.authorRevision"
-msgstr "Egilearen berrikuspen-fitxategia eguneratu da"
+msgstr "Egilearen zuzenketa-fitxategia eguneratu da"
 
 msgid "submission.event.editor.editorAssigned"
 msgstr "Editore bat esleitu zaio bidalketari"
@@ -921,10 +921,10 @@ msgstr ""
 "\t\t\t<li class=\"highlightNoDecision\">Ebaluatzaile guztiek beren txostenak "
 "bidali dituzte, baina ez da erabakirik hartu</li>\n"
 "\t\t\t<li class=\"highlightRevisedCopyUploaded\">Egileak bere lanaren "
-"bertsio berrikusi bat igo du</li>\n"
+"bertsio zuzendu bat igo du</li>\n"
 "\t\t\t<li class=\"highlightReviewerConfirmationOverdue\">Ebaluatzailea epez "
-"kanpo dago aditu-ebaluaziorako gonbitea onartzeko</li>\n"
-"\t\t\t<li class=\"highlightReviewerCompletionOverdue\">Ebaluatzailean epez "
+"kanpo dago pareen-ebaluaziorako gonbitea onartzeko</li>\n"
+"\t\t\t<li class=\"highlightReviewerCompletionOverdue\">Ebaluatzailea epez "
 "kanpo dago ebaluazioa bidaltzeko </li>\n"
 "\t\t</ul>\n"
 "\t</li>\n"
@@ -1123,7 +1123,7 @@ msgid "reviewer.article.decision.accept"
 msgstr "Onartu bidalketa"
 
 msgid "reviewer.article.decision.pendingRevisions"
-msgstr "Berrikusi egin behar da"
+msgstr "Zuzendu behar da"
 
 msgid "reviewer.article.decision.resubmitHere"
 msgstr "Birbidali ebaluatzeko"
@@ -2159,8 +2159,8 @@ msgstr ""
 
 msgid "log.author.documentRevised"
 msgstr ""
-"{$authorName} egileak {$submissionId} artikulua berrikusi du. Fitxategiaren "
-"ID berria {$fileId} da."
+"{$authorName} egileak {$submissionId} artikulua zuzendu du. Fitxategiaren ID "
+"berria {$fileId} da."
 
 msgid "log.review.reviewerUnassigned"
 msgstr ""

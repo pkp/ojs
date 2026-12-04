@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-07-12 13:36+0000\n"
-"Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
+"PO-Revision-Date: 2026-11-14 13:31+0000\n"
+"Last-Translator: Osman Durmaz <osmandurmaz@hotmail.de>\n"
 "Language-Team: Turkish <http://translate.pkp.sfu.ca/projects/ojs/invitation/"
 "tr/>\n"
 "Language: tr\n"
@@ -20,11 +20,8 @@ msgstr "OJS'ye Kabul Et ve Devam Et"
 msgid "invitation.role.masthead"
 msgstr "Dergi Künyesi"
 
-#, fuzzy
 msgid "invitation.wizard.pageTitleDescription"
-msgstr ""
-"OJS’de bir kullanıcıyı rol almaya ve dergi künyesinde görünmeye davet "
-"ediyorsunuz"
+msgstr "Bir kullanıcıyı OJS’de bir rol üstlenmeye davet ediyorsunuz"
 
 msgid "userInvitation.enterDetails.stepDescription"
 msgstr "Onları OJS’de bir rol üstlenmeye davet edebilirsiniz"

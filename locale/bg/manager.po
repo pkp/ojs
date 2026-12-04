@@ -1,9 +1,9 @@
-# Cyril Kamburov <cc@intermedia.bg>, 2021, 2022, 2023, 2025.
+# Cyril Kamburov <cc@intermedia.bg>, 2021, 2022, 2023, 2025, 2026.
 # Albena Vassileva <albena.ava@gmail.com>, 2022.
 # Pencho Toncgev <ptonchev@gmail.com>, 2022.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-03-05 20:25+0000\n"
+"PO-Revision-Date: 2026-11-13 00:02+0000\n"
 "Last-Translator: Cyril Kamburov <cc@intermedia.bg>\n"
 "Language-Team: Bulgarian <http://translate.pkp.sfu.ca/projects/ojs/manager/"
 "bg/>\n"
@@ -2635,3 +2635,10 @@ msgstr ""
 msgid "emailTemplate.variable.issue.issueTableOfContents"
 msgstr ""
 "Съдържанието на броя, като списък на всички свързани подадени материали."
+
+msgid "manager.setup.enableEnrollmentMasthead.description"
+msgstr ""
+"Ако е необходимо, заглавната част (редакционно каре) може да се генерира "
+"автоматично въз основа на потребителските регистрации, включително начална и "
+"крайна дата на присъединяване към редакционния екип. Вижте също Настройки > "
+"Списание > Заглавна част."

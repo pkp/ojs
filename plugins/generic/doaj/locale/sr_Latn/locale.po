@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-11-19T11:05:40+00:00\n"
-"PO-Revision-Date: 2026-05-26 11:36+0000\n"
+"PO-Revision-Date: 2026-11-16 10:43+0000\n"
 "Last-Translator: lena bojcic <lenabojcicck@gmail.com>\n"
 "Language-Team: Serbian (latin) <http://translate.pkp.sfu.ca/projects/ojs/"
 "importexport-doaj/sr_Latn/>\n"
@@ -19,19 +19,18 @@ msgstr ""
 msgid "plugins.importexport.doaj.displayName"
 msgstr "DOAJ dodatak za izvoz"
 
-#, fuzzy
 msgid "plugins.importexport.doaj.description"
-msgstr "Izvoz časopisa za DOAJ."
+msgstr ""
+"Izvezi metapodatke članaka u Direktorijum Časopisa otvorenog pristupa (DOAJ)."
 
 msgid "plugins.importexport.doaj.export.contact"
 msgstr "Kontaktiraj DOAJ za uključivanje"
 
-#, fuzzy
 msgid "plugins.importexport.doaj.registrationIntro"
 msgstr ""
-"Ako želite da registrujete članke iz OJS-a, unesite svoj DOAJ API ključ. U "
-"suprotnom, i dalje ćete moći da izvezete DOAJ XML format, ali nećete moći da "
-"registrujete svoje članke u DOAJ direktno iz OJS-a."
+"Da biste registrovali članke u DOAJ-u direktno iz OJS-a, unesite svoj DOAJ "
+"API ključ. Bez API ključa i dalje možete izvoziti članke u DOAJ XML formatu, "
+"ali ćete morati sami da ih pošaljete u DOAJ."
 
 msgid "plugins.importexport.doaj.settings.form.apiKey"
 msgstr "DOAJ API ključ"

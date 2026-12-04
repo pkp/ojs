@@ -1,12 +1,12 @@
 # Josu Aramberri <josu.aramberri@gmail.com>, 2022.
 # Josu Acosta <josuacostacalvo@gmail.com>, 2023, 2026.
 # Ricardo Gómez-López <ricardogomezlopez@gmail.com>, 2023, 2025.
-# Informatikaria <informatikaria@ueu.eus>, 2025.
+# Informatikaria <informatikaria@ueu.eus>, 2025, 2026.
 # Oihan Odriozola <oodriozola@euskaltzaindia.eus>, 2025.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-03-18 12:19+0000\n"
-"Last-Translator: Josu Acosta <josuacostacalvo@gmail.com>\n"
+"PO-Revision-Date: 2026-11-09 11:41+0000\n"
+"Last-Translator: Informatikaria <informatikaria@ueu.eus>\n"
 "Language-Team: Basque <http://translate.pkp.sfu.ca/projects/ojs/submission/"
 "eu/>\n"
 "Language: eu\n"
@@ -349,7 +349,7 @@ msgid "editor.submission.decision.backToReview.notifyAuthorsDescription"
 msgstr ""
 "Bidali mezu elektroniko bat egileei beren lana ebaluazio-fasera itzuliko "
 "dela jakinarazteko. Azaldu zergatik hartu den erabaki hau eta jakinarazi "
-"egileari zer berrikuspen gehiago egingo den."
+"egileari zer ebaluazio gehiago egingo den."
 
 msgid "editor.submission.decision.sendExternalReview.notifyAuthorsDescription"
 msgstr ""
