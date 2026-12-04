@@ -1,7 +1,7 @@
 OJS 3.4.0 Release Notes
-Git tag: 3_4_0-12
+Git tag: 3_4_0-13
 
-Release date: October 30, 2026
+Release date: December 4, 2026
 ==============================
 
 Configuration Changes
@@ -45,6 +45,32 @@ New config.inc.php section for queues is added, with the following parameters:
 New config.inc.php parameters added for emails:
     - default (default value: sendmail), being the default mailer driver to be used for email delivery
     - sendmail_path (default value: "/usr/sbin/sendmail -bs"), being the path to the sendmail program on the server
+
+3.4.0-13 Build
+--------------
+	#11758: [Upgrade to >= 3.4] | I8866_DispatchRegionCodesFixingJobs - FixRegionCodes Job
+	#12977: Disable external XML entity loading
+	#13154: [API] | Apply consistent anonymization in submissions API
+	#13567: [CI] Pin GitHub Actions to ubuntu-24.04 ahead of the ubuntu-latest migration to 26.04
+	#13687: [Submission File] | download-file returns 500 (not 404) when the requested revision no longer exists (3.3 / 3.4)
+	#13693: installPluginVersion.php tool: foreach() warning in Plugin::installEmailTemplates()
+	#13711: [Issue Galley] | issue/download/<issueId> without a galley segment returns 500 instead of 404
+	#13779: Upgrade from 3.3: submission help text "before you begin" uses the journal name in the wrong language
+	#13807: Crossref receives a title or subtitle typed with "&" or an italic word as the codes `&amp;` and `<i>…</i>`
+	#13821: Authors with the same sequence are returned in an inconsistent order on 3.4 and 3.5
+	#13843: Properly escape submission titles
+	#13847: [ORCID] | ORCID identifier validation not correct
+	#13860: DOI deposit error message is lost when the deposit job runs from the CLI worker
+	#13895: Update existing filter groups from filterConfig.xml on upgrade
+	#13914: Form type="post" is not a valid form action
+	#13933: TinyMCE content handling improvements
+	#13939: Custom page preview improvements
+	#13950: Lens Galley plugin: tidy up bundled library files
+	#13952: Template output handling improvements
+	#13958: Export plugin error page display improvements
+	#13966: Public identifier plugins: label display improvements
+	#13967: Ensure specified submission file ID is allowed only for the appropriate operations in FileUploadWizardHandler
+	#13971: Restrict open redirect on signOutAsUser
 
 3.4.0-12 Build
 --------------
