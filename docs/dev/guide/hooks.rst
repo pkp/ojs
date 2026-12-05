@@ -179,10 +179,20 @@ Hooks
     
     Parameters: `[[&$params, $request]]`
 
+`API::vocabs::external`
+    Class: :php:class:`PKP\API\v1\vocabs\PKPVocabController`
+    
+    Parameters: `[$vocab, $term, $locale, &$data, &$entries, $illuminateRequest, response(), $request]`
+
 `API::vocabs::getMany`
     Class: :php:class:`PKP\API\v1\vocabs\PKPVocabController`
     
     Parameters: `[[$vocab, &$entries, $illuminateRequest, response(), $request]]`
+
+`APIHandler::endpoints::plugin`
+    Class: :php:class:`PKP\tests\classes\core\APIRouterTest`
+    
+    Parameters: `[$this->apiRouter]`
 
 `AboutContextHandler::editorialHistory`
     Class: :php:class:`PKP\pages\about\AboutContextHandler`
@@ -930,6 +940,11 @@ Hooks
     
     Parameters: `[[ 'request' => $request, 'name' => &$name, 'styles' => &$styles, ]]`
 
+`PluginGalleryGridHandler::installPlugin`
+    Class: :php:class:`PKP\controllers\grid\plugins\PluginGalleryGridHandler`
+    
+    Parameters: `[$plugin, $pluginFilePath, $fileName, $isUpgrade, &$pluginVersion]`
+
 `PluginRegistry::getCategories`
     Class: :php:class:`PKP\plugins\PluginRegistry
 {
@@ -976,6 +991,13 @@ Hooks
 `
     
     Parameters: `[[&$errors, $publication, $submission, $allowedLocales, $primaryLocale]]`
+
+`Publication::validatePublishWarnings`
+    Class: :php:class:`PKP\publication\Repository
+{
+`
+    
+    Parameters: `[[&$warnings, $publication, $submission, $allowedLocales, $primaryLocale]]`
 
 `Publication::version`
     Class: :php:class:`PKP\publication\Repository
