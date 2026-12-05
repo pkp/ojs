@@ -38,6 +38,18 @@ describe('Submission Wizard', function() {
         cy.get('button:contains("Begin Submission")').click();
     }
 
+    /**
+     * Open the Review step and wait until the wizard has saved the previous
+     * step and checked the submission, so Submit acts on saved data. The
+     * "Checking your submission" notice appears together with the Review
+     * step and stays until both are done.
+     */
+    function openReviewStep(open) {
+        open();
+        cy.contains('Make a Submission: Review');
+        cy.contains('Checking your submission').should('not.exist');
+    }
+
     it('The comments for the editor are converted to a discussion with all editors and authors assigned', function() {
 
         // Start submission, upload a file and go to For the Editors step
@@ -59,7 +71,7 @@ describe('Submission Wizard', function() {
 
         // Add comments for the editor and submit
         cy.setTinyMceContent('commentsForTheEditors-commentsForTheEditors-control', comments);
-        cy.get('button:contains("Continue")').click();
+        openReviewStep(() => cy.get('button:contains("Continue")').click());
         cy.contains(comments);
         cy.get('button:contains("Submit")').click();
         cy.contains('The submission, ' + title + ', will be submitted to Journal of Public Knowledge for editorial review.');
@@ -407,7 +419,7 @@ describe('Submission Wizard', function() {
         });
 
         // All errors should be gone and submit should be allowed.
-        cy.get('.pkpSteps button:contains("Review")').click();
+        openReviewStep(() => cy.get('.pkpSteps button:contains("Review")').click());
         cy.get('*:contains("There are one or more problems")').should('not.exist');
         cy.get('button:contains("Submit")').should('be.enabled');
         cy.get('*:contains("You must upload at least one Article Text file.")').should('not.exist');
@@ -598,11 +610,9 @@ describe('Submission Wizard', function() {
         cy.get('#forTheEditors-subjects-control-fr_CA').type('{downarrow}{enter}', {delay: 0});
 
         // Should be able to submit!
-        cy.get('.pkpSteps button:contains("Review")').click();
+        openReviewStep(() => cy.get('.pkpSteps button:contains("Review")').click());
         cy.get('button:contains("Submit")').click();
         cy.contains('The submission, ' + submission.title.en + ', will be submitted to Journal of Public Knowledge for editorial review.');
-        // delay is needed so previous changes gets pushed, before the submit should be triggered
-        cy.wait(500);
         cy.get('.modal__footer button:contains("Submit")').click();
         cy.get('h1:contains("Submission complete")');
 
