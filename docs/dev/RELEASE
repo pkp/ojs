@@ -78,7 +78,6 @@ file and commit it to the new stable branch.
 6. Place the release notes, upgrade instructions, readme, and any relevant DTDs
     on the OJS website:
 
-    https://pkp.sfu.ca/ojs/README-<VERSION>
     https://pkp.sfu.ca/ojs/RELEASE-<VERSION>
     https://pkp.sfu.ca/ojs/UPGRADE-<VERSION>
     https://pkp.sfu.ca/ojs/dtds
