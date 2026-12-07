@@ -18,15 +18,19 @@ use APP\core\Application;
 use APP\facades\Repo;
 use APP\journal\JournalDAO;
 use APP\template\TemplateManager;
+use DOMDocument;
 use Exception;
 use PKP\core\PKPApplication;
 use PKP\db\DAORegistry;
 use PKP\file\FileManager;
+use PKP\filter\Filter;
 use PKP\filter\FilterDAO;
 use PKP\plugins\ImportExportPlugin;
 
 class PubMedExportPlugin extends ImportExportPlugin
 {
+    public const DTD_URL = 'https://dtd.nlm.nih.gov/ncbi/pubmed/in/';
+
     /**
      * @copydoc Plugin::register()
      *
@@ -160,7 +164,7 @@ class PubMedExportPlugin extends ImportExportPlugin
             }
         }
         libxml_use_internal_errors(true);
-        $submissionXml = $exportFilter->execute($submissions, true);
+        $submissionXml = $this->executeExportFilter($exportFilter, $submissions);
         $xml = $submissionXml->saveXml();
         $errors = array_filter(libxml_get_errors(), function ($a) {
             return $a->level == LIBXML_ERR_ERROR || $a->level == LIBXML_ERR_FATAL;
@@ -198,7 +202,7 @@ class PubMedExportPlugin extends ImportExportPlugin
         }
 
         libxml_use_internal_errors(true);
-        $submissionXml = $exportFilter->execute($input, true);
+        $submissionXml = $this->executeExportFilter($exportFilter, $input);
         $xml = $submissionXml->saveXml();
         $errors = array_filter(libxml_get_errors(), function ($a) {
             return $a->level == LIBXML_ERR_ERROR || $a->level == LIBXML_ERR_FATAL;
@@ -207,6 +211,32 @@ class PubMedExportPlugin extends ImportExportPlugin
             $this->displayXMLValidationErrors($errors, $xml);
         }
         return $xml;
+    }
+
+    /**
+     * Run the export filter, loading the PubMed DTD from the copy bundled with the plugin instead of from NCBI.
+     */
+    public function executeExportFilter(Filter $exportFilter, array $input): DOMDocument
+    {
+        libxml_set_external_entity_loader(fn (?string $publicId, string $systemId, ?array $context) => self::getBundledDtdPath($systemId) ?? $systemId);
+        try {
+            return $exportFilter->execute($input, true);
+        } finally {
+            libxml_set_external_entity_loader(null);
+        }
+    }
+
+    /**
+     * Get the bundled copy of a file from the PubMed DTD set, or null if the URL is not one of them.
+     */
+    public static function getBundledDtdPath(string $systemId): ?string
+    {
+        if (!str_starts_with($systemId, self::DTD_URL)) {
+            return null;
+        }
+        $dtdDir = __DIR__ . DIRECTORY_SEPARATOR . 'dtd' . DIRECTORY_SEPARATOR;
+        $path = realpath($dtdDir . substr($systemId, strlen(self::DTD_URL)));
+        return $path && str_starts_with($path, $dtdDir) && is_file($path) ? $path : null;
     }
 
     /**
