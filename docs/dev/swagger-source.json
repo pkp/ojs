@@ -2490,6 +2490,54 @@
 				}
 			}
 		},
+		"/submissions/{submissionId}/files/{submissionFileId}/download": {
+			"get": {
+				"tags": [
+					"Submissions / Files"
+				],
+				"summary": "Download a submission file.",
+				"description": "Download the current revision of a submission file. You must pass the correct `stageId` when requesting a file.",
+				"produces": [
+					"application/octet-stream"
+				],
+				"parameters": [
+					{
+						"name": "submissionId",
+						"in": "path",
+						"description": "Submission ID",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "submissionFileId",
+						"in": "path",
+						"description": "Submission File ID",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "stageId",
+						"in": "query",
+						"description": "The workflow stage ID of the requested file. For example, `WORKFLOW_STAGE_ID_PRODUCTION`.",
+						"required": true,
+						"type": "integer"
+					}
+				],
+				"responses": {
+					"200": {
+						"x-summary": "Success",
+						"description": "The file contents."
+					},
+					"403": {
+						"x-summary": "Request Unauthorized",
+						"description": "You are not allowed to access the requested file.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					}
+				}
+			}
+		},
 		"/submissions/{submissionId}/files/{submissionFileId}/copy": {
 			"put": {
 				"tags": [
