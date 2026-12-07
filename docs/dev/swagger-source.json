@@ -3046,6 +3046,118 @@
 			}
 		},
 		"/submissions/{submissionId}/publications/{publicationId}/bodyText": {
+			"parameters": [
+				{
+					"name": "contentLocale",
+					"description": "Body-text locale; defaults to the publication locale. A supported submission locale or an existing translation may be selected.",
+					"in": "query",
+					"type": "string"
+				}
+			],
+			"get": {
+				"tags": [
+					"Submissions / Publications"
+				],
+				"summary": "Get localized body text.",
+				"parameters": [
+					{
+						"name": "submissionId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "publicationId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Body-text file metadata, contentLocales (locale codes mapped to labels), citationStyles (an ordered array of {id, label} objects with editor style IDs and localized titles for styles enabled by the journal's Citation Style Language plugin, or only IEEE when the plugin is disabled or unavailable), and bodyTextContent (a JSON string containing doc and optional citationStyle). If the saved citation style is no longer offered, savedCitationStyleLabel contains its localized title when known. If the body-text file has no saved translation for the requested locale, doc is null."
+					},
+					"422": {
+						"description": "Invalid content locale."
+					}
+				}
+			},
+			"put": {
+				"tags": [
+					"Submissions / Publications"
+				],
+				"summary": "Save localized body text.",
+				"consumes": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"name": "contentLocale",
+						"description": "Locale of the body text to save.",
+						"in": "query",
+						"required": true,
+						"type": "string"
+					},
+					{
+						"name": "submissionId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "publicationId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "body",
+						"in": "body",
+						"required": true,
+						"schema": {
+							"type": "object",
+							"required": [
+								"doc"
+							],
+							"properties": {
+								"doc": {
+									"type": "object",
+									"description": "SciFlow document for the selected locale.",
+									"required": [
+										"type"
+									],
+									"properties": {
+										"type": {
+											"type": "string",
+											"enum": [
+												"doc"
+											]
+										},
+										"content": {
+											"type": "array",
+											"items": {
+												"type": "object"
+											}
+										}
+									}
+								},
+								"citationStyle": {
+									"type": "string",
+									"description": "Enabled citation style ID shared across translations. Omit to keep the current style."
+								}
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "The same localized body-text record as GET."
+					},
+					"422": {
+						"description": "Invalid locale, document, or citation style."
+					}
+				}
+			},
 			"post": {
 				"tags": [
 					"Submissions / Publications"
@@ -3135,6 +3247,14 @@
 			}
 		},
 		"/submissions/{submissionId}/publications/{publicationId}/bodyText/pdf": {
+			"parameters": [
+				{
+					"name": "contentLocale",
+					"description": "Language of the generated PDF galley; defaults to the publication locale.",
+					"in": "query",
+					"type": "string"
+				}
+			],
 			"post": {
 				"tags": [
 					"Submissions / Publications"
