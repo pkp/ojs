@@ -1,5 +1,5 @@
 # Runs the Playwright e2e suite for this app on every push/PR. The suite,
-# harness and all CI mechanics live in the pkp-e2e repository — this hook
+# harness and all CI mechanics live in the pkp-e2e repository (pkp/e2e) — this hook
 # only hands it this repo/commit to test.
 name: e2e
 
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   e2e:
-    uses: jardakotesovec/pkp-e2e/.github/workflows/run-app.yml@main
+    uses: pkp/e2e/.github/workflows/run-app.yml@main
     with:
       app: ojs
       app_repo: ${{ github.repository }}
