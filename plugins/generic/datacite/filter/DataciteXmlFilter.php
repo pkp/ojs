@@ -197,16 +197,20 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         // Subjects
         $subjects = [];
         if (!empty($galleyFile) && !empty($genre) && $genre->getSupplementary()) {
-            $subjects = (array) $this->getPrimaryTranslation($galleyFile->getData('subject'), $objectLocalePrecedence);
+            $subject = $this->getPrimaryTranslation($galleyFile->getData('subject'), $objectLocalePrecedence);
+            if (!empty($subject)) {
+                $subjects[] = $subject;
+            }
         } elseif (!empty($article) && !empty($publication)) {
-            $subjects = array_merge(
-                (array) $this->getPrimaryTranslation($publication->getData('keywords'), $objectLocalePrecedence),
-                (array) $this->getPrimaryTranslation($publication->getData('subjects'), $objectLocalePrecedence)
+            $subjects = array_map(
+                static fn ($s) => $s['name'],
+                array_merge(
+                    (array) $this->getPrimaryTranslation($publication->getData('keywords'), $objectLocalePrecedence),
+                    (array) $this->getPrimaryTranslation($publication->getData('subjects'), $objectLocalePrecedence)
+                )
             );
         }
         if (!empty($subjects)) {
-            $subjects = array_map(static fn ($s) => $s['name'], $subjects);
-
             $subjectsNode = $doc->createElementNS($deployment->getNamespace(), 'subjects');
             foreach ($subjects as $subject) {
                 $subjectsNode->appendChild($node = $doc->createElementNS($deployment->getNamespace(), 'subject', htmlspecialchars($subject, ENT_COMPAT, 'UTF-8')));
