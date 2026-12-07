@@ -2998,6 +2998,80 @@
 			}
 		},
 		"/submissions/{submissionId}/publications/{publicationId}/bodyText": {
+			"parameters": [
+				{
+					"name": "contentLocale",
+					"description": "Body-text locale; defaults to the publication locale. A supported submission locale or an existing translation may be selected.",
+					"in": "query",
+					"type": "string"
+				}
+			],
+			"get": {
+				"tags": [
+					"Submissions / Publications"
+				],
+				"summary": "Get localized body text.",
+				"parameters": [
+					{
+						"name": "submissionId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "publicationId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Body-text file metadata, contentLocales (locale codes mapped to labels), citationStyleIds (styles enabled by the journal's Citation Style Language plugin, or only IEEE when the plugin is disabled or unavailable), and bodyTextContent (a JSON string containing doc and optional citationStyle). An unwritten translation returns an empty document."
+					},
+					"422": {
+						"description": "Invalid content locale."
+					}
+				}
+			},
+			"put": {
+				"tags": [
+					"Submissions / Publications"
+				],
+				"summary": "Save localized body text.",
+				"consumes": [
+					"multipart/form-data"
+				],
+				"parameters": [
+					{
+						"name": "submissionId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "publicationId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "bodyText",
+						"description": "JSON containing a document in SciFlow format. Citation style applies to the whole document, not specific locale",
+						"in": "formData",
+						"required": true,
+						"type": "string"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "The same localized body-text record as GET."
+					},
+					"422": {
+						"description": "Invalid locale, document, or citation style."
+					}
+				}
+			},
 			"post": {
 				"tags": [
 					"Submissions / Publications"
@@ -3087,6 +3161,14 @@
 			}
 		},
 		"/submissions/{submissionId}/publications/{publicationId}/bodyText/pdf": {
+			"parameters": [
+				{
+					"name": "contentLocale",
+					"description": "Language of the generated PDF galley; defaults to the publication locale.",
+					"in": "query",
+					"type": "string"
+				}
+			],
 			"post": {
 				"tags": [
 					"Submissions / Publications"
