@@ -13,27 +13,27 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - php-version: 8.2
+          - php-version: 8.3
             validate: 'validate'
-          - php-version: 8.2
+          - php-version: 8.3
             database: pgsql
             test: 'test'
             upgrade: 'upgrade'
             upgrade_test: 'stable-3_3_0,stable-3_4_0,stable-3_5_0'
-          - php-version: 8.2
+          - php-version: 8.3
             database: mariadb
             test: 'test'
             upgrade: 'upgrade'
             upgrade_test: 'stable-3_4_0,stable-3_5_0'
-          - php-version: 8.2
+          - php-version: 8.3
             database: mysql
             test: 'test'
             upgrade: 'upgrade'
             upgrade_test: 'stable-3_3_0,stable-3_4_0,stable-3_5_0'
-          - php-version: 8.3
+          - php-version: 8.4
             database: mysql
             test: 'test'
-          - php-version: 8.3
+          - php-version: 8.4
             database: pgsql
             test: 'test'
     name: ojs-main
