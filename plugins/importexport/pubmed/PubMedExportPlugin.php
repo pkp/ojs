@@ -3,8 +3,8 @@
 /**
  * @file plugins/importexport/pubmed/PubMedExportPlugin.php
  *
- * Copyright (c) 2014-2025 Simon Fraser University
- * Copyright (c) 2003-2025 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class PubMedExportPlugin
@@ -35,8 +35,6 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class PubMedExportPlugin extends ImportExportPlugin
 {
-    public const DTD_URL = 'https://dtd.nlm.nih.gov/ncbi/pubmed/in/';
-
     /**
      * @copydoc Plugin::register()
      *
@@ -262,11 +260,11 @@ class PubMedExportPlugin extends ImportExportPlugin
      */
     public static function getBundledDtdPath(string $systemId): ?string
     {
-        if (!str_starts_with($systemId, self::DTD_URL)) {
+        if (!str_starts_with($systemId, ArticlePubMedXmlFilter::DTD_URL)) {
             return null;
         }
         $dtdDir = __DIR__ . DIRECTORY_SEPARATOR . 'dtd' . DIRECTORY_SEPARATOR;
-        $path = realpath($dtdDir . substr($systemId, strlen(self::DTD_URL)));
+        $path = realpath($dtdDir . substr($systemId, strlen(ArticlePubMedXmlFilter::DTD_URL)));
         return $path && str_starts_with($path, $dtdDir) && is_file($path) ? $path : null;
     }
 
