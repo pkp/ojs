@@ -35,6 +35,8 @@ use PKP\plugins\PluginRegistry;
 
 class ArticlePubMedXmlFilter extends PersistableFilter
 {
+    public const DTD_URL = 'https://dtd.nlm.nih.gov/ncbi/pubmed/in/';
+
     //
     // Implement abstract methods from SubmissionPubMedXmlFilter
     //
@@ -61,7 +63,7 @@ class ArticlePubMedXmlFilter extends PersistableFilter
     {
         // Create the XML document
         $implementation = new \DOMImplementation();
-        $dtd = $implementation->createDocumentType('ArticleSet', '-//NLM//DTD PubMed 2.8//EN', 'https://dtd.nlm.nih.gov/ncbi/pubmed/in/PubMed.dtd');
+        $dtd = $implementation->createDocumentType('ArticleSet', '-//NLM//DTD PubMed 2.8//EN', self::DTD_URL . 'PubMed.dtd');
         $doc = $implementation->createDocument('', '', $dtd);
         $doc->preserveWhiteSpace = false;
         $doc->formatOutput = true;
