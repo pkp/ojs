@@ -14,6 +14,7 @@
 
 namespace APP\plugins\importexport\pubmed\tests;
 
+use APP\plugins\importexport\pubmed\filter\ArticlePubMedXmlFilter;
 use APP\plugins\importexport\pubmed\PubMedExportPlugin;
 use DOMDocument;
 use DOMImplementation;
@@ -65,10 +66,10 @@ class PubMedExportPluginTest extends PKPTestCase
     public function testBundledDtdPath(): void
     {
         $dtdDir = dirname(__DIR__) . '/dtd/';
-        self::assertSame(realpath($dtdDir . 'PubMed.dtd'), PubMedExportPlugin::getBundledDtdPath(PubMedExportPlugin::DTD_URL . 'PubMed.dtd'));
-        self::assertSame(realpath($dtdDir . 'pubmedchars/ISOchars.ent'), PubMedExportPlugin::getBundledDtdPath(PubMedExportPlugin::DTD_URL . 'pubmedchars/ISOchars.ent'));
-        self::assertNull(PubMedExportPlugin::getBundledDtdPath(PubMedExportPlugin::DTD_URL . 'missing.dtd'));
-        self::assertNull(PubMedExportPlugin::getBundledDtdPath(PubMedExportPlugin::DTD_URL . '../PubMedExportPlugin.php'));
+        self::assertSame(realpath($dtdDir . 'PubMed.dtd'), PubMedExportPlugin::getBundledDtdPath(ArticlePubMedXmlFilter::DTD_URL . 'PubMed.dtd'));
+        self::assertSame(realpath($dtdDir . 'pubmedchars/ISOchars.ent'), PubMedExportPlugin::getBundledDtdPath(ArticlePubMedXmlFilter::DTD_URL . 'pubmedchars/ISOchars.ent'));
+        self::assertNull(PubMedExportPlugin::getBundledDtdPath(ArticlePubMedXmlFilter::DTD_URL . 'missing.dtd'));
+        self::assertNull(PubMedExportPlugin::getBundledDtdPath(ArticlePubMedXmlFilter::DTD_URL . '../PubMedExportPlugin.php'));
         self::assertNull(PubMedExportPlugin::getBundledDtdPath('https://example.org/PubMed.dtd'));
     }
 
@@ -102,11 +103,11 @@ class PubMedExportPluginTest extends PKPTestCase
     {
         $this->executeExportFilter(function () {
             $this->loadDtd('https://example.org/other.dtd');
-            $this->loadDtd(PubMedExportPlugin::DTD_URL . 'missing.dtd');
+            $this->loadDtd(ArticlePubMedXmlFilter::DTD_URL . 'missing.dtd');
             return new DOMDocument();
         });
 
-        self::assertSame(['https://example.org/other.dtd', PubMedExportPlugin::DTD_URL . 'missing.dtd'], array_values($this->https::$requested));
+        self::assertSame(['https://example.org/other.dtd', ArticlePubMedXmlFilter::DTD_URL . 'missing.dtd'], array_values($this->https::$requested));
     }
 
     /**
@@ -115,8 +116,8 @@ class PubMedExportPluginTest extends PKPTestCase
     public function testLoaderIsRestored(): void
     {
         $this->executeExportFilter(fn () => new DOMDocument());
-        $this->loadDtd(PubMedExportPlugin::DTD_URL . 'PubMed.dtd');
-        self::assertSame([PubMedExportPlugin::DTD_URL . 'PubMed.dtd'], array_values($this->https::$requested));
+        $this->loadDtd(ArticlePubMedXmlFilter::DTD_URL . 'PubMed.dtd');
+        self::assertSame([ArticlePubMedXmlFilter::DTD_URL . 'PubMed.dtd'], array_values($this->https::$requested));
         $this->https::$requested = [];
 
         try {
@@ -125,9 +126,9 @@ class PubMedExportPluginTest extends PKPTestCase
         } catch (Exception $e) {
             self::assertSame('Export failed', $e->getMessage());
         }
-        $this->loadDtd(PubMedExportPlugin::DTD_URL . 'PubMed.dtd');
+        $this->loadDtd(ArticlePubMedXmlFilter::DTD_URL . 'PubMed.dtd');
 
-        self::assertSame([PubMedExportPlugin::DTD_URL . 'PubMed.dtd'], array_values($this->https::$requested));
+        self::assertSame([ArticlePubMedXmlFilter::DTD_URL . 'PubMed.dtd'], array_values($this->https::$requested));
     }
 
     /**
@@ -136,7 +137,7 @@ class PubMedExportPluginTest extends PKPTestCase
     private function createExportDocument(): DOMDocument
     {
         $implementation = new DOMImplementation();
-        $doc = $implementation->createDocument('', '', $implementation->createDocumentType('ArticleSet', '-//NLM//DTD PubMed 2.8//EN', PubMedExportPlugin::DTD_URL . 'PubMed.dtd'));
+        $doc = $implementation->createDocument('', '', $implementation->createDocumentType('ArticleSet', '-//NLM//DTD PubMed 2.8//EN', ArticlePubMedXmlFilter::DTD_URL . 'PubMed.dtd'));
         $doc->appendChild($articleSet = $doc->createElement('ArticleSet'));
         $articleSet->appendChild($article = $doc->createElement('Article'));
         $article->appendChild($journal = $doc->createElement('Journal'));
