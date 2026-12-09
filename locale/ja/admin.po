@@ -253,4 +253,4 @@ msgstr ""
 #~ msgstr "外観設定が正常に変更されました。"
 
 msgid "admin.settings.statistics.sushiPlatform.isSiteSushiPlatform"
-msgstr ""
+msgstr "すべてのジャーナルのプラットフォームとしてサイトを使用する"

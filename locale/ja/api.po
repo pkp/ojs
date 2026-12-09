@@ -13,7 +13,7 @@ msgid "api.emails.403.disabled"
 msgstr "ご要望のあったお知らせは本誌には掲載されていません。"
 
 msgid "api.submissions.400.wrongContext"
-msgstr ""
+msgstr "リクエストされた投稿はこのジャーナルに属していません。"
 
 msgid "api.submissions.403.cantChangeContext"
 msgstr "投稿したジャーナルを変更することはできません。"
@@ -45,13 +45,13 @@ msgid "api.contexts.404.contextNotFound"
 msgstr "ご希望のジャーナルが見つかりませんでした。"
 
 msgid "api.dois.403.contextsNotMatched"
-msgstr ""
+msgstr "リクエストされた DOI はこのジャーナルに属していません。"
 
 msgid "api.dois.400.noRegistrationAgencyConfigured"
-msgstr ""
+msgstr "このジャーナルには DOI 登録機関が設定されていません。"
 
 msgid "api.dois.400.depositFailed"
-msgstr ""
+msgstr "一部のアイテムが正常に登録されませんでした。各アイテムのエラーメッセージを確認してください。"
 
 msgid "api.emailTemplates.403.notAllowedChangeContext"
 msgstr "このメールテンプレートを別のジャーナルに移す権限はありません。"
@@ -68,8 +68,11 @@ msgstr "ご要望のあった出版物は、この投稿の一部ではありま
 msgid "api.submissionFiles.400.badRepresentationAssocType"
 msgstr "このファイルステージのファイルをゲラ刷りと関連付けることはできません。"
 
+msgid "api.publications.403.paymentFeesNotEnabled"
+msgstr "出版物の支払い手数料が有効になっていないため、投稿支払いフォームは利用できません。"
+
 msgid "api.submission.400.inactiveSection"
-msgstr ""
+msgstr "このセクションは現在、投稿を受け付けていません。"
 
 #~ msgid "api.submissions.403.contextRequired"
 #~ msgstr ""
