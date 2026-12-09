@@ -1,7 +1,7 @@
 title: OMP/OJS/OPS Editorial View Accessibility Conformance Report
 product:
   name: OMP/OJS/OPS Editorial View
-  version: '3.5'
+  version: '3.5.0-7'
   description: >-
     The Editorial View that ships with OJS, OMP, and OPS is designed to work
     great for a broad range of users. It employs a common, straightforward
@@ -24,7 +24,7 @@ vendor:
   phone: ''
   website: http://pkp.sfu.ca/
 report_date: '2026-03-05'
-last_modified_date: '2026-07-03'
+last_modified_date: '2026-12-07'
 version: 3
 notes: >-
   OJS, OMP, and OPS are authoring platforms — authors submit manuscripts,
@@ -264,11 +264,7 @@ chapters:
 
                 [9355](https://github.com/pkp/pkp-lib/issues/9355),
 
-                [9357](https://github.com/pkp/pkp-lib/issues/9357),
-
-                [12467](https://github.com/pkp/pkp-lib/issues/12467),
-
-                [12839](https://github.com/pkp/pkp-lib/issues/12839)
+                [12467](https://github.com/pkp/pkp-lib/issues/12467)
           - name: electronic-docs
             adherence:
               level: ''
@@ -811,7 +807,7 @@ chapters:
                 All open WCAG 3.3.1 issue(s): 
 
 
-                [12599](https://github.com/pkp/pkp-lib/issues/1283125996) 
+                [12599](https://github.com/pkp/pkp-lib/issues/12599) 
           - name: electronic-docs
             adherence:
               level: ''
@@ -847,9 +843,7 @@ chapters:
 
                 All open WCAG 3.3.2 issue(s): 
 
-                [9347](https://github.com/pkp/pkp-lib/issues/9347),
-
-                [9347](https://github.com/pkp/pkp-lib/issues/9348),
+                [9348](https://github.com/pkp/pkp-lib/issues/9348),
 
                 [9349](https://github.com/pkp/pkp-lib/issues/9349),
 
@@ -926,11 +920,7 @@ chapters:
 
                 [12709](https://github.com/pkp/pkp-lib/issues/12709),
 
-                [12719](https://github.com/pkp/pkp-lib/issues/12719),
-
-                [12723](https://github.com/pkp/pkp-lib/issues/12723),
-
-                [12837](https://github.com/pkp/pkp-lib/issues/12837)
+                [12723](https://github.com/pkp/pkp-lib/issues/12723)
           - name: electronic-docs
             adherence:
               level: ''
@@ -1051,10 +1041,6 @@ chapters:
 
 
                 All open WCAG 1.4.3 issue(s): 
-
-                [9333](https://github.com/pkp/pkp-lib/issues/9333),
-
-                [9353](https://github.com/pkp/pkp-lib/issues/9353),
 
                 [12650](https://github.com/pkp/pkp-lib/issues/12650)
           - name: electronic-docs
@@ -1267,9 +1253,7 @@ chapters:
 
                 [9356](https://github.com/pkp/pkp-lib/issues/9356),
 
-                [9358](https://github.com/pkp/pkp-lib/issues/9358),
-
-                [12727](https://github.com/pkp/pkp-lib/issues/12727)
+                [9358](https://github.com/pkp/pkp-lib/issues/9358)
           - name: electronic-docs
             adherence:
               level: ''
