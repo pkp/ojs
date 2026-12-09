@@ -264,9 +264,7 @@ chapters:
 
                 [9355](https://github.com/pkp/pkp-lib/issues/9355),
 
-                [12467](https://github.com/pkp/pkp-lib/issues/12467),
-
-                [12839](https://github.com/pkp/pkp-lib/issues/12839)
+                [12467](https://github.com/pkp/pkp-lib/issues/12467)
           - name: electronic-docs
             adherence:
               level: ''
@@ -922,8 +920,6 @@ chapters:
 
                 [12709](https://github.com/pkp/pkp-lib/issues/12709),
 
-                [12719](https://github.com/pkp/pkp-lib/issues/12719),
-
                 [12723](https://github.com/pkp/pkp-lib/issues/12723)
           - name: electronic-docs
             adherence:
@@ -1045,8 +1041,6 @@ chapters:
 
 
                 All open WCAG 1.4.3 issue(s): 
-
-                [9353](https://github.com/pkp/pkp-lib/issues/9353),
 
                 [12650](https://github.com/pkp/pkp-lib/issues/12650)
           - name: electronic-docs
