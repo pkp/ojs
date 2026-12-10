@@ -37,6 +37,7 @@ class MetricsMigration extends \PKP\migration\Migration
             $table->index(['context_id'], 'metrics_context_context_id');
 
             $table->date('date');
+            $table->index(['date'], 'metrics_context_date');
             $table->integer('metric');
         });
 
@@ -65,6 +66,7 @@ class MetricsMigration extends \PKP\migration\Migration
             $table->bigInteger('file_type')->nullable();
             $table->bigInteger('assoc_type');
             $table->date('date');
+            $table->index(['date'], 'ms_date');
             $table->integer('metric');
 
             $table->index(['context_id', 'submission_id', 'assoc_type', 'file_type'], 'ms_context_id_submission_id_assoc_type_file_type');
@@ -90,6 +92,7 @@ class MetricsMigration extends \PKP\migration\Migration
             $table->index(['issue_galley_id'], 'metrics_issue_issue_galley_id');
 
             $table->date('date');
+            $table->index(['date'], 'metrics_issue_date');
             $table->integer('metric');
 
             $table->index(['context_id', 'issue_id'], 'metrics_issue_context_id_issue_id');
@@ -111,6 +114,7 @@ class MetricsMigration extends \PKP\migration\Migration
             $table->index(['submission_id'], 'metrics_counter_submission_daily_submission_id');
 
             $table->date('date');
+            $table->index(['date'], 'msd_date');
             $table->integer('metric_investigations');
             $table->integer('metric_investigations_unique');
             $table->integer('metric_requests');
@@ -133,6 +137,7 @@ class MetricsMigration extends \PKP\migration\Migration
             $table->index(['submission_id'], 'metrics_counter_submission_monthly_submission_id');
 
             $table->integer('month');
+            $table->index(['month'], 'msm_month');
             $table->integer('metric_investigations');
             $table->integer('metric_investigations_unique');
             $table->integer('metric_requests');
@@ -161,6 +166,7 @@ class MetricsMigration extends \PKP\migration\Migration
             $table->index(['institution_id'], 'metrics_counter_submission_institution_daily_institution_id');
 
             $table->date('date');
+            $table->index(['date'], 'msid_date');
             $table->integer('metric_investigations');
             $table->integer('metric_investigations_unique');
             $table->integer('metric_requests');
@@ -187,6 +193,7 @@ class MetricsMigration extends \PKP\migration\Migration
             $table->index(['institution_id'], 'metrics_counter_submission_institution_monthly_institution_id');
 
             $table->integer('month');
+            $table->index(['month'], 'msim_month');
             $table->integer('metric_investigations');
             $table->integer('metric_investigations_unique');
             $table->integer('metric_requests');
@@ -215,6 +222,7 @@ class MetricsMigration extends \PKP\migration\Migration
             $table->string('region', 3)->default('');
             $table->string('city', 255)->default('');
             $table->date('date');
+            $table->index(['date'], 'msgd_date');
             $table->integer('metric');
             $table->integer('metric_unique');
 
@@ -245,6 +253,7 @@ class MetricsMigration extends \PKP\migration\Migration
             $table->string('region', 3)->default('');
             $table->string('city', 255)->default('');
             $table->integer('month');
+            $table->index(['month'], 'msgm_month');
             $table->integer('metric');
             $table->integer('metric_unique');
 
@@ -339,7 +348,7 @@ class MetricsMigration extends \PKP\migration\Migration
             $table->string('city', 255)->default('');
             $table->string('load_id', 50);
 
-            $table->index(['load_id', 'context_id', 'ip', 'user_agent'], 'usii_load_id_context_id_ip_ua');
+            $table->index(['load_id', 'context_id', 'ip', 'user_agent', 'submission_id', 'date'], 'usii_load_id_context_id_ip_ua_submission_id_date');
         });
 
         // Usage stats unique item requests temporary records
@@ -376,7 +385,7 @@ class MetricsMigration extends \PKP\migration\Migration
             $table->string('city', 255)->default('');
             $table->string('load_id', 50);
 
-            $table->index(['load_id', 'context_id', 'ip', 'user_agent'], 'usir_load_id_context_id_ip_ua');
+            $table->index(['load_id', 'context_id', 'ip', 'user_agent', 'submission_id', 'date'], 'usir_load_id_context_id_ip_ua_submission_id_date');
         });
 
         // Usage stats institution temporary records
