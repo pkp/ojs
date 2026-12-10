@@ -5,12 +5,15 @@ on:
   pull_request:
     branches:
       ['main']
+    types: [opened, synchronize, reopened, closed]
 name: ojs-main
+run-name: "${{ github.event.action == 'closed' && format('Cancel CI for closed PR #{0}', github.event.pull_request.number) || '' }}"
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   ojs:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
