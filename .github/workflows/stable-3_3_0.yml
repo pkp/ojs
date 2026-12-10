@@ -6,6 +6,9 @@ on:
     branches:
       ['stable-3_3_0']
 name: ojs-stable-3_3_0
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   ojs:
     runs-on: ubuntu-24.04
