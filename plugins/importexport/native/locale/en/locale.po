@@ -73,6 +73,11 @@ msgstr ""
 msgid "plugins.importexport.native.error.unknownSection"
 msgstr "Unknown section {$param}"
 
+msgid "plugins.importexport.native.error.missingSection"
+msgstr ""
+"The article \"{$articleTitle}\" was not imported because it does not have a "
+"section."
+
 msgid "plugins.importexport.common.error.invalidFileExtension"
 msgstr "A cover image with an invalid file extension was specified."
 
