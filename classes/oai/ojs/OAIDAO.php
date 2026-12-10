@@ -3,8 +3,8 @@
 /**
  * @file classes/oai/ojs/OAIDAO.php
  *
- * Copyright (c) 2014-2021 Simon Fraser University
- * Copyright (c) 2003-2021 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class OAIDAO
@@ -185,7 +185,7 @@ class OAIDAO extends PKPOAIDAO
             $sectionId = 0;
             $sections = Repo::section()->getCollector()->filterByContextIds([$journalId])->getMany();
             foreach ($sections as $section) {
-                if ($sectionSpec == OAIUtils::toValidSetSpec($section->getLocalizedAbbrev())) {
+                if (self::setSpec($journal, $section) === $journal->getPath() . ':' . $sectionSpec) {
                     $sectionId = $section->getId();
                     break;
                 }
@@ -197,10 +197,12 @@ class OAIDAO extends PKPOAIDAO
 
     public static function setSpec($journal, $section = null): string
     {
-        // journal path is already restricted to ascii alphanumeric, '-' and '_'
-        return isset($section)
-            ? $journal->getPath() . ':' . OAIUtils::toValidSetSpec($section->getLocalizedAbbrev())
-            : $journal->getPath();
+        if (!isset($section)) {
+            // journal path is already restricted to ascii alphanumeric, '-' and '_'
+            return $journal->getPath();
+        }
+        $sectionSpec = OAIUtils::toValidSetSpec($section->getLocalizedAbbrev() ?? '');
+        return $journal->getPath() . ':' . ($sectionSpec !== '' ? $sectionSpec : 'section-' . $section->getId());
     }
 
     //

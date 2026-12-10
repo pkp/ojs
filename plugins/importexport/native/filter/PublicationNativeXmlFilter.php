@@ -3,8 +3,8 @@
 /**
  * @file plugins/importexport/native/filter/PublicationNativeXmlFilter.php
  *
- * Copyright (c) 2014-2021 Simon Fraser University
- * Copyright (c) 2000-2021 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2000-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class PublicationNativeXmlFilter
@@ -16,6 +16,7 @@
 
 namespace APP\plugins\importexport\native\filter;
 
+use APP\core\Application;
 use APP\facades\Repo;
 use APP\plugins\importexport\native\NativeImportExportDeployment;
 use APP\publication\Publication;
@@ -56,7 +57,14 @@ class PublicationNativeXmlFilter extends \PKP\plugins\importexport\native\filter
         if ($sectionId = $entity->getData('sectionId')) {
             $section = Repo::section()->get($sectionId);
             assert(isset($section));
-            $entityNode->setAttribute('section_ref', $section->getLocalizedAbbrev());
+            $sectionAbbrev = $section->getLocalizedAbbrev();
+            if ($sectionAbbrev === null) {
+                $deployment->addWarning(Application::ASSOC_TYPE_PUBLICATION, $entity->getId(), __('plugins.importexport.native.export.error.sectionAbbrevMissing', [
+                    'articleTitle' => $entity->getLocalizedFullTitle(),
+                    'sectionTitle' => $section->getLocalizedData('title') ?? '',
+                ]));
+            }
+            $entityNode->setAttribute('section_ref', $sectionAbbrev ?? '');
         }
 
         // if this is a published submission and not part/subelement of an issue element
