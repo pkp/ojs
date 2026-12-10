@@ -78,6 +78,13 @@ msgstr ""
 "The article \"{$articleTitle}\" was not imported because it does not have a "
 "section."
 
+msgid "plugins.importexport.native.export.error.sectionAbbrevMissing"
+msgstr ""
+"The article \"{$articleTitle}\" was exported without a section because its "
+"section \"{$sectionTitle}\" does not have an abbreviation. Add an abbreviation "
+"to the section and export the article again, or the exported file will not "
+"import."
+
 msgid "plugins.importexport.common.error.invalidFileExtension"
 msgstr "A cover image with an invalid file extension was specified."
 
