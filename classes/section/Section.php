@@ -8,8 +8,8 @@
 /**
  * @file classes/section/Section.php
  *
- * Copyright (c) 2014-2023 Simon Fraser University
- * Copyright (c) 2003-2023 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class Section
@@ -25,8 +25,12 @@ namespace APP\section;
 
 class Section extends \PKP\section\PKPSection
 {
-    /* Because abbrev is required, there must be at least one abbrev. */
-    public function getLocalizedAbbrev(): string
+    /**
+     * Get the section's abbreviation in the current locale, falling back to the
+     * primary locale or any available locale. Returns null when the section has
+     * no abbreviation, which can happen with sections created by old versions or imports.
+     */
+    public function getLocalizedAbbrev(): ?string
     {
         return $this->getLocalizedData('abbrev');
     }
