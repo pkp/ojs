@@ -3,8 +3,8 @@
 /**
  * @file plugins/importexport/native/filter/NativeXmlPublicationFilter.php
  *
- * Copyright (c) 2014-2021 Simon Fraser University
- * Copyright (c) 2000-2021 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2000-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class NativeXmlPublicationFilter
@@ -22,6 +22,7 @@ use APP\issue\Issue;
 use APP\plugins\importexport\native\NativeImportExportDeployment;
 use APP\publication\Publication;
 use DOMElement;
+use Exception;
 use PKP\filter\Filter;
 use PKP\plugins\importexport\PKPImportExportFilter;
 
@@ -35,17 +36,17 @@ class NativeXmlPublicationFilter extends \PKP\plugins\importexport\native\filter
      */
     public function handleElement($node)
     {
-        $deployment = $this->getDeployment();
-        $context = $deployment->getContext();
+        $context = $this->getDeployment()->getContext();
         $sectionAbbrev = $node->getAttribute('section_ref');
-        if ($sectionAbbrev !== '') {
-            $section = Repo::section()->getCollector()->filterByContextIds([$context->getId()])->filterByAbbrevs([$sectionAbbrev])->getMany()->first();
-            if (!$section) {
-                $deployment->addError(Application::ASSOC_TYPE_SUBMISSION, null, __('plugins.importexport.native.error.unknownSection', ['param' => $sectionAbbrev]));
-            } else {
-                return parent::handleElement($node);
-            }
+        if ($sectionAbbrev === '') {
+            $titleNodes = $node->getElementsByTagName('title');
+            throw new Exception(__('plugins.importexport.native.error.missingSection', ['articleTitle' => $titleNodes->item(0)?->textContent ?? '']));
         }
+        $section = Repo::section()->getCollector()->filterByContextIds([$context->getId()])->filterByAbbrevs([$sectionAbbrev])->getMany()->first();
+        if (!$section) {
+            throw new Exception(__('plugins.importexport.native.error.unknownSection', ['param' => $sectionAbbrev]));
+        }
+        return parent::handleElement($node);
     }
 
     /**
