@@ -3075,7 +3075,7 @@
 				],
 				"responses": {
 					"200": {
-						"description": "Body-text file metadata, contentLocales (locale codes mapped to labels), citationStyles (an ordered array of {id, label} objects with editor style IDs and localized titles for styles enabled by the journal's Citation Style Language plugin, or only IEEE when the plugin is disabled or unavailable), and bodyTextContent (a JSON string containing doc and optional citationStyle). If the saved citation style is no longer enabled for the journal, savedCitationStyleLabel provides its localized name when available. If the body-text file has no saved translation for the requested locale, doc is null."
+						"description": "Body-text file metadata, contentLocales (locale codes mapped to labels), citationStyles (an ordered array of {id, label} objects with editor style IDs and localized titles for styles enabled by the journal's Citation Style Language plugin, or only IEEE when the plugin is disabled or unavailable), bibliographyHeading (the references heading in the selected body-text locale), and bodyTextContent (a JSON string containing doc and optional citationStyle). If the saved citation style is no longer enabled for the journal, savedCitationStyleLabel provides its localized name when available. If the body-text file has no saved translation for the requested locale, doc is null."
 					},
 					"422": {
 						"description": "Invalid content locale."
@@ -3086,7 +3086,7 @@
 				"tags": [
 					"Submissions / Publications"
 				],
-				"summary": "Save localized body text.",
+				"summary": "Save localized body text and optionally update the publication's citation order.",
 				"consumes": [
 					"application/json"
 				],
@@ -3144,6 +3144,16 @@
 								"citationStyle": {
 									"type": "string",
 									"description": "Enabled citation style ID shared across translations. Omit to keep the current style."
+								},
+								"citationOrder": {
+									"type": "array",
+									"description": "Reference IDs in order of first citation in the text, shared across translations. Uncited references follow in their existing order. Omit when only the citation style changes.",
+									"uniqueItems": true,
+									"items": {
+										"type": "integer",
+										"minimum": 1
+									},
+									"example": [42, 17]
 								}
 							}
 						}
@@ -3151,10 +3161,10 @@
 				],
 				"responses": {
 					"200": {
-						"description": "Body-text file metadata, contentLocales (locale codes mapped to labels), citationStyles (an ordered array of {id, label} objects with editor style IDs and localized titles for styles enabled by the journal's Citation Style Language plugin, or only IEEE when the plugin is disabled or unavailable), and bodyTextContent (a JSON string containing the saved doc and optional citationStyle). If the saved citation style is no longer enabled for the journal, savedCitationStyleLabel provides its localized name when available."
+						"description": "Body-text file metadata, contentLocales (locale codes mapped to labels), citationStyles (an ordered array of {id, label} objects with editor style IDs and localized titles for styles enabled by the journal's Citation Style Language plugin, or only IEEE when the plugin is disabled or unavailable), bibliographyHeading (the references heading in the selected body-text locale), and bodyTextContent (a JSON string containing the saved doc and optional citationStyle). If the saved citation style is no longer enabled for the journal, savedCitationStyleLabel provides its localized name when available."
 					},
 					"422": {
-						"description": "Invalid locale, document, or citation style."
+						"description": "Invalid locale, document, citation style, or citation order."
 					}
 				}
 			},
