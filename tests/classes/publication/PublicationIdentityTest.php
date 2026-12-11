@@ -29,7 +29,7 @@ use PKP\services\PKPSchemaService;
 use PKP\site\Site;
 use PKP\tests\PKPTestCase;
 
-#[CoversClass(HasContextIdentityMetadata::class)]
+#[CoversTrait(HasContextIdentityMetadata::class)]
 #[CoversClass(Publication::class)]
 class PublicationIdentityTest extends PKPTestCase
 {
