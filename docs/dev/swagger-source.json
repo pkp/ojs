@@ -2998,6 +2998,44 @@
 			}
 		},
 		"/submissions/{submissionId}/publications/{publicationId}/bodyText": {
+			"put": {
+				"tags": [
+					"Submissions / Publications"
+				],
+				"summary": "Save publication body text and optionally its bibliography order.",
+				"consumes": [
+					"multipart/form-data"
+				],
+				"parameters": [
+					{
+						"name": "submissionId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "publicationId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "bodyText",
+						"description": "Serialized JSON containing doc, citationStyle, and optionally citationOrder (an array of unique cited reference IDs in bibliography order). Uncited references follow in their existing order. Omit citationOrder to leave sequences unchanged.",
+						"in": "formData",
+						"required": true,
+						"type": "string"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "The saved body-text file."
+					},
+					"400": {
+						"description": "Missing body text or malformed citation order."
+					}
+				}
+			},
 			"post": {
 				"tags": [
 					"Submissions / Publications"
