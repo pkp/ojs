@@ -178,6 +178,7 @@
 		<migration class="PKP\migration\upgrade\v3_5_0\I12133_FixCategorySort"/>
         <migration class="PKP\migration\upgrade\v3_5_0\I13283_RestoreDegradedOrcidFunctionality"/>
 		<migration class="PKP\migration\upgrade\v3_5_0\I13778_RepairRenamedLocaleDefaults"/>
+		<migration class="PKP\migration\upgrade\v3_5_0\I13000_UsageStatsIndexes"/>
 		<code function="downloadIPGeoDB" />
 		<note file="docs/release-notes/README-3.5.0" />
 	</upgrade>
@@ -197,6 +198,7 @@
 		<migration class="APP\migration\upgrade\v3_5_0\I13562_RepairWeblateUILocales"/>
 		<migration class="PKP\migration\upgrade\v3_4_0\I11758_RedispatchRegionCodesFixingJobs"/>
         <migration class="PKP\migration\upgrade\v3_5_0\I13778_RepairRenamedLocaleDefaults"/>
+		<migration class="PKP\migration\upgrade\v3_5_0\I13000_UsageStatsIndexes"/>
 	</upgrade>
 
 	<!-- update plugin configuration - should be done as the final upgrade task -->

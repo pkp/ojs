@@ -20,9 +20,9 @@ use APP\statistics\TemporaryItemInvestigationsDAO;
 use APP\statistics\TemporaryItemRequestsDAO;
 use APP\statistics\TemporaryTotalsDAO;
 use PKP\db\DAORegistry;
-use PKP\jobs\BaseJob;
+use PKP\jobs\statistics\CompileMetricsFromTemporaryRecordsJob;
 
-class CompileCounterSubmissionDailyMetrics extends BaseJob
+class CompileCounterSubmissionDailyMetrics extends CompileMetricsFromTemporaryRecordsJob
 {
     /**
      * Create a new job instance.
