@@ -3003,8 +3003,9 @@
 					"Submissions / Publications"
 				],
 				"summary": "Save publication body text and optionally its bibliography order.",
+				"description": "Send a URL-encoded PUT request. The editor sends the same field as multipart form data using POST with X-Http-Method-Override: PUT.",
 				"consumes": [
-					"multipart/form-data"
+					"application/x-www-form-urlencoded"
 				],
 				"parameters": [
 					{
