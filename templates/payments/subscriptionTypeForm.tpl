@@ -38,9 +38,10 @@
 		{fbvElement type="textarea" name="description" id="description" value=$description rich=true multilingual=true}
 	{/fbvFormSection}
 
-	{fbvFormSection title="manager.subscriptionTypes.form.cost"}
+	{fbvFormSection label="manager.subscriptionTypes.form.cost"}
+		<div class="description" id="costDescription">{translate key="manager.subscriptionTypes.form.costInstructions"}</div>
 		{fbvElement type="select" required=true name="currency" id="currency" selected=$currency from=$validCurrencies label="manager.subscriptionTypes.form.currency" size=$fbvStyles.size.SMALL inline=true translate=false}
-		{fbvElement type="text" required=true name="cost" id="cost" value=$cost label="manager.subscriptionTypes.form.cost" description="manager.subscriptionTypes.form.costInstructions" size=$fbvStyles.size.SMALL inline=true}
+		{fbvElement type="text" required=true name="cost" id="cost" value=$cost label="manager.subscriptionTypes.form.cost" size=$fbvStyles.size.SMALL inline=true aria-describedby="costDescription"}
 	{/fbvFormSection}
 
 	{fbvFormSection label="manager.subscriptionTypes.form.format"}
