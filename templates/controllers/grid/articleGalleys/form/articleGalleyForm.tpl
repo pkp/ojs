@@ -25,8 +25,8 @@
 <form class="pkp_form" id="articleGalleyForm" method="post" action="{url op="updateGalley" submissionId=$submissionId publicationId=$publicationId representationId=$representationId}">
 	{csrf}
 	{fbvFormArea id="galley"}
-		{fbvFormSection title="submission.layout.galleyLabel" required=true}
-			{fbvElement type="text" label="submission.layout.galleyLabelInstructions" value=$label id="label" size=$fbvStyles.size.MEDIUM inline=true required=true disabled=$formDisabled}
+		{fbvFormSection}
+			{fbvElement type="text" label="submission.layout.galleyLabel" description="submission.layout.galleyLabelInstructions" value=$label id="label" size=$fbvStyles.size.MEDIUM inline=true required=true disabled=$formDisabled}
 		{/fbvFormSection}
 		{fbvFormSection}
 			{fbvElement type="select" id="locale" label="common.language" from=$supportedLocales selected=$locale|default:$formLocale size=$fbvStyles.size.MEDIUM translate=false inline=true required=true disabled=$formDisabled}
@@ -37,8 +37,8 @@
 				{fbvElement type="text" id="urlRemote" label="submission.layout.galley.remoteURL" value=$urlRemote disabled=$formDisabled}
 			</div>
 		{/fbvFormSection}
-		{fbvFormSection id="urlPathSection" title="publication.urlPath"}
-			{fbvElement type="text" label="publication.urlPath.description" value=$urlPath id="urlPath" size=$fbvStyles.size.MEDIUM inline=true disabled=$formDisabled}
+		{fbvFormSection id="urlPathSection"}
+			{fbvElement type="text" label="publication.urlPath" description="publication.urlPath.description" value=$urlPath id="urlPath" size=$fbvStyles.size.MEDIUM inline=true disabled=$formDisabled}
 		{/fbvFormSection}
 	{/fbvFormArea}
 

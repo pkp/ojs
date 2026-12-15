@@ -33,9 +33,9 @@
 				{fbvElement type="radio" id="displayPage-announcement" name="displayPage" value="announcement" checked=$displayPage|compare:"announcement" label="plugins.generic.announcementfeed.settings.announcement"}
 			{/fbvFormSection}
 
-			{fbvFormSection list=true}
-				{translate key="plugins.generic.announcementfeed.settings.recentAnnouncements1"}
-				{fbvElement type="text" id="recentItems" value=$recentItems label="plugins.generic.announcementfeed.settings.recentAnnouncements2" size=$fbvStyles.size.SMALL}
+			{fbvFormSection label="plugins.generic.announcementfeed.settings.recentAnnouncements1" for="recentItems"}
+				{fbvElement type="text" id="recentItems" value=$recentItems size=$fbvStyles.size.SMALL inline=true}
+				<div class="inline">{translate key="plugins.generic.announcementfeed.settings.recentAnnouncements2"}</div>
 			{/fbvFormSection}
 		{/fbvFormArea}
 

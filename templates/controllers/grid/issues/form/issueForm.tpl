@@ -41,14 +41,14 @@
 		{assign var=issuePublished value=false}
 	{/if}
 
-		{fbvFormArea id="datePublishedArea" title="editor.issues.datePublished"}
+		{fbvFormArea id="datePublishedArea"}
 			{fbvFormSection}
 				{if !$issuePublished}
 			        {assign var=notPublishedDescription value="editor.issues.datePublished.notPublished.description"}
 			    {else}
 			        {assign var=notPublishedDescription value=""}
 			    {/if}
-				{fbvElement type="text" id="datePublished" value=$datePublished size=$fbvStyles.size.SMALL class="datepicker" autocomplete="off" label=$notPublishedDescription}
+				{fbvElement type="text" id="datePublished" value=$datePublished size=$fbvStyles.size.SMALL class="datepicker" autocomplete="off" label="editor.issues.datePublished" description=$notPublishedDescription}
 			{/fbvFormSection}
 		{/fbvFormArea}
 
@@ -87,11 +87,8 @@
 					</div>
 
 					<div class="data">
-						<span class="title">
-							{translate key="common.altText"}
-						</span>
 						<span class="value">
-							{fbvElement type="text" id="coverImageAltText" label="common.altTextInstructions" value=$coverImageAltText}
+							{fbvElement type="text" id="coverImageAltText" label="common.altText" description="common.altTextInstructions" value=$coverImageAltText}
 						</span>
 
 						<div id="{$deleteCoverImageLinkAction->getId()}" class="actions">
@@ -103,8 +100,8 @@
 		{/fbvFormSection}
 	{/fbvFormArea}
 
-	{fbvFormSection title="publication.urlPath"}
-		{fbvElement type="text" label="publication.urlPath.description" value=$urlPath id="urlPath" size=$fbvStyles.size.MEDIUM inline=true}
+	{fbvFormSection}
+		{fbvElement type="text" label="publication.urlPath" description="publication.urlPath.description" value=$urlPath id="urlPath" size=$fbvStyles.size.MEDIUM inline=true}
 	{/fbvFormSection}
 
 	{foreach from=$pubIdPlugins item=pubIdPlugin}

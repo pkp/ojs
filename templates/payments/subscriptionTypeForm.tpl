@@ -47,8 +47,8 @@
 		{fbvElement type="select" required=true name="format" id="format" selected=$format from=$validFormats size=$fbvStyles.size.SMALL translate=false inline=true}
 	{/fbvFormSection}
 
-	{fbvFormSection label="manager.subscriptionTypes.form.duration"}
-		{fbvElement type="text" name="duration" id="duration" value=$duration size=$fbvStyles.size.SMALL label="manager.subscriptionTypes.form.durationInstructions" inline=true}
+	{fbvFormSection}
+		{fbvElement type="text" name="duration" id="duration" value=$duration size=$fbvStyles.size.SMALL label="manager.subscriptionTypes.form.duration" description="manager.subscriptionTypes.form.durationInstructions" inline=true}
 	{/fbvFormSection}
 
 	{fbvFormSection title="manager.subscriptionTypes.form.subscriptions" list=true}
