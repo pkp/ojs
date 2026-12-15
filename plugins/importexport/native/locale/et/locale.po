@@ -42,9 +42,6 @@ msgstr "Jätkamiseks palun lae fail üles \"Import\" sektsiooni."
 msgid "plugins.importexport.native.importComplete"
 msgstr "Importimine on edukalt lõpetatud. Imporditi järgnevad objektid:"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Tundmatu sektsioon {$param}"
-
 msgid "plugins.importexport.common.error.invalidFileExtension"
 msgstr "Tuvastati ebasobiva laiendiga kaanepildi fail."
 

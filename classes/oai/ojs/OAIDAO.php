@@ -201,7 +201,7 @@ class OAIDAO extends PKPOAIDAO
             // journal path is already restricted to ascii alphanumeric, '-' and '_'
             return $journal->getPath();
         }
-        $sectionSpec = OAIUtils::toValidSetSpec($section->getLocalizedAbbrev() ?? '');
+        $sectionSpec = OAIUtils::toValidSetSpec($section->getLocalizedAbbrev());
         return $journal->getPath() . ':' . ($sectionSpec !== '' ? $sectionSpec : 'section-' . $section->getId());
     }
 
