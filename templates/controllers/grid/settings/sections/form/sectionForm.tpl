@@ -35,8 +35,8 @@
 	{/fbvFormArea}
 
 	{fbvFormArea id="sectionMisc"}
-		{fbvFormSection title="manager.sections.wordCount" for="wordCount" inline=true size=$fbvStyles.size.MEDIUM}
-			{fbvElement type="text" id="wordCount" value=$wordCount maxlength="80" label="manager.sections.wordCountInstructions"}
+		{fbvFormSection inline=true size=$fbvStyles.size.MEDIUM}
+			{fbvElement type="text" id="wordCount" value=$wordCount maxlength="80" label="manager.sections.wordCount" description="manager.sections.wordCountInstructions"}
 		{/fbvFormSection}
 
 		{if count($reviewFormOptions)>0}
@@ -59,8 +59,8 @@
 			{fbvElement type="checkbox" id="hideAuthor" checked=$hideAuthor label="manager.sections.hideTocAuthor"}
 		{/fbvFormSection}
 
-		{fbvFormSection for="identifyType" title="manager.sections.identifyType"}
-			{fbvElement type="text" id="identifyType" label="manager.sections.identifyTypeExamples" value=$identifyType multilingual=true size=$fbvStyles.size.MEDIUM}
+		{fbvFormSection}
+			{fbvElement type="text" id="identifyType" label="manager.sections.identifyType" description="manager.sections.identifyTypeExamples" value=$identifyType multilingual=true size=$fbvStyles.size.MEDIUM}
 		{/fbvFormSection}
 	{/fbvFormArea}
 

@@ -38,17 +38,18 @@
 		{fbvElement type="textarea" name="description" id="description" value=$description rich=true multilingual=true}
 	{/fbvFormSection}
 
-	{fbvFormSection title="manager.subscriptionTypes.form.cost"}
+	{fbvFormSection label="manager.subscriptionTypes.form.cost"}
+		<div class="description" id="costDescription">{translate key="manager.subscriptionTypes.form.costInstructions"}</div>
 		{fbvElement type="select" required=true name="currency" id="currency" selected=$currency from=$validCurrencies label="manager.subscriptionTypes.form.currency" size=$fbvStyles.size.SMALL inline=true translate=false}
-		{fbvElement type="text" required=true name="cost" id="cost" value=$cost label="manager.subscriptionTypes.form.cost" description="manager.subscriptionTypes.form.costInstructions" size=$fbvStyles.size.SMALL inline=true}
+		{fbvElement type="text" required=true name="cost" id="cost" value=$cost label="manager.subscriptionTypes.form.cost" size=$fbvStyles.size.SMALL inline=true aria-describedby="costDescription"}
 	{/fbvFormSection}
 
 	{fbvFormSection label="manager.subscriptionTypes.form.format"}
 		{fbvElement type="select" required=true name="format" id="format" selected=$format from=$validFormats size=$fbvStyles.size.SMALL translate=false inline=true}
 	{/fbvFormSection}
 
-	{fbvFormSection label="manager.subscriptionTypes.form.duration"}
-		{fbvElement type="text" name="duration" id="duration" value=$duration size=$fbvStyles.size.SMALL label="manager.subscriptionTypes.form.durationInstructions" inline=true}
+	{fbvFormSection}
+		{fbvElement type="text" name="duration" id="duration" value=$duration size=$fbvStyles.size.SMALL label="manager.subscriptionTypes.form.duration" description="manager.subscriptionTypes.form.durationInstructions" inline=true}
 	{/fbvFormSection}
 
 	{fbvFormSection title="manager.subscriptionTypes.form.subscriptions" list=true}
