@@ -36,9 +36,6 @@ msgstr "İdxal edin nəticə"
 msgid "plugins.importexport.native.importComplete"
 msgstr "İdxal etmə uğurla tamamlandı. Aşağıdakı elementlər idxal edildi:"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Naməlum bölmə {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr "Göstərilən istifadəçi \"{$userName}\" mövcud deyil."
 

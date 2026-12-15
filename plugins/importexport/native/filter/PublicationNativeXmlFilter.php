@@ -58,13 +58,13 @@ class PublicationNativeXmlFilter extends \PKP\plugins\importexport\native\filter
             $section = Repo::section()->get($sectionId);
             assert(isset($section));
             $sectionAbbrev = $section->getLocalizedAbbrev();
-            if ($sectionAbbrev === null) {
+            if ($sectionAbbrev === '') {
                 $deployment->addWarning(Application::ASSOC_TYPE_PUBLICATION, $entity->getId(), __('plugins.importexport.native.export.error.sectionAbbrevMissing', [
                     'articleTitle' => $entity->getLocalizedFullTitle(),
                     'sectionTitle' => $section->getLocalizedData('title') ?? '',
                 ]));
             }
-            $entityNode->setAttribute('section_ref', $sectionAbbrev ?? '');
+            $entityNode->setAttribute('section_ref', $sectionAbbrev);
         }
 
         // if this is a published submission and not part/subelement of an issue element
