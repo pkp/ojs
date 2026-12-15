@@ -157,4 +157,51 @@ class OAIDAOTest extends DatabaseTestCase
         $this->assertSame($journalRecords, $this->getRecordKeys([self::CONTEXT_ID], $submissionIds));
         $this->assertSame($siteRecords, $this->getRecordKeys([], $submissionIds));
     }
+
+    /**
+     * An article without an issue keeps its own datestamp and is found by date.
+     *
+     * @see https://github.com/pkp/pkp-lib/issues/14032
+     */
+    #[DataProvider('versioningProvider')]
+    public function testArticleWithoutIssueIsListedByDate(bool $versioning): void
+    {
+        $this->setVersioning($versioning);
+        /** @var OAIDAO $dao */
+        $dao = DAORegistry::getDAO('OAIDAO');
+
+        DB::beginTransaction();
+        try {
+            $record = $this->getQuery([self::CONTEXT_ID])->get()->whereNotNull('publication_id')->first();
+            $submissionId = (int) $record->submission_id;
+            DB::table('submissions')
+                ->where('submission_id', $submissionId)
+                ->update(['last_modified' => '2026-01-10 12:00:00']);
+            DB::table('publications')
+                ->where('publication_id', $record->publication_id)
+                ->update(['issue_id' => null, 'last_modified' => '2026-01-15 12:00:00']);
+
+            $getDatestamps = fn (?string $from, ?string $until) => $dao
+                ->getRecordsRecordSetQuery(
+                    [self::CONTEXT_ID],
+                    $from ? strtotime($from) : null,
+                    $until ? strtotime($until) : null,
+                    null,
+                    $submissionId
+                )
+                ->get()
+                ->where('publication_id', $record->publication_id)
+                ->pluck('last_modified')
+                ->all();
+
+            $datestamp = ['2026-01-15 12:00:00'];
+            $this->assertSame($datestamp, $getDatestamps(null, null));
+            $this->assertSame($datestamp, $getDatestamps('2026-01-15 12:00:00', null));
+            $this->assertSame($datestamp, $getDatestamps(null, '2026-01-15 12:00:00'));
+            $this->assertSame([], $getDatestamps('2026-01-16 12:00:00', null));
+            $this->assertSame([], $getDatestamps(null, '2026-01-14 12:00:00'));
+        } finally {
+            DB::rollBack();
+        }
+    }
 }
