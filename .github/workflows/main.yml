@@ -5,6 +5,7 @@ on:
   pull_request:
     branches:
       ['main']
+  workflow_dispatch:
 name: ojs-main
 jobs:
   ojs:

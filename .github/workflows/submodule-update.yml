@@ -1,0 +1,24 @@
+# Moves the lib/pkp and lib/ui-library submodule pointers to the tips of
+# pkp-lib and ui-library and brings package-lock.json in line with
+# ui-library's, as one "Submodule update" commit on the branch it is run on.
+#
+# Run it from the Actions tab, or with `gh workflow run submodule-update.yml`.
+name: submodule-update
+run-name: Submodule update (${{ github.ref_name }})
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: submodule-update-${{ github.ref_name }}
+
+permissions:
+  contents: write # to commit the update
+  actions: write # to start the workflows a push would have started
+
+jobs:
+  update:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: pkp/pkp-github-actions/submodule-update@v1
