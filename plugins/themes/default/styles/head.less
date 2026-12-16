@@ -347,20 +347,26 @@
 			}
 
 			&:first-child {
-				a {
+				> a {
 					margin-left: -0.5em;
 				}
 			}
 
 			&:last-child {
-				a {
+				> a {
 					margin-right: -0.5em;
 				}
 			}
 		}
 
+		// Open the dropdown under its toggle, where Popper.js opens it from the keyboard
 		> li:hover ul {
-			left: 1rem;
+			left: 0.5em;
+		}
+
+		// The first toggle has a negative margin instead (see &:first-child above)
+		> li:first-child:hover ul {
+			left: -0.5em;
 		}
 
 		ul a {
