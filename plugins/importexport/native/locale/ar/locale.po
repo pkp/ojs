@@ -74,9 +74,6 @@ msgstr ""
 "{$scriptName} {$pluginName} import [xmlFileName] [journal_path]\n"
 "\tissue_id [issueId] section_abbrev [abbrev]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "قسم غير معروف: {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr ""
 "لا بد من إعطاء اسم المستخدم باستعمال العامل --user_name أو -u بشكله المختصر."

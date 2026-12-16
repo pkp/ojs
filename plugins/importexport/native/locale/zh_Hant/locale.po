@@ -45,9 +45,6 @@ msgstr "導入完成及成功。以下項目已導入："
 msgid "plugins.importexport.native.cliUsage"
 msgstr ""
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "未知分類 {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr "必須透過--user_name或-u command參數提供予用戶。"
 

@@ -73,9 +73,6 @@ msgstr ""
 "{$scriptName} {$pluginName} import [xmlFileName] [journal_path]\n"
 "\tissue_id [issueId] section_abbrev [abbrev]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Непозната секција {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr "Корисникот мора да се добие со --user_name или -u команден параметар."
 

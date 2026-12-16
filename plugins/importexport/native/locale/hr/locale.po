@@ -37,9 +37,6 @@ msgstr "Molimo učitajte datoteku pod stavkom \"Uvoz\" kako biste nastavili."
 msgid "plugins.importexport.native.importComplete"
 msgstr "Uvoz je uspješno dovršen. Uvezeni su sljedeći elementi:"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Nepoznata sekcija {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr ""
 "Korisnik mora biti naveden korištenjem parametra naredbe --user_name ili -u."
