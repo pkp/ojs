@@ -104,3 +104,21 @@ msgstr "Next slide"
 
 msgid "plugins.themes.default.prevSlide"
 msgstr "Previous slide"
+
+msgid "plugins.themes.default.dataAvailability"
+msgstr "Data availability"
+
+msgid "plugins.themes.default.dataCitations.relationshipType.generated"
+msgstr "Data from this study"
+
+msgid "plugins.themes.default.dataCitations.relationshipType.analyzed"
+msgstr "Data used in this study"
+
+msgid "plugins.themes.default.dataCitations.relationshipType.supporting"
+msgstr "Supporting data"
+
+msgid "plugins.themes.default.dataCitations.relationshipType.non-analyzed"
+msgstr "Related data"
+
+msgid "plugins.themes.default.funders.grant"
+msgstr "Grant"

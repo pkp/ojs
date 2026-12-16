@@ -291,6 +291,91 @@
 				</section>
 			{/if}
 
+			{* Data availability: statement and data citations *}
+			{assign var="dataCitations" value=$publication->getData('dataCitations')}
+			{if $publication->getLocalizedData('dataAvailability') || ($dataCitations && $dataCitations->isNotEmpty())}
+				<section class="item data_availability" id="data-availability">
+					<h2 class="label">{translate key="plugins.themes.default.dataAvailability"}</h2>
+					{if $publication->getLocalizedData('dataAvailability')}
+						<div class="value">
+							{$publication->getLocalizedData('dataAvailability')|strip_unsafe_html}
+						</div>
+					{/if}
+					{if $dataCitations && $dataCitations->isNotEmpty()}
+						<h3>{translate key="submission.dataCitations"}</h3>
+						<div class="value data_citations">
+							{* Resolvers for identifier types that have one; others are shown as text *}
+							{assign var="pidResolvers" value=['DOI' => 'https://doi.org/', 'Handle' => 'https://hdl.handle.net/', 'ARXIV' => 'https://arxiv.org/abs/', 'ARK' => 'https://n2t.net/', 'ECLI' => 'https://eur-lex.europa.eu/legal-content/redirect/?urn=', 'ISSN' => 'https://portal.issn.org/resource/ISSN/', 'PMID' => 'https://pubmed.ncbi.nlm.nih.gov/', 'PMCID' => 'https://www.ncbi.nlm.nih.gov/pmc/articles/']}
+							{foreach from=$dataCitations item=dataCitation}
+								{assign var="identifierUrl" value=null}
+								{if $dataCitation->identifier}
+									{if $dataCitation->identifier|regex_replace:"#^https?://.*#i":"" === ""}
+										{assign var="identifierUrl" value=$dataCitation->identifier}
+									{elseif isset($pidResolvers[$dataCitation->identifierType])}
+										{assign var="identifierUrl" value=$pidResolvers[$dataCitation->identifierType]|cat:$dataCitation->identifier}
+									{/if}
+								{/if}
+								<p class="data_citation">
+									{if $dataCitation->relationshipType}
+										{assign var="relationshipKey" value="plugins.themes.default.dataCitations.relationshipType."|cat:$dataCitation->relationshipType}
+										<span class="relationship">{translate key=$relationshipKey}</span>
+									{/if}
+									{capture assign="creators"}{if $dataCitation->authors}{foreach from=$dataCitation->authors item=creator name=creators}{$creator.familyName|escape}{if $creator.givenName} {$creator.givenName|truncate:1:"":true|escape}{/if}{if !$smarty.foreach.creators.last}, {/if}{/foreach}{/if}{/capture}
+									<span class="citation">
+										{if $creators}{$creators}{if $dataCitation->year} ({$dataCitation->year|escape}){/if}. {$dataCitation->title|escape}.{else}{$dataCitation->title|escape}{if $dataCitation->year} ({$dataCitation->year|escape}){/if}.{/if}{if $dataCitation->repository} {$dataCitation->repository|escape}.{/if}
+										{if $identifierUrl}
+											<a href="{$identifierUrl|escape}">{$identifierUrl|escape}</a>
+										{else}
+											{if $dataCitation->identifier}{$dataCitation->identifierType|escape}: {$dataCitation->identifier|escape}.{/if}
+											{if $dataCitation->url}<a href="{$dataCitation->url|escape}">{$dataCitation->url|escape}</a>{/if}
+										{/if}
+									</span>
+								</p>
+							{/foreach}
+						</div>
+					{/if}
+				</section>
+			{/if}
+
+			{* Funding: statement and funders *}
+			{assign var="funders" value=$article->getData('funders')}
+			{if $publication->getLocalizedData('fundingStatement') || ($funders && $funders->isNotEmpty())}
+				<section class="item funding" id="funding">
+					<h2 class="label">{translate key="submission.funding"}</h2>
+					{if $publication->getLocalizedData('fundingStatement')}
+						<div class="value">
+							{$publication->getLocalizedData('fundingStatement')|strip_unsafe_html}
+						</div>
+					{/if}
+					{if $funders && $funders->isNotEmpty()}
+						{capture assign="grantLabel"}{translate key="plugins.themes.default.funders.grant"}{/capture}
+						<ul class="funders">
+							{foreach from=$funders item=funder}
+								<li class="funder">
+									<span class="name">
+										{if $funder->ror}
+											<a href="{$funder->ror|escape}">{$funder->getLocalizedData('name')|default:$funder->ror|escape}</a>
+										{else}
+											{$funder->getLocalizedData('name')|escape}
+										{/if}
+									</span>
+									{if $funder->grants}
+										{foreach from=$funder->grants item=grant}
+											{if $grant.grantName || $grant.grantNumber || $grant.grantDoi}
+												<span class="grant">
+													{translate key="semicolon" label=$grantLabel}
+													{if $grant.grantName}{$grant.grantName|escape}{if $grant.grantNumber} ({$grant.grantNumber|escape}){/if}{elseif $grant.grantNumber}{$grant.grantNumber|escape}{/if}{if $grant.grantDoi}{if $grant.grantName || $grant.grantNumber}{translate key="common.commaListSeparator"}{/if}<a href="https://doi.org/{$grant.grantDoi|escape}">https://doi.org/{$grant.grantDoi|escape}</a>{/if}
+												</span>
+											{/if}
+										{/foreach}
+									{/if}
+								</li>
+							{/foreach}
+						</ul>
+					{/if}
+				</section>
+			{/if}
+
 			{if $enablePublicComments}
 				<section id="public-comments" class="item comments" data-vue-root>
 					<h2 class="label">
@@ -404,22 +489,6 @@
 			</div>
 			{/if}
 
-			{* Data Availability Statement *}
-			{if $publication->getLocalizedData('dataAvailability')}
-				<section class="item dataAvailability" id="data-availability-statement">
-					<h2 class="label">{translate key="submission.dataAvailability"}</h2>
-					{$publication->getLocalizedData('dataAvailability')|strip_unsafe_html}
-				</section>
-			{/if}
-
-			{* Funding Statement *}
-			{if $publication->getLocalizedData('fundingStatement')}
-				<section class="item fundingStatement" id="funding-statement">
-					<h2 class="label">{translate key="submission.fundingStatement"}</h2>
-					{$publication->getLocalizedData('fundingStatement')|strip_unsafe_html}
-				</section>
-			{/if}
-
 			{* Issue article appears in *}
 			{if $issue || $section || $categories || $publication->getData('articleNumber')}
 				<div class="item issue">
@@ -473,38 +542,6 @@
 						</section>
 					{/if}
 				</div>
-			{/if}
-
-			{* Funders *}
-			{if $article->getData('funders')->isNotEmpty()}
-			<section class="item funders" id="funding-data">
-				<h2 class="label">
-					{translate key="submission.funders"}
-				</h2>
-				<div class="value">
-					<ul>
-						{foreach from=$article->getData('funders') item=funder}
-							<li>
-								<span class="funder">
-									{$funder->getLocalizedData('name')|escape}
-									{if $funder->ror}<a href="{$funder->ror|escape}">{$rorIdIcon}</a>{/if}
-								</span>
-								{if $funder->grants}
-									<ul>
-										{foreach from=$funder->grants item=grant}
-											<li>
-												{if $grant.grantName}<span>{$grant.grantName|escape}</span><br />{/if}
-												{if $grant.grantNumber}<span>{translate key="submission.funders.funder.grant.number"} {$grant.grantNumber|escape}</span><br />{/if}
-												{if $grant.grantDoi}<span>{translate key="submission.funders.funder.grant.doi"} <a href="https://doi.org/{$grant.grantDoi|escape}">https://doi.org/{$grant.grantDoi|escape}</a></span>{/if}
-											</li>
-										{/foreach}
-									</ul>
-								{/if}
-							</li>
-						{/foreach}
-					</ul>
-				</div>
-			</section>
 			{/if}
 
 			{if $enablePublicComments}
