@@ -109,7 +109,8 @@ class DoiController extends PKPDoiController
         $responseData = $agency->exportIssues($issues, $context);
         if (!empty($responseData['xmlErrors'])) {
             return response()->json([
-                'error' => $this->getXmlExportFailedMessage($responseData['xmlErrors'])
+                'error' => $this->getXmlExportFailedMessage($responseData['xmlErrors'], $responseData['temporaryFileId'] ?? null),
+                'temporaryFileId' => $responseData['temporaryFileId'] ?? null,
             ], Response::HTTP_BAD_REQUEST);
         }
 

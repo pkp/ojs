@@ -93,3 +93,6 @@ msgstr "DataCite"
 
 msgid "plugins.generic.datacite.deposit.unsuccessful"
 msgstr "Registration was not successful! Please check your configuration and try again."
+
+msgid "plugins.generic.datacite.export.error.validation"
+msgstr "The XML is not valid against the DataCite schema and was not deposited. Validation errors:"
