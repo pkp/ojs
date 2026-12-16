@@ -364,15 +364,15 @@
 			}
 
 			&:first-child {
-				a,
-				button {
+				> a,
+				> button {
 					margin-left: -0.5em;
 				}
 			}
 
 			&:last-child {
-				a,
-				button {
+				> a,
+				> button {
 					margin-right: -0.5em;
 				}
 			}
@@ -385,6 +385,11 @@
 			top: 0;
 			left: 0;
 			will-change: transform;
+		}
+
+		// The first toggle has a negative margin instead (see &:first-child above)
+		> li:first-child:hover ul {
+			transform: translate3d(-7px, 40px, 0px);
 		}
 
 		ul a {
