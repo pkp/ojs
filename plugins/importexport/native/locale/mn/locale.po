@@ -121,9 +121,6 @@ msgstr "Үндсэн XML хэрэгсэл"
 msgid "plugins.importexport.native.results"
 msgstr "Оруулсан үр дүнгүүд"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Мэдэгдэхгүй хэсэг {$param}"
-
 msgid "plugins.importexport.common.error.invalidFileExtension"
 msgstr "Хавтасны зургийн файлын өргөтгөл буруу байна."
 

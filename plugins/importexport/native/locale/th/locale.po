@@ -74,9 +74,6 @@ msgstr "โปรดอัปโหลดไฟล์ในส่วน \"นำ
 msgid "plugins.importexport.native.importComplete"
 msgstr "การนำเข้าสำเร็จสมบูรณ์ รายการต่อไปนี้ถูกนำเข้าแล้ว:"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "ไม่พบหมวด {$param}"
-
 msgid "plugins.importexport.common.error.invalidFileExtension"
 msgstr "ระบุภาพปกที่มีนามสกุลไฟล์ไม่ถูกต้อง"
 

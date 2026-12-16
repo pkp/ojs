@@ -68,9 +68,6 @@ msgstr ""
 "{$scriptName} {$pluginName} impor [xmlFileName] [journal_path]\n"
 "\tissue_id [issueId] section_abbrev [abbrev]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Bagian Tak Diketahui {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr "Pengguna yang dimaksud, \"{$userName}\", tidak ada."
 

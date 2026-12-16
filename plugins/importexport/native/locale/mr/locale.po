@@ -48,9 +48,6 @@ msgstr ""
 "दाखल करणे (इम्पोर्ट) यशस्वीरित्या पूर्ण झाले. खालील items दाखल (इम्पोर्ट) "
 "केले गेले:"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "अज्ञात विभाग {$param}"
-
 msgid "plugins.importexport.common.error.invalidFileExtension"
 msgstr ""
 "अवैध फाईल प्रारूपाची (extension) एक मुखपृष्ठ प्रतिमा (cover image) निर्दिष्ट "

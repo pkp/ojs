@@ -70,8 +70,26 @@ msgstr ""
 "{$scriptName} {$pluginName} import [xmlFileName] [journal_path]\n"
 "\tissue_id [issueId] section_abbrev [abbrev]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Unknown section {$param}"
+msgid "plugins.importexport.native.error.missingSection"
+msgstr ""
+"Nothing was imported because the article \"{$articleTitle}\" does not have a "
+"section."
+
+msgid "plugins.importexport.native.import.error.sectionNotFound"
+msgstr ""
+"Nothing was imported because the section \"{$sectionAbbrev}\" of the article "
+"\"{$articleTitle}\" does not exist."
+
+msgid "plugins.importexport.native.import.error.sectionTitleOrAbbrevMissing"
+msgstr ""
+"Nothing was imported because the section \"{$sectionName}\" in the issue "
+"\"{$issueTitle}\" does not have both a title and an abbreviation."
+
+msgid "plugins.importexport.native.export.error.sectionAbbrevMissing"
+msgstr ""
+"The article \"{$articleTitle}\" was exported without a section because its "
+"section \"{$sectionTitle}\" does not have an abbreviation. Add an abbreviation "
+"to the section and export the article again."
 
 msgid "plugins.importexport.common.error.invalidFileExtension"
 msgstr "A cover image with an invalid file extension was specified."

@@ -75,9 +75,6 @@ msgstr ""
 "{$ scriptName} {$ pluginName} import [xmlFileName] [journal_path]\n"
 "muammo_id [muammoId] bo'lim_abbrev [qisqartma]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Noma'lum bo'lim {$ param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr ""
 "Foydalanuvchi --user_name yoki -u buyrug'i yordamida ta'minlanishi kerak."
