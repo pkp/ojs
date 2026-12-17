@@ -32,12 +32,22 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-24.04
-    # Holds SUBMODULE_UPDATE_TOKEN, and gives it to runs from main only
+    # The place for APP_PRIVATE_KEY: limited to main, it keeps the key from
+    # workflows on other branches
     environment:
       name: submodule-update
       deployment: false # nothing is deployed, so no deployment record
     steps:
+      # A token of the app for this run and this repository. Moving the branch
+      # with it is a push like any other, so the workflows run on the commit.
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+
       - uses: pkp/pkp-github-actions/submodule-update@v1
         with:
           branch: ${{ inputs.branch }}
-          token: ${{ secrets.SUBMODULE_UPDATE_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
