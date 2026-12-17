@@ -20,10 +20,15 @@ use APP\facades\Repo;
 use APP\issue\Issue;
 use APP\journal\Journal;
 use APP\journal\JournalDAO;
+use APP\publication\Publication;
 use APP\submission\Submission;
 use DOMDocument;
 use DOMElement;
 use DOMException;
+use Illuminate\Database\Query\JoinClause;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use PKP\citation\Citation;
 use PKP\core\PKPString;
 use PKP\db\DAORegistry;
@@ -147,18 +152,24 @@ class ArticlePubMedXmlFilter extends PersistableFilter
                 $articleNode->appendChild($doc->createElement('Abstract'))->appendChild($doc->createTextNode($abstract));
             }
 
-            // Keywords
-            $keywords = $publication->getData('keywords', $publicationLocale);
+            if ($copyrightInformationNode = $this->createCopyrightInformationNode($doc, $publication)) {
+                $articleNode->appendChild($copyrightInformationNode);
+            }
 
-            if (!empty($keywords)) {
+            if ($coiStatementNode = $this->createCoiStatementNode($doc, $publication)) {
+                $articleNode->appendChild($coiStatementNode);
+            }
+
+            // Keywords and grants
+            $objectNodes = [];
+            foreach ($publication->getData('keywords', $publicationLocale) ?? [] as $keyword) {
+                $objectNodes[] = $this->createObjectNode($doc, 'keyword', ['value' => $keyword['name']]);
+            }
+            array_push($objectNodes, ...$this->createGrantObjectNodes($doc, $submission));
+
+            if (!empty($objectNodes)) {
                 $objectListNode = $doc->createElement('ObjectList');
-                foreach ($keywords as $keyword) {
-                    $objectNode = $doc->createElement('Object');
-                    $objectNode->setAttribute('Type', 'keyword');
-                    $keywordNode = $doc->createElement('Param');
-                    $keywordNode->appendChild($doc->createTextNode($keyword['name']));
-                    $keywordNode->setAttribute('Name', 'value');
-                    $objectNode->appendChild($keywordNode);
+                foreach ($objectNodes as $objectNode) {
                     $objectListNode->appendChild($objectNode);
                 }
                 $articleNode->appendChild($objectListNode);
@@ -239,6 +250,127 @@ class ArticlePubMedXmlFilter extends PersistableFilter
         }
 
         return $journalNode;
+    }
+
+    /**
+     * Construct and return a CopyrightInformation element, if the publication has a copyright holder and year.
+     *
+     * @throws DOMException
+     */
+    public function createCopyrightInformationNode(DOMDocument $doc, Publication $publication): ?DOMElement
+    {
+        $publicationLocale = $publication->getData('locale');
+        $copyrightHolder = $publication->getData('copyrightHolder', $publicationLocale);
+        $copyrightYear = $publication->getData('copyrightYear');
+        if (!$copyrightHolder || !$copyrightYear) {
+            return null;
+        }
+
+        $copyrightInformationNode = $doc->createElement('CopyrightInformation');
+        $copyrightInformationNode->appendChild($doc->createTextNode(__('submission.copyrightStatement', ['copyrightHolder' => $copyrightHolder, 'copyrightYear' => $copyrightYear], $publicationLocale)));
+
+        return $copyrightInformationNode;
+    }
+
+    /**
+     * Construct and return a CoiStatement element from the authors' competing interests, if any author declared them.
+     *
+     * @throws DOMException
+     */
+    public function createCoiStatementNode(DOMDocument $doc, Publication $publication): ?DOMElement
+    {
+        $publicationLocale = $publication->getData('locale');
+        $statements = [];
+        foreach ($publication->getData('authors') ?? [] as $author) { /** @var Author $author */
+            $competingInterests = trim(PKPString::html2text($author->getData('competingInterests', $publicationLocale) ?? ''));
+            if ($competingInterests !== '') {
+                $statements[] = $author->getFullName(false, false, $publicationLocale) . ': ' . $competingInterests;
+            }
+        }
+        if (empty($statements)) {
+            return null;
+        }
+
+        $coiStatementNode = $doc->createElement('CoiStatement');
+        $coiStatementNode->appendChild($doc->createTextNode(implode("\n", $statements)));
+
+        return $coiStatementNode;
+    }
+
+    /**
+     * Construct and return a grant Object element for each of the submission's grants from the funding plugin.
+     * A funder with no grant numbers gets one Object with only its name.
+     *
+     * @throws DOMException
+     *
+     * @return DOMElement[]
+     */
+    public function createGrantObjectNodes(DOMDocument $doc, Submission $submission): array
+    {
+        $objectNodes = [];
+        foreach ($this->getFundingData($submission->getData('contextId'), $submission->getId()) ?? [] as $funder) {
+            $grantor = trim((string) $funder->first()->funder_name);
+            if ($grantor === '') {
+                continue;
+            }
+            $grantNumbers = $funder
+                ->map(fn (object $award) => trim((string) $award->funder_award_number))
+                ->filter(fn (string $grantNumber) => $grantNumber !== '');
+
+            if ($grantNumbers->isEmpty()) {
+                $objectNodes[] = $this->createObjectNode($doc, 'grant', ['grantor' => $grantor]);
+            }
+            foreach ($grantNumbers as $grantNumber) {
+                $objectNodes[] = $this->createObjectNode($doc, 'grant', ['id' => $grantNumber, 'grantor' => $grantor]);
+            }
+        }
+
+        return $objectNodes;
+    }
+
+    /**
+     * Get the submission's funders and their award numbers, one row per award, grouped by funder, when the
+     * funding plugin's tables exist.
+     */
+    public function getFundingData(int $contextId, int $submissionId): ?Collection
+    {
+        if (!Schema::hasTable('funders')) {
+            return null;
+        }
+
+        return DB::table('funders AS f')
+            ->select('f.funder_id', 'fs.setting_value AS funder_name', 'fa.funder_award_number')
+            ->where('f.submission_id', $submissionId)
+            ->where('f.context_id', $contextId)
+            ->leftJoin(
+                'funder_settings AS fs',
+                fn (JoinClause $j) => $j->on('f.funder_id', '=', 'fs.funder_id')
+                    ->where('fs.setting_name', '=', 'funderName')
+            )
+            ->leftJoin('funder_awards AS fa', 'f.funder_id', '=', 'fa.funder_id')
+            ->orderBy('f.funder_id')
+            ->orderBy('fa.funder_award_id')
+            ->get()
+            ->groupBy('funder_id');
+    }
+
+    /**
+     * Construct and return an Object element of the given type, with a Param element for each name and value.
+     *
+     * @throws DOMException
+     */
+    public function createObjectNode(DOMDocument $doc, string $type, array $params): DOMElement
+    {
+        $objectNode = $doc->createElement('Object');
+        $objectNode->setAttribute('Type', $type);
+        foreach ($params as $name => $value) {
+            $paramNode = $doc->createElement('Param');
+            $paramNode->setAttribute('Name', $name);
+            $paramNode->appendChild($doc->createTextNode($value));
+            $objectNode->appendChild($paramNode);
+        }
+
+        return $objectNode;
     }
 
     /**
