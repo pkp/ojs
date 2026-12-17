@@ -17,7 +17,11 @@ on:
         default: main
         options:
           - main
+          - stable-3_6_0
           - stable-3_5_0
+          - stable-3_4_0
+          - stable-3_3_0
+          - ore
 
 concurrency:
   group: submodule-update-${{ inputs.branch }}
