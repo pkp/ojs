@@ -155,6 +155,7 @@ class DataciteExportPlugin extends DOIPubIdExportPlugin
         ?bool $noValidation = null
     ): bool {
         $fileManager = new FileManager();
+        $resultErrors = [];
 
         $errorsOccurred = false;
         foreach ($objects as $object) {
@@ -162,6 +163,12 @@ class DataciteExportPlugin extends DOIPubIdExportPlugin
             $exportErrors = [];
             $filter = $this->_getFilterFromObject($object);
             $exportXml = $this->exportXML($object, $filter, $context, $noValidation, $exportErrors);
+            if ($messages = $this->getSchemaValidityErrorMessages($exportErrors)) {
+                $failedMsg = __('plugins.generic.datacite.export.error.validation') . PHP_EOL . implode(PHP_EOL, $messages);
+                $this->updateDepositStatus($object, Doi::STATUS_ERROR, $failedMsg);
+                $resultErrors[] = [['plugins.generic.datacite.export.error.validation']];
+                continue;
+            }
             // Write the XML to a file.
             // export file name example: datacite-20160723-160036-articles-1-1.xml
             $objectFileNamePart = $this->_getObjectFileNamePart($object);
@@ -202,6 +209,7 @@ class DataciteExportPlugin extends DOIPubIdExportPlugin
     public function exportAsDownload(Context $context, array $objects, ?bool $noValidation = null, ?array &$outputErrors = null): ?int
     {
         $fileManager = new TemporaryFileManager();
+        $outputErrors = [];
 
         // Export
         $result = $this->_checkForTar();
@@ -210,7 +218,12 @@ class DataciteExportPlugin extends DOIPubIdExportPlugin
             foreach ($objects as $object) {
                 $filter = $this->_getFilterFromObject($object);
                 // Get the XML
-                $exportXml = $this->exportXML($object, $filter, $context, $noValidation, $outputErrors);
+                $exportErrors = [];
+                $exportXml = $this->exportXML($object, $filter, $context, $noValidation, $exportErrors);
+                $doi = $object instanceof Submission ? $object->getCurrentPublication()->getDoi() : $object->getDoi();
+                foreach ($exportErrors as $error) {
+                    $outputErrors[] = $doi . ': ' . trim($error->message);
+                }
                 // Write the XML to a file.
                 // export file name example: datacite-20160723-160036-articles-1-1.xml
                 $objectFileNamePart = $this->_getObjectFileNamePart($object);
