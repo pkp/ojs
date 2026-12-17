@@ -6240,19 +6240,22 @@
 				"responses": {
 					"200": {
 						"x-summary": "Success",
-						"description": "An object with the temporary file ID to download the exported data. See \"Download a DOI Export\" above.",
+						"description": "An object with the temporary file IDs to download the exported data. See \"Download a DOI Export\" above.",
 						"schema": {
 							"type": "object",
 							"properties": {
-								"temporaryFileId": {
-									"type": "integer"
+								"temporaryFileIds": {
+									"type": "array",
+									"items": {
+										"type": "integer"
+									}
 								}
 							}
 						}
 					},
 					"400": {
 						"x-summary": "Request Invalid",
-						"description": "The export could not be completed because of invalid request parameters or other required settings.\n\n|Error Code|Description|\n|---|---|\n|`api.dois.400.invalidPubObjectIncluded`|One or more invalid publication objects were included with the request.|\n|`api.dois.400.noRegistrationAgencyConfigured`|No DOI registration agency has been configured for this journal.|\n|`api.dois.400.xmlExportFailed`|An XML validation error occurred and the XML could not be exported. The `error` message lists the validation errors.|",
+						"description": "The export could not be completed because of invalid request parameters or other required settings.\n\n|Error Code|Description|\n|---|---|\n|`api.dois.400.invalidPubObjectIncluded`|One or more invalid publication objects were included with the request.|\n|`api.dois.400.noRegistrationAgencyConfigured`|No DOI registration agency has been configured for this journal.|\n|`api.dois.400.xmlExportFailed`|An XML validation error occurred and the XML could not be exported. The `error` message lists the validation errors and contains a link to download the invalid XML, which is also available with the `temporaryFileId`.|",
 						"schema": {
 							"$ref": "#/definitions/ErrorResponse"
 						}
@@ -6634,22 +6637,25 @@
 				"responses": {
 					"200": {
 						"x-summary": "Success",
-						"description": "An object with the temporary file ID needed to download the exported data. See \"Download a DOI Export\" above.",
+						"description": "An object with the temporary file IDs needed to download the exported data. See \"Download a DOI Export\" above.",
 						"schema": {
 							"type": "object",
 							"properties": {
-								"temporaryFileId": {
-									"type": "integer"
+								"temporaryFileIds": {
+									"type": "array",
+									"items": {
+										"type": "integer"
+									}
 								}
 							},
 							"example": {
-								"temporaryFileId": 1
+								"temporaryFileIds": [1]
 							}
 						}
 					},
 					"400": {
 						"x-summary": "Request Invalid",
-						"description": "The export could not be completed because of invalid request parameters or other required settings.\n\n|Error Code|Description|\n|---|---|\n|`api.dois.400.invalidPubObjectIncluded`|One or more invalid publication objects were included with the request.|\n|`api.dois.400.noRegistrationAgencyConfigured`|No DOI registration agency has been configured for this journal.|\n|`api.dois.400.xmlExportFailed`|An XML validation error occurred and the XML could not be exported. The `error` message lists the validation errors.|",
+						"description": "The export could not be completed because of invalid request parameters or other required settings.\n\n|Error Code|Description|\n|---|---|\n|`api.dois.400.invalidPubObjectIncluded`|One or more invalid publication objects were included with the request.|\n|`api.dois.400.noRegistrationAgencyConfigured`|No DOI registration agency has been configured for this journal.|\n|`api.dois.400.xmlExportFailed`|An XML validation error occurred and the XML could not be exported. The `error` message lists the validation errors and contains a link to download the invalid XML, which is also available with the `temporaryFileId`.|",
 						"schema": {
 							"$ref": "#/definitions/ErrorResponse"
 						}
