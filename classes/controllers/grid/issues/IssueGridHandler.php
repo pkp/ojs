@@ -610,13 +610,14 @@ class IssueGridHandler extends GridHandler
             Repo::doi()->issueUpdated($issue);
 
             // Publish all related publications. Every submission with a publication in
-            // this issue is considered, matching unpublishIssue(): the publication being
+            // this issue is considered, except declined ones: the publication being
             // restored is the one that has to be STATUS_SCHEDULED, which the loop below
             // checks. Filtering on the submission's current publication instead would skip
             // submissions whose current publication is an unpublished draft.
             $submissions = Repo::submission()->getCollector()
                 ->filterByContextIds([$issue->getJournalId()])
                 ->filterByIssueIds([$issue->getId()])
+                ->filterByStatus([Submission::STATUS_QUEUED, Submission::STATUS_SCHEDULED, Submission::STATUS_PUBLISHED])
                 ->getMany();
 
             foreach ($submissions as $submission) { /** @var Submission $submission */
