@@ -6062,12 +6062,15 @@
 				"responses": {
 					"200": {
 						"x-summary": "Success",
-						"description": "An object with the temporary file ID to download the exported data. See \"Download a DOI Export\" above.",
+						"description": "An object with the temporary file IDs to download the exported data. See \"Download a DOI Export\" above.",
 						"schema": {
 							"type": "object",
 							"properties": {
-								"temporaryFileId": {
-									"type": "integer"
+								"temporaryFileIds": {
+									"type": "array",
+									"items": {
+										"type": "integer"
+									}
 								}
 							}
 						}
@@ -6456,16 +6459,19 @@
 				"responses": {
 					"200": {
 						"x-summary": "Success",
-						"description": "An object with the temporary file ID needed to download the exported data. See \"Download a DOI Export\" above.",
+						"description": "An object with the temporary file IDs needed to download the exported data. See \"Download a DOI Export\" above.",
 						"schema": {
 							"type": "object",
 							"properties": {
-								"temporaryFileId": {
-									"type": "integer"
+								"temporaryFileIds": {
+									"type": "array",
+									"items": {
+										"type": "integer"
+									}
 								}
 							},
 							"example": {
-								"temporaryFileId": 1
+								"temporaryFileIds": [1]
 							}
 						}
 					},

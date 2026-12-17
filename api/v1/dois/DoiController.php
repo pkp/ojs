@@ -115,7 +115,7 @@ class DoiController extends PKPDoiController
         }
 
         return response()->json([
-            'temporaryFileId' => $responseData['temporaryFileId']
+            'temporaryFileIds' => [$responseData['temporaryFileId']]
         ], Response::HTTP_OK);
     }
 
