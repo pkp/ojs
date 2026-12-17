@@ -26,6 +26,7 @@ use APP\notification\NotificationManager;
 use APP\plugins\importexport\doaj\DOAJInfoSender;
 use APP\submission\Submission;
 use APP\template\TemplateManager;
+use LibXMLError;
 use PKP\core\EntityDAO;
 use PKP\core\JSONMessage;
 use PKP\db\DAO;
@@ -484,6 +485,7 @@ abstract class PubObjectsExportPlugin extends ImportExportPlugin implements HasT
             $exportFilter->setNoValidation($noValidation);
         }
         libxml_use_internal_errors(true);
+        libxml_clear_errors();
         $exportXml = $exportFilter->execute($objects, true);
         $xml = $exportXml->saveXml();
         $errors = array_filter(libxml_get_errors(), function ($a) {
@@ -497,6 +499,20 @@ abstract class PubObjectsExportPlugin extends ImportExportPlugin implements HasT
             }
         }
         return $xml;
+    }
+
+    /**
+     * Get the messages of the schema validity errors (libxml XML_SCHEMAV_* codes).
+     * Other errors, e.g. that the schema could not be loaded, do not mean the XML is invalid.
+     *
+     * @param LibXMLError[] $errors
+     *
+     * @return string[]
+     */
+    protected function getSchemaValidityErrorMessages(array $errors): array
+    {
+        $validityErrors = array_filter($errors, fn (LibXMLError $error) => $error->code >= 1800 && $error->code < 1900);
+        return array_unique(array_map(fn (LibXMLError $error) => trim($error->message), $validityErrors));
     }
 
     /**
