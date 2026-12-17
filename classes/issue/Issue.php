@@ -28,6 +28,7 @@ use APP\facades\Repo;
 use APP\file\PublicFileManager;
 use APP\journal\Journal;
 use APP\publication\HasContextIdentityMetadata;
+use APP\submission\Submission;
 use PKP\core\Core;
 use PKP\facades\Locale;
 use PKP\plugins\PluginRegistry;
@@ -669,6 +670,7 @@ class Issue extends \PKP\core\DataObject
                 [$this->getId()],
                 [PKPPublication::STATUS_SCHEDULED, PKPPublication::STATUS_PUBLISHED]
             )
+            ->filterByStatus([Submission::STATUS_QUEUED, Submission::STATUS_SCHEDULED, Submission::STATUS_PUBLISHED])
             ->getCount();
     }
 
