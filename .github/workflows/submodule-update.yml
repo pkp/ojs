@@ -32,6 +32,10 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-24.04
+    # Holds SUBMODULE_UPDATE_TOKEN, and gives it to runs from main only
+    environment:
+      name: submodule-update
+      deployment: false # nothing is deployed, so no deployment record
     steps:
       - uses: pkp/pkp-github-actions/submodule-update@v1
         with:
