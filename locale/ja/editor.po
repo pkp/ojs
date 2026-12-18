@@ -129,6 +129,15 @@ msgstr "未出版"
 msgid "editor.issues.datePublished"
 msgstr "発行日"
 
+msgid "editor.issues.datePublished.notPublished.description"
+msgstr "空欄の場合、発行が公開されたときに日付が自動的に設定されます。"
+
+msgid "editor.issues.datePublished.invalid"
+msgstr "公開日が有効ではありません。日付は YYYY-MM-DD 形式でなければなりません。"
+
+msgid "editor.issues.datePublished.requiredWhenPublished"
+msgstr "号が公開されている場合、公開日は必須です。"
+
 msgid "editor.issues.volumeRequired"
 msgstr "巻の入力は必須であり、正の数値でなければなりません。"
 

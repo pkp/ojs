@@ -245,7 +245,6 @@ msgstr "査読を完了するためのリマインダー"
 msgid "emails.reviewRemind.body"
 msgstr "このメールは、セクション編集者から査読者に査読期限日が過ぎたことを督促するものです。"
 
-
 msgid "emails.reviewRemindAuto.subject"
 msgstr "査読を完了するためのリマインダー"
 
@@ -579,7 +578,7 @@ msgstr ""
 "{$contextSignature}"
 
 msgid "emails.announcement.subject"
-msgstr ""
+msgstr "{$announcementTitle}"
 
 msgid "emails.announcement.body"
 msgstr ""
