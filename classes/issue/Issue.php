@@ -28,6 +28,7 @@ use APP\facades\Repo;
 use APP\file\PublicFileManager;
 use APP\journal\Journal;
 use APP\publication\HasContextIdentityMetadata;
+use APP\submission\Submission;
 use PKP\core\Core;
 use PKP\facades\Locale;
 use PKP\plugins\PluginRegistry;
@@ -656,13 +657,20 @@ class Issue extends \PKP\core\DataObject
 
     /**
      * Get number of articles in this issue.
+     *
+     * Counts the status of the publication assigned to this issue, not of the submission's
+     * current publication: those differ whenever a submission has a newer, unpublished
+     * draft, and unpublishing an issue moves the current publication onto such a draft.
      */
     public function getNumArticles(): int
     {
         return Repo::submission()->getCollector()
             ->filterByContextIds([$this->getData('journalId')])
-            ->filterByIssueIds([$this->getId()])
-            ->filterByCurrentPublicationStatus([PKPPublication::STATUS_SCHEDULED, PKPPublication::STATUS_PUBLISHED])
+            ->filterByIssueIds(
+                [$this->getId()],
+                [PKPPublication::STATUS_SCHEDULED, PKPPublication::STATUS_PUBLISHED]
+            )
+            ->filterByStatus([Submission::STATUS_QUEUED, Submission::STATUS_SCHEDULED, Submission::STATUS_PUBLISHED])
             ->getCount();
     }
 
