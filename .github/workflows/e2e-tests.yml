@@ -10,7 +10,6 @@ on:
   pull_request:
     branches: ['main']
     types: [opened, synchronize, reopened, closed]
-  workflow_dispatch:
 
 concurrency:
   group: e2e-hook-${{ github.event.pull_request.number || github.ref }}
