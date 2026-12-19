@@ -3075,7 +3075,7 @@
 				],
 				"responses": {
 					"200": {
-						"description": "Body-text file metadata, contentLocales (locale codes mapped to labels), citationStyles (an ordered array of {id, label} objects with editor style IDs and localized titles for styles enabled by the journal's Citation Style Language plugin, or only IEEE when the plugin is disabled or unavailable), and bodyTextContent (a JSON string containing doc and optional citationStyle). If the saved citation style is no longer offered, savedCitationStyleLabel contains its localized title when known. If the body-text file has no saved translation for the requested locale, doc is null."
+						"description": "Body-text file metadata, contentLocales (locale codes mapped to labels), citationStyles (an ordered array of {id, label} objects with editor style IDs and localized titles for styles enabled by the journal's Citation Style Language plugin, or only IEEE when the plugin is disabled or unavailable), and bodyTextContent (a JSON string containing doc and optional citationStyle). If the saved citation style is no longer enabled for the journal, savedCitationStyleLabel provides its localized name when available. If the body-text file has no saved translation for the requested locale, doc is null."
 					},
 					"422": {
 						"description": "Invalid content locale."
@@ -3151,7 +3151,7 @@
 				],
 				"responses": {
 					"200": {
-						"description": "The same localized body-text record as GET."
+						"description": "Body-text file metadata, contentLocales (locale codes mapped to labels), citationStyles (an ordered array of {id, label} objects with editor style IDs and localized titles for styles enabled by the journal's Citation Style Language plugin, or only IEEE when the plugin is disabled or unavailable), and bodyTextContent (a JSON string containing the saved doc and optional citationStyle). If the saved citation style is no longer enabled for the journal, savedCitationStyleLabel provides its localized name when available."
 					},
 					"422": {
 						"description": "Invalid locale, document, or citation style."
