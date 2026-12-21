@@ -25,7 +25,6 @@ use APP\journal\Journal;
 use APP\journal\JournalDAO;
 use APP\publication\enums\VersionStage;
 use APP\section\Section;
-use DateTime;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use PKP\context\Context;
@@ -336,18 +335,11 @@ class OAIDAO extends PKPOAIDAO
                 return $query->where('p.section_id', '=', (int) $sectionId);
             })
             ->when($from, function ($query, $from) use ($lastModified) {
-                return $query->whereDate(
-                    DB::raw($lastModified),
-                    '>=',
-                    DateTime::createFromFormat('U', $from)
-                );
+                return $query->where(DB::raw($lastModified), '>=', date('Y-m-d H:i:s', $from));
             })
+            // Until is inclusive: compare with the next second, as older PostgreSQL databases store fractions of a second
             ->when($until, function ($query, $until) use ($lastModified) {
-                return $query->whereDate(
-                    DB::raw($lastModified),
-                    '<=',
-                    DateTime::createFromFormat('U', $until)
-                );
+                return $query->where(DB::raw($lastModified), '<', date('Y-m-d H:i:s', $until + 1));
             })
             ->when($submissionId, function ($query, $submissionId) {
                 return $query->where('a.submission_id', '=', (int) $submissionId);
@@ -402,18 +394,10 @@ class OAIDAO extends PKPOAIDAO
                     return $query->where('p.section_id', '=', (int) $sectionId);
                 })
                 ->when($from, function ($query, $from) use ($lastModified) {
-                    return $query->whereDate(
-                        DB::raw($lastModified),
-                        '>=',
-                        DateTime::createFromFormat('U', $from)
-                    );
+                    return $query->where(DB::raw($lastModified), '>=', date('Y-m-d H:i:s', $from));
                 })
                 ->when($until, function ($query, $until) use ($lastModified) {
-                    return $query->whereDate(
-                        DB::raw($lastModified),
-                        '<=',
-                        DateTime::createFromFormat('U', $until)
-                    );
+                    return $query->where(DB::raw($lastModified), '<', date('Y-m-d H:i:s', $until + 1));
                 })
                 ->when($submissionId, function ($query, $submissionId) {
                     return $query->where('a.submission_id', '=', (int) $submissionId);
@@ -462,14 +446,16 @@ class OAIDAO extends PKPOAIDAO
                 DB::raw('NULL AS version_stage'),
             ])
             ->when(isset($set), function ($query) use ($set) {
-                return $query->where('dot.set_spec', '=', $set)
-                    ->orWhere('dot.set_spec', 'like', $set . ':%');
+                return $query->where(function ($query) use ($set) {
+                    $query->where('dot.set_spec', '=', $set)
+                        ->orWhere('dot.set_spec', 'like', $set . ':%');
+                });
             })
             ->when($from, function ($query, $from) {
-                return $query->whereDate('dot.date_deleted', '>=', DateTime::createFromFormat('U', $from));
+                return $query->where('dot.date_deleted', '>=', date('Y-m-d H:i:s', $from));
             })
             ->when($until, function ($query, $until) {
-                return $query->whereDate('dot.date_deleted', '<=', DateTime::createFromFormat('U', $until));
+                return $query->where('dot.date_deleted', '<', date('Y-m-d H:i:s', $until + 1));
             })
             ->when($submissionId, function ($query, $submissionId) {
                 return $query->where('dot.data_object_id', '=', (int) $submissionId);
