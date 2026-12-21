@@ -1,7 +1,7 @@
 OJS 3.6.0 Release Notes
 Git tag: 3_6_0-0
 
-Release date: 
+Release date:
 ============================
 
 Configuration Changes
@@ -21,7 +21,8 @@ New config.inc.php section for logging named logs is added, with the following p
     - log_formatter (default value: unset): The Monolog formatter class for the file/stream channels. Leave unset for the default human-readable line format.
     - log_audit (default value: Off): Enable application-level security audit logging (authentication events, privilege and configuration changes, plugin lifecycle, etc.).
 
+Modified config.inc.php parameters for [cache], with the following change:
+    - default (default value: file): The supported driver for Laravel-based caching (file). Note that opcache is no longer supported.
 
 New Features
 ------------
-
