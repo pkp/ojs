@@ -16,6 +16,4 @@
 // Import commands.js using ES2015 syntax:
 import './commands'
 
-import '@foreachbe/cypress-tinymce'
-
 require('cypress-failed-log')
