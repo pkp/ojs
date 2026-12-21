@@ -189,7 +189,7 @@ msgid "author.submit.submissionFile"
 msgstr "Fájlbeküldés"
 
 msgid "author.submit.uploadSubmissionFile"
-msgstr ">Beküldendő anyag feltöltése"
+msgstr "Beküldendő anyag feltöltése"
 
 msgid "author.submit.replaceSubmissionFile"
 msgstr "A beküldött fájl cseréje"

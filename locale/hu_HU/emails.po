@@ -535,7 +535,7 @@ msgstr ""
 "határideje, valamint hogyan lehet hozzáférni magához az anyaghoz. Ezt az "
 "üzenetet akkor kell használni, ha az általános lektorálási folyamat van "
 "kiválasztva a folyóirat menedzselése részben > Beállítások > Munkafolyamat > "
-"Szakmai lektorálás. (Lásd még REVIEW_REQUEST_ATTACHED_SUBSEQUENT.)>"
+"Szakmai lektorálás. (Lásd még REVIEW_REQUEST_ATTACHED_SUBSEQUENT.)"
 
 msgid "emails.reviewRequestOneclickSubsequent.subject"
 msgstr "Cikk lektorálás kérése"

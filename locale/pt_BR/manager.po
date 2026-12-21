@@ -822,7 +822,7 @@ msgid "manager.setup.lockssEnable"
 msgstr ""
 "Habilitar o LOCKSS para armazenar e distribuir o conteúdo do periódico nas "
 "bibliotecas participantes por meio de uma página LOCKSS <a href="
-"\"$lockssUrl}\" target=\"_blank\">Manifesto do Publicador</a>."
+"\"{$lockssUrl}\" target=\"_blank\">Manifesto do Publicador</a>."
 
 msgid "manager.setup.lockssLicenseDescription"
 msgstr ""

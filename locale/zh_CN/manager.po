@@ -41,7 +41,7 @@ msgid "manager.distribution.publishingMode.openAccess"
 msgstr "期刊内容将开放阅读。"
 
 msgid "manager.distribution.publishingMode.subscription"
-msgstr ">这份期刊需要订阅之后才能阅读某些或所有的内容。"
+msgstr "这份期刊需要订阅之后才能阅读某些或所有的内容。"
 
 msgid "manager.website.archiving"
 msgstr "存档"
@@ -244,7 +244,7 @@ msgid "manager.people.emailUsers.selectTemplate"
 msgstr "选择一个模板"
 
 msgid "manager.people.enrollExistingUser"
-msgstr ">指派角色给已存在的用户"
+msgstr "指派角色给已存在的用户"
 
 msgid "manager.people.enrollSyncJournal"
 msgstr "与期刊"

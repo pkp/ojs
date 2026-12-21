@@ -2344,7 +2344,7 @@ msgid "notification.type.newAnnouncement"
 msgstr "È stato pubblicato un nuovo avviso."
 
 msgid "notification.type.reviewerFormComment"
-msgstr "È stato completato un modulo di revisione per \"{$title}\">"
+msgstr "È stato completato un modulo di revisione per \"{$title}\""
 
 msgid "notification.type.reviewing"
 msgstr "Eventi legati alle revisioni"

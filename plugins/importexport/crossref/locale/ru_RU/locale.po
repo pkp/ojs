@@ -53,7 +53,7 @@ msgid "plugins.importexport.crossref.settings.form.depositorNameRequired"
 msgstr "Пожалуйста, введите имя ответственного."
 
 msgid "plugins.importexport.crossref.settings.form.depositorEmailRequired"
-msgstr ">Пожалуйста, введите адрес электронной почты ответственного."
+msgstr "Пожалуйста, введите адрес электронной почты ответственного."
 
 msgid "plugins.importexport.crossref.registrationIntro"
 msgstr ""
