@@ -327,16 +327,9 @@ class ArticleHandler extends Handler
         ]);
 
         // Check if JATS is publicly available for this publication
-        if ($publication->getData('jatsPublicVisibility')) {
-            $templateMgr->assign([
-                'jatsDownloadUrl' => $request->getDispatcher()->url(
-                    $request,
-                    PKPApplication::ROUTE_API,
-                    $context->getPath(),
-                    "submissions/{$article->getId()}/publications/{$publication->getId()}/jats/download"
-                )
-            ]);
-        }
+        $templateMgr->assign([
+            'jatsDownloadUrl' => Repo::jats()->getPublicJatsUrl($request, $context, $publication),
+        ]);
 
         // Citations
         $templateMgr->assign([
