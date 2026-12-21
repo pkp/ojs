@@ -176,7 +176,7 @@ msgstr "Poderá revisar isto para nós?"
 
 msgid "emails.reviewResponseOverdueAuto.body"
 msgstr ""
-"p>Estimado/a {$recipientName},</p> <p>Este correo electrónico é un "
+"<p>Estimado/a {$recipientName},</p> <p>Este correo electrónico é un "
 "recordatorio automático de {$contextName} relacionado coa nosa solicitude "
 "para que revise o envío titulado \"{$submissionTitle}\".</p> <p>Está a "
 "recibir este correo porque aínda non recibimos a súa confirmación indicando "
