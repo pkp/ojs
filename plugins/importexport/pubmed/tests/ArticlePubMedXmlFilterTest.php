@@ -9,17 +9,21 @@
  *
  * @class ArticlePubMedXmlFilterTest
  *
- * @brief Tests for the journal title written by the PubMed XML export filter.
+ * @brief Tests for the PubMed XML export filter.
  */
 
 namespace APP\plugins\importexport\pubmed\tests;
 
+use APP\author\Author;
 use APP\journal\Journal;
 use APP\plugins\importexport\pubmed\filter\ArticlePubMedXmlFilter;
 use APP\plugins\importexport\pubmed\PubMedExportPlugin;
 use APP\publication\Publication;
 use APP\submission\Submission;
 use DOMDocument;
+use DOMElement;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -64,6 +68,144 @@ class ArticlePubMedXmlFilterTest extends PKPTestCase
         $journalTitleNodes = $journalNode->getElementsByTagName('JournalTitle');
         self::assertSame(1, $journalTitleNodes->length);
         self::assertSame($expectedTitle, $journalTitleNodes->item(0)->textContent);
+    }
+
+    /**
+     * Provide a copyright holder and year, and the CopyrightInformation text expected in the export.
+     */
+    public static function copyrightProvider(): array
+    {
+        return [
+            'holder and year' => ['Jane Doe', 2024, 'Copyright (c) 2024 Jane Doe'],
+            'no holder' => [null, 2024, null],
+            'no year' => ['Jane Doe', null, null],
+        ];
+    }
+
+    /**
+     * Test that the CopyrightInformation element is written only when the publication has a copyright
+     * holder and year.
+     */
+    #[DataProvider('copyrightProvider')]
+    public function testCopyrightInformation(?string $copyrightHolder, ?int $copyrightYear, ?string $expected): void
+    {
+        $publication = new Publication();
+        $publication->setData('locale', 'en');
+        $publication->setData('copyrightHolder', $copyrightHolder, 'en');
+        $publication->setData('copyrightYear', $copyrightYear);
+
+        $node = $this->createFilter()->createCopyrightInformationNode(new DOMDocument(), $publication);
+
+        self::assertSame($expected, $node?->textContent);
+    }
+
+    /**
+     * Test that the CoiStatement element combines the competing interests of each author who declared
+     * them, and is left out when no author did.
+     */
+    public function testCoiStatement(): void
+    {
+        $publication = new Publication();
+        $publication->setData('locale', 'en');
+        $publication->setData('authors', [
+            $this->createAuthor('Jane', 'Doe', '<p>Jane has received funding from Acme.</p>'),
+            $this->createAuthor('John', 'Smith', null),
+            $this->createAuthor('Ana', 'Silva', 'None.'),
+        ]);
+
+        $node = $this->createFilter()->createCoiStatementNode(new DOMDocument(), $publication);
+
+        self::assertSame("Jane Doe: Jane has received funding from Acme.\nAna Silva: None.", $node?->textContent);
+
+        $publication->setData('authors', [$this->createAuthor('John', 'Smith', null)]);
+        self::assertNull($this->createFilter()->createCoiStatementNode(new DOMDocument(), $publication));
+    }
+
+    /**
+     * Test that each award number gets a grant Object with its funder's name, that a funder with no award
+     * numbers gets one Object with only its name, and that funders without a name are left out.
+     */
+    public function testGrantObjects(): void
+    {
+        $filter = $this->createFilterWithFundingData(collect([
+            1 => collect([
+                (object) ['funder_id' => 1, 'funder_name' => 'National Institutes of Health', 'funder_award_number' => 'R01 GM123456'],
+                (object) ['funder_id' => 1, 'funder_name' => 'National Institutes of Health', 'funder_award_number' => 'R01 GM654321'],
+            ]),
+            2 => collect([(object) ['funder_id' => 2, 'funder_name' => 'Wellcome Trust', 'funder_award_number' => null]]),
+            3 => collect([(object) ['funder_id' => 3, 'funder_name' => null, 'funder_award_number' => 'X-1']]),
+        ]));
+
+        $objectNodes = $filter->createGrantObjectNodes(new DOMDocument(), $this->createFundedSubmission());
+
+        self::assertSame([
+            ['grant', ['id' => 'R01 GM123456', 'grantor' => 'National Institutes of Health']],
+            ['grant', ['id' => 'R01 GM654321', 'grantor' => 'National Institutes of Health']],
+            ['grant', ['grantor' => 'Wellcome Trust']],
+        ], array_map(fn (DOMElement $objectNode) => [
+            $objectNode->getAttribute('Type'),
+            array_column(array_map(
+                fn (DOMElement $paramNode) => [$paramNode->getAttribute('Name'), $paramNode->textContent],
+                iterator_to_array($objectNode->getElementsByTagName('Param'))
+            ), 1, 0),
+        ], $objectNodes));
+    }
+
+    /**
+     * Test that no grant Objects are written when the funding plugin's tables don't exist.
+     */
+    public function testNoGrantObjectsWithoutFundingTables(): void
+    {
+        $schema = Schema::getFacadeRoot();
+        Schema::shouldReceive('hasTable')->with('funders')->andReturn(false);
+        try {
+            $filter = $this->createFilter();
+
+            self::assertNull($filter->getFundingData(self::JOURNAL_ID, 1));
+            self::assertSame([], $filter->createGrantObjectNodes(new DOMDocument(), $this->createFundedSubmission()));
+        } finally {
+            Schema::swap($schema);
+        }
+    }
+
+    /**
+     * Create the filter under test, returning the given funding data in place of the funding plugin's.
+     */
+    private function createFilterWithFundingData(Collection $fundingData): ArticlePubMedXmlFilter
+    {
+        /** @var ArticlePubMedXmlFilter|MockObject $filter */
+        $filter = $this->getMockBuilder(ArticlePubMedXmlFilter::class)
+            ->setConstructorArgs([$this->createFilter()->getFilterGroup()])
+            ->onlyMethods(['getFundingData'])
+            ->getMock();
+        $filter->method('getFundingData')->with(self::JOURNAL_ID, 1)->willReturn($fundingData);
+
+        return $filter;
+    }
+
+    /**
+     * Create a submission in the test journal.
+     */
+    private function createFundedSubmission(): Submission
+    {
+        $submission = new Submission();
+        $submission->setId(1);
+        $submission->setData('contextId', self::JOURNAL_ID);
+
+        return $submission;
+    }
+
+    /**
+     * Create an author with a name and competing interests statement in English.
+     */
+    private function createAuthor(string $givenName, string $familyName, ?string $competingInterests): Author
+    {
+        $author = new Author();
+        $author->setGivenName($givenName, 'en');
+        $author->setFamilyName($familyName, 'en');
+        $author->setData('competingInterests', $competingInterests, 'en');
+
+        return $author;
     }
 
     /**
