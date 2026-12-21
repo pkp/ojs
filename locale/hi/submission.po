@@ -106,11 +106,11 @@ msgstr "प्रारूप स्वीकृति"
 
 # (pofilter) xmltags: Added XML tags
 msgid "grid.issueEntry.availableGalley.removeMessage"
-msgstr "<p> यह गैली <em> अब पाठकों को उपलब्ध </ em> नहीं कराई जाएगी </ p>"
+msgstr "<p> यह गैली <em> अब पाठकों को उपलब्ध </em> नहीं कराई जाएगी </p>"
 
 # (pofilter) xmltags: Added XML tags
 msgid "grid.issueEntry.availableGalley.message"
-msgstr "<p> यह गैली <em> अब पाठकों को उपलब्ध </ em> कराई जाएगी </ p>"
+msgstr "<p> यह गैली <em> अब पाठकों को उपलब्ध </em> कराई जाएगी </p>"
 
 msgid "grid.action.availableArticleGalley"
 msgstr "इस गैली को उपलब्ध कराएं"
@@ -126,7 +126,7 @@ msgid "submission.proofReadingDescription"
 msgstr ""
 "लेआउट संपादक उत्पादन-तैयार फ़ाइलों को अपलोड करता है जो यहां प्रकाशन के लिए तैयार किए गए "
 "हैं। प्रकाशन से पहले अनुमोदन के लिए अपलोड की गई सही फ़ाइलों के साथ, गैलीस को प्रमाणित "
-"करने के लिए लेखकों और अन्य को नामित करने के लिए <em> असाइन ऑडिटर </ em> का उपयोग करें।"
+"करने के लिए लेखकों और अन्य को नामित करने के लिए <em> असाइन ऑडिटर </em> का उपयोग करें।"
 
 # (pofilter) endpunc: Different punctuation at the end
 # (pofilter) simplecaps: Different capitalization
