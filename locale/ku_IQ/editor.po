@@ -246,7 +246,7 @@ msgstr ""
 msgid "editor.issues.resetIssueOrder"
 msgstr ""
 "ئەم گۆڤارە  ڕێکخستنی ژمارەی ئاسایی و نەریتی بەکاردەهێنێت. <a href=\"{$url}\" "
-"پۆل=\"کردار\">دووبارە ڕێکخستەوە بۆ باری بنەڕەتی</a>"
+"class=\"action\">دووبارە ڕێکخستەوە بۆ باری بنەڕەتی</a>"
 
 msgid "editor.issues.resetSectionOrder"
 msgstr ""

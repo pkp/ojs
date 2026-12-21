@@ -674,7 +674,7 @@ msgstr "कोई भी अपरिवर्तनीय ईमेल इस �
 msgid "manager.setup.emailBounceAddress.disabled"
 msgstr ""
 "किसी ईमेल पते पर अपरिवर्तनीय ईमेल भेजने के लिए, साइट व्यवस्थापक को साइट कॉन्फ़िगरेशन "
-"फ़ाइल में <code> allow_envelope_sender </ code> विकल्प को सक्षम करना होगा। सर्वर "
+"फ़ाइल में <code> allow_envelope_sender </code> विकल्प को सक्षम करना होगा। सर्वर "
 "कॉन्फ़िगरेशन की आवश्यकता हो सकती है, जैसा कि ओजेएस प्रलेखन में संकेत दिया गया है।"
 
 msgid "manager.setup.emails"
@@ -1017,7 +1017,7 @@ msgstr ""
 # (pofilter) xmltags: Added XML tags
 msgid "manager.setup.plnSettingsDescription"
 msgstr ""
-"PKP PN के लिए उपयोग की शर्तों को स्वीकार करने के लिए <बटन> प्लगइन सेटिंग्स </ बटन> देखें।"
+"PKP PN के लिए उपयोग की शर्तों को स्वीकार करने के लिए <button>प्लगइन सेटिंग्स</button> देखें।"
 
 # (pofilter) brackets: Added '(', ')'
 # (pofilter) simplecaps: Different capitalization
@@ -1048,7 +1048,7 @@ msgstr "LOCKSS और CLOCKSS"
 # (pofilter) xmltags: Added XML tags
 msgid "manager.setup.lockssEnable"
 msgstr ""
-"LOCKSS <a href=\"<$lockssUrlarios\" target=\"_blank\"> प्रकाशक मैनिफेस्ट </a> "
+"LOCKSS <a href=\"{$lockssUrl}\" target=\"_blank\"> प्रकाशक मैनिफेस्ट </a> "
 "पृष्ठ के माध्यम से प्रतिभागी पुस्तकालयों में जर्नल सामग्री को संग्रहीत करने और वितरित करने के "
 "लिए LOCKSS को सक्षम करें।"
 
@@ -1191,7 +1191,7 @@ msgstr "सुचना"
 # (pofilter) xmltags: Added XML tags
 msgid "manager.setup.notifications.submissionAckDisabled"
 msgstr ""
-"<strong> नोट: </ strong> प्रस्तुत स्वीकृति ईमेल वर्तमान में अक्षम है। इस सुविधा का उपयोग "
+"<strong> नोट: </strong> प्रस्तुत स्वीकृति ईमेल वर्तमान में अक्षम है। इस सुविधा का उपयोग "
 "करने के लिए, ईमेल में \"सबमिशन एक\" ईमेल सक्षम करें।"
 
 msgid "manager.setup.numPageLinks"
@@ -1300,7 +1300,7 @@ msgstr "स्वचालित ईमेल स्मरणपत्र"
 msgid "manager.setup.reviewOptions.automatedRemindersDisabled"
 msgstr ""
 "स्वचालित ईमेल स्मरणपत्र भेजने के लिए, साइट व्यवस्थापक को ओजस  कॉन्फ़िगरेशन फ़ाइल में <tt> "
-"शेड्यूल_टास्क </ tt> विकल्प को सक्षम करना होगा। अतिरिक्त सर्वर कॉन्फ़िगरेशन की आवश्यकता "
+"शेड्यूल_टास्क </tt> विकल्प को सक्षम करना होगा। अतिरिक्त सर्वर कॉन्फ़िगरेशन की आवश्यकता "
 "हो सकती है जैसा कि ओजेएस प्रलेखन में संकेत दिया गया है।"
 
 msgid "manager.setup.reviewOptions.numWeeksPerReview"
@@ -1744,7 +1744,7 @@ msgstr ""
 msgid "manager.subscriptionPolicies.expiryRemindersDisabled"
 msgstr ""
 "<strong>Note:</strong> इन विकल्पों को सक्रिय करने के लिए, साइट व्यवस्थापक को OJS "
-"कॉन्फ़िगरेशन फ़ाइल में <tt> Sched_tasks </ tt> विकल्प को सक्षम करना होगा। इस "
+"कॉन्फ़िगरेशन फ़ाइल में <tt> Sched_tasks </tt> विकल्प को सक्षम करना होगा। इस "
 "कार्यक्षमता का समर्थन करने के लिए अतिरिक्त सर्वर कॉन्फ़िगरेशन की आवश्यकता हो सकती है (जो "
 "सभी सर्वरों पर संभव नहीं हो सकता है), जैसा कि OJS प्रलेखन में संकेत दिया गया है।"
 
@@ -1797,7 +1797,7 @@ msgstr ""
 msgid "manager.subscriptionPolicies.openAccessNotificationDisabled"
 msgstr ""
 "<strong>Note:</strong> इस विकल्प को सक्रिय करने के लिए, साइट व्यवस्थापक को OJS "
-"कॉन्फ़िगरेशन फ़ाइल में <tt> Sched_tasks </ tt> विकल्प को सक्षम करना होगा। इस "
+"कॉन्फ़िगरेशन फ़ाइल में <tt> Sched_tasks </tt> विकल्प को सक्षम करना होगा। इस "
 "कार्यक्षमता का समर्थन करने के लिए अतिरिक्त सर्वर कॉन्फ़िगरेशन की आवश्यकता हो सकती है (जो "
 "सभी सर्वरों पर संभव नहीं हो सकता है), जैसा कि OJS प्रलेखन में संकेत दिया गया है।"
 
