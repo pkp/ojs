@@ -103,7 +103,7 @@ msgstr ""
 "submissions#authorGuidelines\">लेखक मार्गदर्शक तत्त्वे</a> येथील मजकूर वाचावा"
 " असे आम्ही सुचवतो. लेखकांनी सादरीकरणापूर्वी नियतकालिकात <a href=\""
 "{$indexUrl}/{$contextPath}/user/register\">नोंदणी</a> करणे आवश्यक आहे. पूर्वी"
-" नोंदणी केलेली असल्यास, फक्त <a href=\"{$indexUrl }/index/login\">लॉग-इन "
+" नोंदणी केलेली असल्यास, फक्त <a href=\"{$indexUrl}/index/login\">लॉग-इन "
 "करा</a> आणि पाच टप्प्यांची कार्यपद्धती वापरुन सादरीकरण प्रक्रिया सुरू करा."
 
 msgid "default.contextSettings.lockssLicense"
