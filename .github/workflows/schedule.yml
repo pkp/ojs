@@ -12,21 +12,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - php-version: 8.2
+          - php-version: 8.3
             validate: 'validate'
             database: pgsql
             test: 'test'
             SAVE_BUILD: 'save_build'
             upgrade: 'upgrade'
             upgrade_test: 'stable-3_3_0,stable-3_4_0,stable-3_5_0'
-          - php-version: 8.2
+          - php-version: 8.3
             validate: 'validate'
             database: mariadb
             test: 'test'
             SAVE_BUILD: 'save_build'
             upgrade: 'upgrade'
             upgrade_test: 'stable-3_4_0,stable-3_5_0'
-          - php-version: 8.2
+          - php-version: 8.3
             validate: 'validate'
             database: mysql
             test: 'test'

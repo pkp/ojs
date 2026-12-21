@@ -189,11 +189,10 @@ debug = Off
 
 [cache]
 
-; Default driver for Laravel-based caching. Currently supports opcache and file drivers.
-; By default, the file is used.
+; Default driver for Laravel-based caching. Currently supports file drivers.
 ; default = file
 
-; Path to store cache contents for file or opcode based caches.
+; Path to store cache contents for file-based caches.
 ; path = cache/opcache
 
 ; For site visitors who are not logged in, many pages are often entirely
