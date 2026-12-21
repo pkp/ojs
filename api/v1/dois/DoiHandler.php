@@ -118,7 +118,7 @@ class DoiHandler extends \PKP\API\v1\dois\PKPDoiHandler
         // Invoke IDoiRegistrationAgency::exportIssues
         $responseData = $agency->exportIssues($issues, $context);
         if (!empty($responseData['xmlErrors'])) {
-            return $response->withStatus(400)->withJsonError('api.dois.400.xmlExportFailed');
+            return $response->withStatus(400)->withJson($this->getXmlExportFailedError($responseData['xmlErrors'], $responseData['temporaryFileId'] ?? null));
         }
         return $response->withJson(['temporaryFileId' => $responseData['temporaryFileId']], 200);
     }
