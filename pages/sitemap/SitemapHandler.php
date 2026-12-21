@@ -83,22 +83,25 @@ class SitemapHandler extends PKPSitemapHandler
     }
 
     /**
-     * Add the article and galley URLs of published submissions, in the given order
+     * Add the article, galley and public JATS URLs of published submissions, in the given order
      *
      * @param Collection<int,object{currentPublicationId:?int,bestId:int|string}> $submissionBestIds See Submission\DAO::getBestIds()
      */
     protected function _addSubmissionUrls(DOMDocument $doc, Request $request, Collection $submissionBestIds): void
     {
         $root = $doc->documentElement;
-        $journalPath = $request->getJournal()->getPath();
+        $journal = $request->getJournal();
+        $journalPath = $journal->getPath();
+        $publicationIds = $submissionBestIds->pluck('currentPublicationId')->filter()->all();
 
         $galleyBestIds = Repo::galley()
             ->getCollector()
-            ->filterByPublicationIds($submissionBestIds->pluck('currentPublicationId')->filter()->all())
+            ->filterByPublicationIds($publicationIds)
             ->getBestIds()
             ->groupBy('publicationId');
+        $jatsPublicationIds = Repo::jats()->getPublicJatsPublicationIds($publicationIds)->flip();
 
-        foreach ($submissionBestIds as $submissionBestId) {
+        foreach ($submissionBestIds as $submissionId => $submissionBestId) {
             // Abstract
             $root->appendChild($this->_createUrlTree($doc, $request->url($journalPath, 'article', 'view', [$submissionBestId->bestId])));
             // Galley files
@@ -108,6 +111,10 @@ class SitemapHandler extends PKPSitemapHandler
                     ? $request->getDispatcher()->url($request, Application::ROUTE_PAGE, $journalPath, 'article', 'download', [$submissionBestId->bestId, $galleyBestId->bestId], urlLocaleForPage: '')
                     : $request->url($journalPath, 'article', 'view', [$submissionBestId->bestId, $galleyBestId->bestId]);
                 $root->appendChild($this->_createUrlTree($doc, $url));
+            }
+            // Same URL as citation_xml_url, which Google Scholar indexes
+            if ($jatsPublicationIds->has($submissionBestId->currentPublicationId)) {
+                $root->appendChild($this->_createUrlTree($doc, Repo::jats()->buildPublicJatsUrl($request, $journal, $submissionId, $submissionBestId->currentPublicationId)));
             }
         }
     }
