@@ -1959,7 +1959,7 @@ msgstr "Nadogradi OJS"
 
 msgid "installer.reinstallAfterDatabaseError"
 msgstr ""
-"<strong>Upozorenje:<strong> Ako instalacija nije uspjela djelimično prilikom "
+"<strong>Upozorenje:</strong> Ako instalacija nije uspjela djelimično prilikom "
 "instalacije baze podataka mora ćete izbrisati vašu OJS bazu podataka ili "
 "tabele baze podataka prije ponovnog pokušaja instalacije baze podataka."
 
