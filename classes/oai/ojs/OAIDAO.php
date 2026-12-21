@@ -170,7 +170,7 @@ class OAIDAO extends PKPOAIDAO
             $sectionId = 0;
             $sections = Repo::section()->getCollector()->filterByContextIds([$journalId])->getMany();
             foreach ($sections as $section) {
-                if ($sectionSpec == OAIUtils::toValidSetSpec($section->getLocalizedAbbrev())) {
+                if (self::setSpec($journal, $section) === $journal->getPath() . ':' . $sectionSpec) {
                     $sectionId = $section->getId();
                     break;
                 }
@@ -182,10 +182,12 @@ class OAIDAO extends PKPOAIDAO
 
     public static function setSpec($journal, $section = null): string
     {
-        // journal path is already restricted to ascii alphanumeric, '-' and '_'
-        return isset($section)
-            ? $journal->getPath() . ':' . OAIUtils::toValidSetSpec($section->getLocalizedAbbrev())
-            : $journal->getPath();
+        if (!isset($section)) {
+            // journal path is already restricted to ascii alphanumeric, '-' and '_'
+            return $journal->getPath();
+        }
+        $sectionSpec = OAIUtils::toValidSetSpec($section->getLocalizedAbbrev());
+        return $journal->getPath() . ':' . ($sectionSpec !== '' ? $sectionSpec : 'section-' . $section->getId());
     }
 
     //
@@ -291,10 +293,18 @@ class OAIDAO extends PKPOAIDAO
         // Version stages exposed as their own OAI record when DOI versioning is enabled.
         $versionedStages = array_column(VersionStage::cases(), 'value');
 
+        // On MySQL and MariaDB, GREATEST returns NULL if any argument is NULL,
+        // e.g. the issue date of an article without an issue.
+        $lastModified = 'GREATEST(
+            COALESCE(a.last_modified, p.last_modified),
+            COALESCE(p.last_modified, a.last_modified),
+            COALESCE(i.last_modified, a.last_modified, p.last_modified)
+        )';
+
         // Records for the current publication (journals without per-version OAI records).
         $query = DB::table('submissions AS a')
             ->select([
-                DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified) AS last_modified'),
+                DB::raw("{$lastModified} AS last_modified"),
                 'a.submission_id AS submission_id',
                 'i.issue_id',
                 DB::raw('NULL AS tombstone_id'),
@@ -325,16 +335,16 @@ class OAIDAO extends PKPOAIDAO
             ->when(isset($sectionId), function ($query) use ($sectionId) {
                 return $query->where('p.section_id', '=', (int) $sectionId);
             })
-            ->when($from, function ($query, $from) {
+            ->when($from, function ($query, $from) use ($lastModified) {
                 return $query->whereDate(
-                    DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified)'),
+                    DB::raw($lastModified),
                     '>=',
                     DateTime::createFromFormat('U', $from)
                 );
             })
-            ->when($until, function ($query, $until) {
+            ->when($until, function ($query, $until) use ($lastModified) {
                 return $query->whereDate(
-                    DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified)'),
+                    DB::raw($lastModified),
                     '<=',
                     DateTime::createFromFormat('U', $until)
                 );
@@ -352,7 +362,7 @@ class OAIDAO extends PKPOAIDAO
         if (!empty($versioningJournalIds)) {
             $versionQuery = DB::table('submissions AS a')
                 ->select([
-                    DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified) AS last_modified'),
+                    DB::raw("{$lastModified} AS last_modified"),
                     'a.submission_id AS submission_id',
                     'i.issue_id',
                     DB::raw('NULL AS tombstone_id'),
@@ -391,16 +401,16 @@ class OAIDAO extends PKPOAIDAO
                 ->when(isset($sectionId), function ($query) use ($sectionId) {
                     return $query->where('p.section_id', '=', (int) $sectionId);
                 })
-                ->when($from, function ($query, $from) {
+                ->when($from, function ($query, $from) use ($lastModified) {
                     return $query->whereDate(
-                        DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified)'),
+                        DB::raw($lastModified),
                         '>=',
                         DateTime::createFromFormat('U', $from)
                     );
                 })
-                ->when($until, function ($query, $until) {
+                ->when($until, function ($query, $until) use ($lastModified) {
                     return $query->whereDate(
-                        DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified)'),
+                        DB::raw($lastModified),
                         '<=',
                         DateTime::createFromFormat('U', $until)
                     );

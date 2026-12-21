@@ -2,19 +2,22 @@
 # harness and all CI mechanics live in the pkp-e2e repository (pkp/e2e) — this hook
 # only hands it this repo/commit to test.
 name: e2e
+run-name: "${{ github.event.action == 'closed' && format('Cancel CI for closed PR #{0}', github.event.pull_request.number) || '' }}"
 
 on:
   push:
     branches: ['*']
   pull_request:
     branches: ['main']
+    types: [opened, synchronize, reopened, closed]
 
 concurrency:
-  group: e2e-hook-${{ github.ref }}
+  group: e2e-hook-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   e2e:
+    if: github.event.action != 'closed'
     uses: pkp/e2e/.github/workflows/run-app.yml@main
     with:
       app: ojs

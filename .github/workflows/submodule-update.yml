@@ -1,0 +1,53 @@
+# Moves the lib/pkp and lib/ui-library submodule pointers of a branch to the
+# tips of the same branch of pkp-lib and ui-library, and brings
+# package-lock.json in line with ui-library's, as one "Submodule update"
+# commit.
+#
+# Run it from the Actions tab, or with
+# `gh workflow run submodule-update.yml -f branch=main`.
+name: submodule-update
+run-name: Submodule update (${{ inputs.branch }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to update, from the same branch of pkp-lib and ui-library
+        type: choice
+        default: main
+        options:
+          - main
+          - stable-3_6_0
+          - stable-3_5_0
+          - stable-3_4_0
+          - stable-3_3_0
+          - ore
+
+concurrency:
+  group: submodule-update-${{ inputs.branch }}
+
+permissions:
+  contents: write # to create the commit
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    # The place for APP_PRIVATE_KEY: limited to main, it keeps the key from
+    # workflows on other branches
+    environment:
+      name: submodule-update
+      deployment: false # nothing is deployed, so no deployment record
+    steps:
+      # A token of the app for this run and this repository. Moving the branch
+      # with it is a push like any other, so the workflows run on the commit.
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - uses: pkp/pkp-github-actions/submodule-update@v1
+        with:
+          branch: ${{ inputs.branch }}
+          token: ${{ steps.app-token.outputs.token }}

@@ -69,9 +69,6 @@ msgstr ""
 "{$scriptName} {$pluginName} nhập [xmlFileName] [journal_path]\n"
 "\tissue_id [issueId] section_abbrev [abbrev]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Chuyên mục không xác định {$param}"
-
 #, fuzzy
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr "Người dùng được chỉ định, \"{$userName}\", không tồn tại."

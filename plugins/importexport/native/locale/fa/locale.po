@@ -58,9 +58,6 @@ msgstr ""
 "[issueId] section_name [name]\t{$scriptName} {$pluginName} import "
 "[xmlFileName] [journal_path]  issue_id [issueId] section_abbrev [abbrev]"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "بخش ناشناس {$param}"
-
 #, fuzzy
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr "کاربر ذکر شده \"{$userName}\" وجود ندارد."
