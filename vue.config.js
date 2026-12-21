@@ -37,8 +37,10 @@ module.exports = {
 			new CopyPlugin({
 				patterns: [
 					{
-						from: 'lib/ui-library/public/styles/tinymce',
-						to: '../lib/pkp/styles/tinymce'
+						// TinyMCE 8's own "tinymce-5" skin, as TinyMCE 5's PKP skin
+						// does not fit TinyMCE 6+'s markup
+						from: 'node_modules/tinymce/skins/ui/tinymce-5/*.css',
+						to: '../lib/pkp/styles/tinymce/[name][ext]'
 					}
 				]
 			})
