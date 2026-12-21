@@ -2071,7 +2071,7 @@ msgstr ""
 "{$currentVersion} منه. النسخة ذات الإصدار الأحدث هي OJS {$latestVersion}. "
 "لطفاً، إتصل بمدير الموقع ({$siteAdminName}، <a href=\"mailto:"
 "{$siteAdminEmail}\">{$siteAdminEmail}</a>) لإبلاغه عن هذا الإصدار الأخير. "
-"للمزيد من المعلومات أنظر <a https://pkp.sfu.ca/ojs/ojs_download/\" target="
+"للمزيد من المعلومات أنظر <a href=\"https://pkp.sfu.ca/ojs/ojs_download/\" target="
 "\"_new\">هنا</a>."
 
 msgid "log.author.documentRevised"

@@ -2078,7 +2078,7 @@ msgstr "O statistikah številk"
 msgid "stats.issues.tooltip.text"
 msgstr ""
 "<strong>Vpogledi</strong>: Število obiskovalcev, ki so vpogledali v kazalo "
-"vsebine posamezne številke.<br><strong>Prenosi/strong>: število prenosov "
+"vsebine posamezne številke.<br><strong>Prenosi</strong>: število prenosov "
 "preloma številke, če obstaja."
 
 msgid "stats.publicationStats"
