@@ -120,7 +120,8 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
             $doi = $article->getCurrentPublication()->getDoi();
         } elseif ($pubObject instanceof Galley) {
             $galley = $pubObject;
-            $galleyFile = Repo::submissionFile()->get($galley->getData('submissionFileId'));
+            // Remote galleys and galleys without an uploaded file have no submission file
+            $galleyFile = $galley->getFile();
             $publication = Repo::publication()->get($galley->getData('publicationId'));
             if ($cache->isCached('articles', $publication->getData('submissionId'))) {
                 $article = $cache->get('articles', $publication->getData('submissionId'));
@@ -506,9 +507,11 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         /** @var DataciteExportPlugin $plugin */
         $plugin = $deployment->getPlugin();
         $resourceTypeNode = null;
+        // Not set for supplementary files, which are datasets
+        $resourceType = null;
         switch (true) {
             case isset($galley):
-                if (!$galley->getData('urlRemote')) {
+                if (isset($galleyFile)) {
                     $genre = $plugin->getCache()->get('genres', $galleyFile->getData('genreId'));
                     if ($genre->getCategory() == Genre::GENRE_CATEGORY_DOCUMENT && !$genre->getSupplementary() && !$genre->getDependent()) {
                         $resourceType = 'Article';
@@ -694,7 +697,7 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         $descriptions = [];
         switch (true) {
             case isset($galley):
-                if (!$galley->getData('urlRemote')) {
+                if (isset($galleyFile)) {
                     $genre = $plugin->getCache()->get('genres', $galleyFile->getData('genreId'));
                     if ($genre->getSupplementary()) {
                         $suppFileDesc = $this->getPrimaryTranslation($galleyFile->getData('description'), $objectLocalePrecedence);
