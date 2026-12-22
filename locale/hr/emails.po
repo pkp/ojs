@@ -525,7 +525,7 @@ msgid "emails.statisticsReportNotification.body"
 msgstr ""
 
 msgid "emails.announcement.subject"
-msgstr "{$title}"
+msgstr "{$announcementTitle}"
 
 msgid "emails.announcement.body"
 msgstr ""

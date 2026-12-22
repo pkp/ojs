@@ -75,7 +75,7 @@ msgstr "بەشێکی نەناسراو {$param}"
 
 #, fuzzy
 msgid "plugins.importexport.native.error.unknownUser"
-msgstr "بەکارهێنەری دیاریکراو: \"{$userName}\"بەردەست نییە."
+msgstr "بەکارهێنەری دیاریکراو بەردەست نییە."
 
 msgid "plugins.importexport.native.import.error.sectionTitleMismatch"
 msgstr ""
@@ -84,7 +84,7 @@ msgstr ""
 
 msgid "plugins.importexport.native.import.error.sectionTitleMatch"
 msgstr ""
-"ناونیشانی بەشی  \"{$section1Title}\"  لە \"{$issueTitle}\" لەگەڵ بەشێکی "
+"ناونیشانی بەشی  \"{$sectionTitle}\"  لە \"{$issueTitle}\" لەگەڵ بەشێکی "
 "دیکەی گۆڤارێکە هاوشێوەیە، بەڵام ناونیشانی بەشەکەی دیکە هاوشێوەیی تێدا نییە."
 
 msgid "plugins.importexport.native.import.error.sectionAbbrevMismatch"

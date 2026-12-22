@@ -58,17 +58,17 @@ msgstr ""
 
 msgid "plugins.importexport.native.import.error.sectionTitleMatch"
 msgstr ""
-"在\"{$issueTitle}\" 一期此分類標題 \"{$section1Title}\" 跟現有期刊分類相符，"
+"在\"{$issueTitle}\" 一期此分類標題 \"{$sectionTitle}\" 跟現有期刊分類相符，"
 "但此分類另一標題跟另一現有期刊分類並不相符。"
 
 msgid "plugins.importexport.native.import.error.sectionAbbrevMismatch"
 msgstr ""
 "在\"{$issueTitle}\"一期的分類簡稱\"{$section1Abbrev}\"與分類簡稱"
-"\"{$section1Abbrev}\"跟現有期刊不同分類簡稱相符。"
+"\"{$section2Abbrev}\"跟現有期刊不同分類簡稱相符。"
 
 msgid "plugins.importexport.native.import.error.sectionAbbrevMatch"
 msgstr ""
-"在\"{$issueTitle}\"一期的分類簡稱\"{$section1Abbrev}\" 跟現有期刊分類簡稱相"
+"在\"{$issueTitle}\"一期的分類簡稱\"{$sectionAbbrev}\" 跟現有期刊分類簡稱相"
 "符，但此分類另一簡稱跟另一現有期刊分類簡稱並不相符。"
 
 msgid "plugins.importexport.native.import.error.issueIdentificationMatch"

@@ -723,7 +723,7 @@ msgid "reader.subscriptionOrFeeAccess"
 msgstr "Harpidetuta egotea edo ordaintzea  beharrezkoa da"
 
 msgid "reader.purchasePrice"
-msgstr "{{$price} {$currency}}"
+msgstr "({$price} {$currency})"
 
 msgid "comments.commentsOnArticle"
 msgstr "Artikulu honi buruzko oharrak"

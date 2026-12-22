@@ -477,7 +477,7 @@ msgstr ""
 
 msgid "editor.publicIdentificationExistsForTheSameType"
 msgstr ""
-"'{$ PublicIdentifier}' identifikatzaile publikoa badago mota bereko beste "
+"'{$publicIdentifier}' identifikatzaile publikoa badago mota bereko beste "
 "objektu batentzat. Mesedez, aukeratu identifikatzaile bakarrak zure "
 "aldizkarian mota bereko objektuentzat."
 

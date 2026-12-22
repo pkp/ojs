@@ -2031,7 +2031,7 @@ msgid "plugins.importexport.common.validation.fail"
 msgstr "Kiểm tra thất bại."
 
 msgid "plugins.importexport.common.senderTask.warning.noDOIprefix"
-msgstr "Tiền tố DOI bị thiếu cho tạp chí có đường dẫn {$ path}."
+msgstr "Tiền tố DOI bị thiếu cho tạp chí có đường dẫn {$path}."
 
 msgid "plugins.importexport.common.error.unknownObjects"
 msgstr "Các đối tượng được chỉ định không thể được tìm thấy."

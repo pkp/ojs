@@ -78,7 +78,7 @@ msgstr ""
 "{$activateUrl}<br />\n"
 "<br />\n"
 "با تشکر<br />\n"
-"{$contextSignature}"
+"{$siteSignature}"
 
 msgid "emails.reviewerRegister.subject"
 msgstr "ثبت نام به عنوان داور در {$contextName}"

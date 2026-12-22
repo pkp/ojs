@@ -87,7 +87,7 @@ msgstr ""
 "kiritishingiz kerak."
 
 msgid "author.submissions.queuedReviewSubsequent"
-msgstr "{$ Round} ko'rib chiqish bosqichida"
+msgstr "{$round} ko'rib chiqish bosqichida"
 
 msgid "author.submissions.queuedReviewRevisions"
 msgstr "Ko'rib chiqishda: Qayta ko'rib chiqish talab qilinadi"
@@ -322,7 +322,7 @@ msgstr "Yuborishni tugatish"
 
 msgid "author.submit.submissionComplete"
 msgstr ""
-"Yuborish tugallandi. {$ JournalTitle} bilan nashr etishga qiziqishingiz "
+"Yuborish tugallandi. {$journalTitle} bilan nashr etishga qiziqishingiz "
 "uchun tashakkur."
 
 msgid "author.article.uploadAuthorVersion"

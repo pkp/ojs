@@ -66,10 +66,10 @@ msgid "grid.action.issueEntry"
 msgstr "Ikusi bidalketa honen metadatuak"
 
 msgid "submission.event.articleGalleyMadeAvailable"
-msgstr "Artikuluaren “{$galleyFormatNme}” galerada eskuragarri dago."
+msgstr "Artikuluaren “{$galleyFormatName}” galerada eskuragarri dago."
 
 msgid "submission.event.articleGalleyMadeUnavailable"
-msgstr "Artikuluaren “{$galleyFormatNme}” galerada eskuragarri dago."
+msgstr "Artikuluaren “{$galleyFormatName}” galerada eskuragarri dago."
 
 msgid "submission.event.publicIdentifiers"
 msgstr "Bidalketaren identifikatzaile publikoak eguneratuta."

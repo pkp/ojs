@@ -220,7 +220,7 @@ msgid "publication.required.issue"
 msgstr "Мақала шығарылмастан бұрын басылымға тағайындалуы керек."
 
 msgid "publication.publishedIn"
-msgstr "<a href=\"{$issueUrl}\"> {$issueUrl} </a> жарияланды."
+msgstr "<a href=\"{$issueUrl}\">{$issueName}</a> жарияланды."
 
 msgid "publication.scheduledIn"
 msgstr ""

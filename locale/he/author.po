@@ -80,7 +80,7 @@ msgid "author.submit.mustEnterWaiverReason"
 msgstr "אם אתם פונים לקבלת ויתור, אתם חייבים להכניס סיבה במקום המיועד לכך."
 
 msgid "author.submissions.queuedReviewSubsequent"
-msgstr "בסבב הביקורת {round$}"
+msgstr "בסבב הביקורת {$round}"
 
 msgid "author.submissions.queuedReviewRevisions"
 msgstr "בסקירה: נדרשות תיקונים"
@@ -297,7 +297,7 @@ msgid "author.submit.finishSubmission"
 msgstr "סיים את ההגשה"
 
 msgid "author.submit.submissionComplete"
-msgstr "ההגשה הושלמה. תודה על התעניינותך בפרסום באמצעות {journalTitle$}."
+msgstr "ההגשה הושלמה. תודה על התעניינותך בפרסום באמצעות {$journalTitle}."
 
 msgid "author.article.uploadAuthorVersion"
 msgstr "העלה גרסת מחבר"

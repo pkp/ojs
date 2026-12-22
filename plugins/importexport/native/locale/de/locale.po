@@ -77,7 +77,7 @@ msgstr "Unbekannte Rubrik {$param}"
 
 #, fuzzy
 msgid "plugins.importexport.native.error.unknownUser"
-msgstr "Der angegebene Nutzer/die angegebene Nutzerin, \"{$userName}\", existiert nicht."
+msgstr "Der angegebene Nutzer/die angegebene Nutzerin existiert nicht."
 
 msgid "plugins.importexport.native.import.error.sectionTitleMismatch"
 msgstr "Rubrikentitel \"{$section1Title}\" und Rubrikentitel \"{$section2Title}\" in Ausgabe \"{$issueTitle}\" sind mit existierenden Rubriken vereinbar."

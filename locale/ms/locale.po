@@ -2210,7 +2210,7 @@ msgstr ""
 
 msgid "log.editor.recommendation"
 msgstr ""
-"Cadangan editor ({$keputusan}) untuk artikel {$submissionId} direkodkan oleh "
+"Cadangan editor ({$decision}) untuk artikel {$submissionId} direkodkan oleh "
 "{$editorName}."
 
 msgid "log.copyedit.initiate"
