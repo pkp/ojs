@@ -22,8 +22,7 @@ msgstr "Aktive indsendelser"
 
 msgid "author.competingInterests"
 msgstr ""
-"Konkurrerende interesser interests <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">CI Policy</a>"
+"Konkurrerende interesser"
 
 msgid "author.submit.submitArticle"
 msgstr "Fremsend en artikel"

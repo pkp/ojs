@@ -22,8 +22,7 @@ msgstr "Aktivní příspěvky"
 
 msgid "author.competingInterests"
 msgstr ""
-"Střet zájmů <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">Pravidla upravující střet zájmů</a>"
+"Střet zájmů"
 
 msgid "author.submit.submitArticle"
 msgstr "Odeslat článek"

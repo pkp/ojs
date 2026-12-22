@@ -26,8 +26,7 @@ msgstr "सक्रिय सबमिशन"
 # (pofilter) xmltags: Added XML tags
 msgid "author.competingInterests"
 msgstr ""
-"Competing&nbsp;interests <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">CI&nbsp;Policy</a>"
+"Competing interests"
 
 # (pofilter) simplecaps: Different capitalization
 msgid "author.submit.submitArticle"

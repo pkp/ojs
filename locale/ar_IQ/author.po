@@ -23,8 +23,7 @@ msgstr "طلب نشر قيد المعالجة"
 
 msgid "author.competingInterests"
 msgstr ""
-"المصالح التنافسية <a target=\"_new\" class=\"action\" href=\""
-"{$competingInterestGuidelinesUrl}\">سياسة المصالح التنافسية</a>"
+"المصالح التنافسية"
 
 msgid "author.submit.submitArticle"
 msgstr "قدم مقالاً"

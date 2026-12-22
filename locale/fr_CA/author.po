@@ -24,8 +24,7 @@ msgstr "Soumissions actives"
 
 msgid "author.competingInterests"
 msgstr ""
-"Intérêts divergents <a target=\"_new\" class=\"action\" href=\""
-"{$competingInterestGuidelinesUrl}\">Politique d'intérêts divergents</a>"
+"Intérêts divergents"
 
 msgid "author.submit.submitArticle"
 msgstr "Soumettre un article"

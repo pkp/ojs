@@ -19,9 +19,7 @@ msgstr "Aktívne príspevky"
 
 msgid "author.competingInterests"
 msgstr ""
-"Konflikt záujmov <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">Pravidlá upravujúce konflikt záujmov</"
-"a>"
+"Konflikt záujmov"
 
 msgid "author.submit.submitArticle"
 msgstr "Odoslať článok"

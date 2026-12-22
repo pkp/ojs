@@ -19,9 +19,7 @@ msgstr "چالاککردنی توێژینەوە نێردراوەکان"
 
 msgid "author.competingInterests"
 msgstr ""
-"<a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">سیاسەتی بەڕێوەبردن</a> "
-"بەرژەوەندییەکان&nbsp;پێشبڕکێ"
+"پێشبڕکێی بەرژەوەندییەکان"
 
 msgid "author.submit.submitArticle"
 msgstr "توێژینەوەیەک پێشکەش بکە"

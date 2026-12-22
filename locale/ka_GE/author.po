@@ -19,8 +19,7 @@ msgstr "აქტიური შენატანები"
 
 msgid "author.competingInterests"
 msgstr ""
-"ინტერესთა კონფლიქტი <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">ინტერესთა კონფლიქტის წესები</a>"
+"ინტერესთა კონფლიქტი"
 
 msgid "author.submit.submitArticle"
 msgstr "სტატიის გაგზავნა"

@@ -22,8 +22,7 @@ msgstr "Trameses actives"
 
 msgid "author.competingInterests"
 msgstr ""
-"Conflicte d'interessos <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">Política CI</a>"
+"Conflicte d'interessos"
 
 msgid "author.submit.submitArticle"
 msgstr "Tramet un article"

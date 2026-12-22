@@ -22,8 +22,7 @@ msgstr "处理中的投稿"
 
 msgid "author.competingInterests"
 msgstr ""
-"利益冲突 <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">CI 政策</a>"
+"利益冲突"
 
 msgid "author.submit.submitArticle"
 msgstr "提交一篇论文"
