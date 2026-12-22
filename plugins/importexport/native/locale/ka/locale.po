@@ -72,7 +72,7 @@ msgstr ""
 
 #, fuzzy
 msgid "plugins.importexport.native.error.unknownUser"
-msgstr "მითითებული მომხმარებელი, „{$userName}“, არ არსებობს."
+msgstr "მითითებული მომხმარებელი არ არსებობს."
 
 msgid "plugins.importexport.native.import.error.sectionTitleMismatch"
 msgstr ""
@@ -81,7 +81,7 @@ msgstr ""
 
 msgid "plugins.importexport.native.import.error.sectionTitleMatch"
 msgstr ""
-"განყოფილების „{$sectionTitle}“ გამოცემაში „{$sectionTitle}“  ემთხვევა "
+"განყოფილების „{$sectionTitle}“ გამოცემაში „{$issueTitle}“  ემთხვევა "
 "ჟურნალის არსებულ განყოფილებას, მაგრამ ამ განყოფილების სხვა დასახელება არ "
 "ემთხვევა არსებული განყოფილების სხვა დასახელებას."
 

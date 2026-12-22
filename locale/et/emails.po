@@ -219,7 +219,7 @@ msgstr ""
 "<a href=\"{$activateUrl}\">{$activateUrl}</a><br />\n"
 "<br />\n"
 "Parimate soovidega<br />\n"
-"{$contextSignature}"
+"{$siteSignature}"
 
 msgid "emails.reviewerRegister.subject"
 msgstr "Registreerimine retsensendina ajakirjas {$contextName}"

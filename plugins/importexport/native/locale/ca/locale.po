@@ -99,7 +99,7 @@ msgstr ""
 
 msgid "plugins.importexport.native.import.error.sectionAbbrevMatch"
 msgstr ""
-"L'abreviatura de secció \"{$sectionTitle}\" en el número \"{$issueTitle}\" "
+"L'abreviatura de secció \"{$sectionAbbrev}\" en el número \"{$issueTitle}\" "
 "es correspon amb una secció existent de la revista, però una altra "
 "abreviatura d'aquesta secció no coincideix amb cap abreviatura de la secció "
 "existent de la revista."

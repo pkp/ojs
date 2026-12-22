@@ -584,7 +584,7 @@ msgid "emails.revisedVersionNotify.body"
 msgstr ""
 "Editores/as:<br /><br />O autor {$submitterName} cargou unha versión "
 "revisada de &quot;{$submissionTitle}&quot;.<br /><br />URL do envío{$"
-"submissionUrl<br /><br />{$signature}."
+"submissionUrl}<br /><br />{$signature}."
 
 msgid "emails.statisticsReportNotification.subject"
 msgstr "Actividade editorial para {$month}, {$year}"

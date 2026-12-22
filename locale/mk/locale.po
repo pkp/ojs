@@ -2054,7 +2054,7 @@ msgstr ""
 "на проширени множества на карактери, ако вашиот сервер не ги исполнува овие "
 "барања.\n"
 "<br /> <br />\n"
-"Вашиот сервер моментално поддржува mbstring: <strong> {$supportMBString} </"
+"Вашиот сервер моментално поддржува mbstring: <strong> {$supportsMBString} </"
 "strong>"
 
 msgid "installer.allowFileUploads"
