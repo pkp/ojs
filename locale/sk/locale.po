@@ -2120,7 +2120,7 @@ msgid "site.upgradeAvailable.admin"
 msgstr ""
 "Nová verzia OJS je dostupná! V súčasnej dobe používate verziu OJS "
 "{$CurrentVersion}. Najnovšia verzia OJS je {$latestVersion}. Navštívte, "
-"prosím, <a href=\"http://php.sfu.ca/ojs_download\" target=\"_new\"> túto "
+"prosím, <a href=\"http://pkp.sfu.ca/ojs_download\" target=\"_new\"> túto "
 "stránku </a> a stiahnite si najnovšiu verziu OJS a prečítajte si pokyny pre "
 "upgrade."
 
