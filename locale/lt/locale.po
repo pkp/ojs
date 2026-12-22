@@ -2151,7 +2151,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Recenzentas {$reviewerName} turi pateikti straipsnio „{$submissionId}“ "
-"recenziją iki {$dueDate}."
+"recenziją iki {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

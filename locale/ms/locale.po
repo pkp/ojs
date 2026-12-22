@@ -2152,7 +2152,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Tarikh tamat tempoh untuk pusingan ulasan {$round} penyerahan "
-"{$submissionId} oleh {$reviewerName} telah ditetapkan menjadi {$dueDate}."
+"{$submissionId} oleh {$reviewerName} telah ditetapkan menjadi {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""
