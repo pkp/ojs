@@ -20,8 +20,7 @@ msgstr "ارشال شدہ مقالات"
 #, fuzzy
 msgid "author.competingInterests"
 msgstr ""
-"مقابلاتی مفادات <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">مقابلاتی مفادات پالیسی</a>"
+"مقابلاتی مفادات"
 
 msgid "author.submit.submitArticle"
 msgstr "مقالہ ارسال کریں"

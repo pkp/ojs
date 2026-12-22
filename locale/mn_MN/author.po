@@ -19,8 +19,7 @@ msgstr "Идэвхтэй бүтээлүүд"
 
 msgid "author.competingInterests"
 msgstr ""
-"Өрсөлдөх сонирхолууд <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">ӨС- Бодлого</a>"
+"Өрсөлдөх сонирхолууд"
 
 msgid "author.submit.submitArticle"
 msgstr "Бүтээлээ илгээх"

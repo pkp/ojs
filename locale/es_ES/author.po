@@ -22,8 +22,7 @@ msgstr "Envíos activos"
 
 msgid "author.competingInterests"
 msgstr ""
-"Conflicto de intereses <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">CI Policy</a>"
+"Conflicto de intereses"
 
 msgid "author.submit.submitArticle"
 msgstr "Enviar un artículo"

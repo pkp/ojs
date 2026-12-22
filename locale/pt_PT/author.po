@@ -22,8 +22,7 @@ msgstr "Submissões ativas"
 
 msgid "author.competingInterests"
 msgstr ""
-"Conflito de interesses <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">Política de conflito de interesses</a>"
+"Conflito de interesses"
 
 msgid "author.submit.submitArticle"
 msgstr "Submeter artigo"

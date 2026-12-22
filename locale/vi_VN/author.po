@@ -19,8 +19,7 @@ msgstr "Các bài gửi đang xử lý"
 
 msgid "author.competingInterests"
 msgstr ""
-"Lợi ích cạnh tranh (CI) <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">Chính sách Lợi ích cạnh tranh</a>"
+"Lợi ích cạnh tranh"
 
 msgid "author.submit.submitArticle"
 msgstr "Gửi bài"

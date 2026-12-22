@@ -21,7 +21,7 @@ msgid "author.track"
 msgstr "Aktív beküldések"
 
 msgid "author.competingInterests"
-msgstr "Összeférhetetlenség <a target=\"_new\" class=\"action\" href=\"{$competingInterestGuidelinesUrl}\">CI&nbsp;Politika</a>"
+msgstr "Összeférhetetlenség"
 
 msgid "author.submit.submitArticle"
 msgstr "Egy cikk beküldése"

@@ -19,8 +19,7 @@ msgstr "Активне предаје"
 
 msgid "author.competingInterests"
 msgstr ""
-"Сукоб интереса <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">TI&nbsp;Правила</a>"
+"Сукоб интереса"
 
 msgid "author.submit.submitArticle"
 msgstr "Предај чланак"

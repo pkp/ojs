@@ -23,8 +23,7 @@ msgstr "Przedłożenia  rozpatrywane"
 
 msgid "author.competingInterests"
 msgstr ""
-"<a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">Zbieżne zainteresowania</a>"
+"Konflikt interesów"
 
 msgid "author.submit.submitArticle"
 msgstr "Prześlij artykuł"

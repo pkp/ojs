@@ -23,8 +23,7 @@ msgstr "Aktivne prijave"
 
 msgid "author.competingInterests"
 msgstr ""
-"Sukob interesa <a target=\"_new\" class=\"action\" href="
-"\"{$competingInterestGuidelinesUrl}\">politika</a>"
+"Sukob interesa"
 
 msgid "author.submit.submitArticle"
 msgstr "Predajte članak"
