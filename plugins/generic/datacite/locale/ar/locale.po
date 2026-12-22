@@ -25,7 +25,7 @@ msgstr ""
 
 msgid "plugins.importexport.datacite.settings.description"
 msgstr ""
-"لطفاً، <a href=\"{$settingsUrl}\">عرف</a> إضافة التصدير DataCite قبل "
+"لطفاً، عرف إضافة التصدير DataCite قبل "
 "استعمالها للمرة الأولى."
 
 msgid "plugins.importexport.datacite.settings.label"
