@@ -536,6 +536,30 @@ deprecation_warnings = Off
 log_web_service_info = Off
 
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Usage Statistics Settings ;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[statistics]
+
+; A file with the user agents of further bots, whose usage is not counted,
+; in addition to the COUNTER list of bots (lib/pkp/lib/counterBots).
+; One regular expression per line, lines starting with # are ignored.
+; It is used when the usage stats log files are processed, so also when
+; a month is reprocessed with lib/pkp/tools/reprocessUsageStatsMonth.php.
+; If the file cannot be read, only the COUNTER list is used, and the
+; scheduled task that processes the log files reports it in its log.
+; user_agents_file = /path/to/bot_user_agents.txt
+
+; IPs whose usage is not counted, e.g. of a monitoring service or of the staff,
+; separated by commas, in the notations used for institutions too: single IPv4
+; or IPv6 addresses, CIDR ranges, wildcards (IPv4 only) and from - to ranges,
+; e.g. "192.0.2.10, 198.51.100.0/24, 203.0.113.*, 192.0.2.100 - 192.0.2.110, 2001:db8::/32".
+; They are checked when the usage is logged, so they do not apply to the usage
+; logged before. Behind a proxy, see trust_x_forwarded_for in [general].
+; excluded_ips = ""
+
+
 ;;;;;;;;;;;;;;;;;;;;;;;
 ; Job Queues Settings ;
 ;;;;;;;;;;;;;;;;;;;;;;;
