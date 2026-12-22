@@ -119,8 +119,8 @@ msgstr "Sekcije časopisa"
 
 msgid "author.submit.journalSectionDescription"
 msgstr ""
-"Odaberite odgovarajuću sekciju u časopisu (pogledajte sekcije i pravila u <a "
-"href=\"{$aboutUrl}\" target=\"_new\">O časopisu</a>)."
+"Odaberite odgovarajuću sekciju u časopisu (pogledajte sekcije i pravila u "
+"O časopisu)."
 
 msgid "author.submit.verifyChecklist"
 msgstr ""

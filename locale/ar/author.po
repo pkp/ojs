@@ -116,8 +116,8 @@ msgstr "قسم المجلة"
 
 msgid "author.submit.journalSectionDescription"
 msgstr ""
-"إختر القسم الأنسب لطلب النشر هذا (أنظر الأقسام وسياسات النشر <a href=\""
-"{$aboutUrl}\" target=\"_new\">في المجلة</a>)."
+"إختر القسم الأنسب لطلب النشر هذا (أنظر الأقسام وسياسات النشر "
+"في المجلة)."
 
 msgid "author.submit.verifyChecklist"
 msgstr "عليك التأكد من أن كل فقرات نموذج التقديم تمت تلبيتها قبل المتابعة."
