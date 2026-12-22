@@ -230,7 +230,7 @@ msgstr ""
 "editorial o introduir els números de pàgina."
 
 msgid "plugins.pubIds.urn.editor.missingPrefix"
-msgstr "L'URN ha de començar amb {$doiPrefix}."
+msgstr "L'URN ha de començar amb {$urnPrefix}."
 
 msgid "plugins.pubIds.urn.editor.preview.publication"
 msgstr "L'URN d'aquesta publicació serà {$urn}."

@@ -2261,7 +2261,7 @@ msgstr ""
 
 msgid "log.review.reviewerRated"
 msgstr ""
-"Chaidh {$userName} a rangachadh a thaobh cuairt {$round} dhen tagradh "
+"Chaidh {$reviewerName} a rangachadh a thaobh cuairt {$round} dhen tagradh "
 "{$submissionId}."
 
 msgid "log.review.reviewDueDateSet"
@@ -2285,7 +2285,7 @@ msgstr "Chaidh an tagradh {$submissionId} a chur airson ath-lèirmheas."
 
 msgid "log.review.reviewDeclined"
 msgstr ""
-"Dhiùlt {$userName} lèirmheas cuairt {$round} mu choinneamh tagradh "
+"Dhiùlt {$reviewerName} lèirmheas cuairt {$round} mu choinneamh tagradh "
 "{$submissionId}."
 
 msgid "log.review.reviewAccepted"

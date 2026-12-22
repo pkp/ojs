@@ -25,10 +25,10 @@ msgid "plugins.block.subscription.expires"
 msgstr "פג תוקף"
 
 msgid "plugins.block.subscription.providedBy"
-msgstr "גישה ניתנת על ידי: {institutionName$}"
+msgstr "גישה ניתנת על ידי: {$institutionName}"
 
 msgid "plugins.block.subscription.comingFromIP"
-msgstr "גישה מ: {ip$}"
+msgstr "גישה מ: {$ip}"
 
 msgid "plugins.block.subscription.about"
 msgstr "מנויים"

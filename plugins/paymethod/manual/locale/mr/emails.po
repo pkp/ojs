@@ -26,7 +26,7 @@ msgstr ""
 #, fuzzy
 msgid "emails.manualPaymentNotification.body"
 msgstr ""
-"वापरकर्ता {senderName} (वापरकर्तानाव &quot;{$senderUsername}&quot;) "
+"वापरकर्ता {$senderName} (वापरकर्तानाव &quot;{$senderUsername}&quot;) "
 "मानवी/प्रस्थापित पद्धतीने {$contextName} या नियतकालिकासाठी शुल्क भरू इच्छितो "
 "त्यासाठी तजवीज करणे आवश्यक आहे.<br />\n"
 "<br />\n"

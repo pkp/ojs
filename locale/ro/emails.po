@@ -79,7 +79,7 @@ msgstr ""
 "<a href=\"{$activateUrl}\">{$activateUrl}</a><br />\n"
 "<br />\n"
 "Vă mulțumesc,<br />\n"
-"{$semnătură}"
+"{$siteSignature}"
 
 msgid "emails.reviewerRegister.subject"
 msgstr "Înregistrarea ca evaluator pentru {$contextName}"
@@ -113,7 +113,7 @@ msgstr ""
 "vedeți cuprinsul și să treceți în revistă articolele și elementele de "
 "interes. Mulțumim autorilor, evaluatorilor și editorilor noștri pentru "
 "contribuțiile lor valoroase la acest număr, precum și cititorilor noștri "
-"pentru interesul dvs. constant.</p><p>Cu stimă,</p>{$semnatura}"
+"pentru interesul dvs. constant.</p><p>Cu stimă,</p>{$signature}"
 
 #, fuzzy
 msgid "emails.editorAssign.subject"

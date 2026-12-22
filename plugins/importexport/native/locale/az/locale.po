@@ -37,7 +37,7 @@ msgid "plugins.importexport.native.importComplete"
 msgstr "İdxal etmə uğurla tamamlandı. Aşağıdakı elementlər idxal edildi:"
 
 msgid "plugins.importexport.native.error.unknownUser"
-msgstr "Göstərilən istifadəçi \"{$userName}\" mövcud deyil."
+msgstr "Göstərilən istifadəçi mövcud deyil."
 
 msgid "plugins.importexport.native.import.error.sectionTitleMismatch"
 msgstr ""
