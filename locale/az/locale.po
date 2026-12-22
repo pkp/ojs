@@ -2149,7 +2149,7 @@ msgstr ""
 "Tam Unicode (UTF-8) dəstəyi üçün PHP-nin <a href=\"http://www.php.net/"
 "mbstring\" target=\"_blank\">mbstring</a> kitabxanasını tələb etdiyini "
 "unutmayın (ən son PHP quraşdırmalarında defolt olaraq aktivdir).\n"
-"<br />\\<br />\n"
+"<br /><br />\n"
 "Serveriniz hazırda mbstring-i dəstəkləyir: "
 "<strong>{$supportsMBString}</strong>"
 
