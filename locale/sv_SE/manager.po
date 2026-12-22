@@ -270,7 +270,7 @@ msgstr ""
 "författarskap, redaktörsuppdrag etc."
 
 msgid "manager.people.roleEnrollment"
-msgstr "Lägg till {$roll}"
+msgstr "Lägg till {$role}"
 
 msgid "manager.people.syncUserDescription"
 msgstr ""

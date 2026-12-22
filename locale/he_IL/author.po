@@ -93,7 +93,7 @@ msgid "author.submit.mustEnterWaiverReason"
 msgstr "אם אתם פונים לקבלת ויתור, אתם חייבים להכניס סיבה במקום המיועד לכך."
 
 msgid "author.submissions.queuedReviewSubsequent"
-msgstr "בסבב הביקורת {round$}"
+msgstr "בסבב הביקורת {$round}"
 
 msgid "author.submissions.queuedReviewRevisions"
 msgstr "בסקירה: נדרשות תיקונים"
@@ -316,9 +316,9 @@ msgstr "מזהה קובץ משלים ציבורי"
 
 msgid "author.submit.confirmationDescription"
 msgstr ""
-"כדי להגיש את כתב היד שלך ל {journalTitle$} לחץ על סיום הגשה. איש הקשר העיקרי "
+"כדי להגיש את כתב היד שלך ל {$journalTitle} לחץ על סיום הגשה. איש הקשר העיקרי "
 "של ההגשה יקבל אישור בדוא\"ל ויוכל לראות את התקדמות ההגשה בתהליך העריכה על "
-"ידי כניסה לאתר כתב הכת. תודה על התעניינותך בפרסום באמצעות {journalTitle$}."
+"ידי כניסה לאתר כתב הכת. תודה על התעניינותך בפרסום באמצעות {$journalTitle}."
 
 msgid "author.submit.noFiles"
 msgstr "לא צורפו קבצים להגשה זו."
@@ -330,7 +330,7 @@ msgid "author.submit.finishSubmission"
 msgstr "סיים את ההגשה"
 
 msgid "author.submit.submissionComplete"
-msgstr "ההגשה הושלמה. תודה על התעניינותך בפרסום באמצעות {journalTitle$}."
+msgstr "ההגשה הושלמה. תודה על התעניינותך בפרסום באמצעות {$journalTitle}."
 
 msgid "author.article.uploadAuthorVersion"
 msgstr "העלה גרסת מחבר"

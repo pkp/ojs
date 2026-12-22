@@ -148,8 +148,8 @@ msgstr ""
 
 msgid "plugins.importexport.crossref.register.error.mdsError"
 msgstr ""
-"Inzending is niet geslaagd! De DOI registratieserver meldde een fout: "
-"'{$param}'."
+"Inzending is niet geslaagd! De DOI registratieserver meldde een fout"
+"."
 
 msgid "plugins.importexport.crossref.register.success.warning"
 msgstr ""

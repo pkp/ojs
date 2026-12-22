@@ -74,7 +74,7 @@ msgid "plugins.pubIds.doi.manager.settings.doiSuffixPattern"
 msgstr ""
 "Utilisez le modèle personnalisé plus bas pour générer les suffixes DOI. "
 "Utiliser %j pour les initiales de revue, %v pour la volumaison, %i pour le "
-"numéro, %y pour l'année, %a pour le numéro unique de l'article dans OJS, $g "
+"numéro, %y pour l'année, %a pour le numéro unique de l'article dans OJS, %g "
 "pour le numéro de l'épreuve, %f pour le numéro unique du fichier dans OJS, "
 "%p pour le numéro de page et %x pour le numéro attribué."
 

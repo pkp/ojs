@@ -144,7 +144,7 @@ msgstr ""
 "objectId1 [objectId2] ...\n"
 
 msgid "plugins.importexport.crossref.register.error.mdsError"
-msgstr "Przesyłanie nieudane! Serwer DOI zwrócił błąd: '{$param}'."
+msgstr "Przesyłanie nieudane! Serwer DOI zwrócił błąd."
 
 msgid "plugins.importexport.crossref.register.success.warning"
 msgstr ""

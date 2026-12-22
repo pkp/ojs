@@ -241,13 +241,13 @@ msgstr ""
 
 msgid "publication.publish.confirmation.futureIssue"
 msgstr ""
-"Alle publiseringskrav er oppfylt. Dette blir publisert når {issue} blir "
+"Alle publiseringskrav er oppfylt. Dette blir publisert når {$issue} blir "
 "publisert. Er du sikker på at du vil publisere dette når nummeret publiseres?"
 
 msgid "publication.publish.confirmation.backIssue"
 msgstr ""
 "Alle publiseringskrav er oppfylt. Dette blir publisert med en gang i "
-"{issue}. Er du sikker på at du vil publisere dette?"
+"{$issue}. Er du sikker på at du vil publisere dette?"
 
 msgid "publication.publish.confirmation.datePublishedInPast"
 msgstr ""

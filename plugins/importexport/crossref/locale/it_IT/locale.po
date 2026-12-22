@@ -148,8 +148,8 @@ msgstr ""
 
 msgid "plugins.importexport.crossref.register.error.mdsError"
 msgstr ""
-"L'invio non ha avuto successo. Il server di registrazione ha dato come "
-"errore: '{$param}'."
+"L'invio non ha avuto successo. Il server di registrazione ha restituito un "
+"errore."
 
 msgid "plugins.importexport.crossref.register.success.warning"
 msgstr ""

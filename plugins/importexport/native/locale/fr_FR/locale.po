@@ -75,7 +75,7 @@ msgid "plugins.importexport.native.error.unknownSection"
 msgstr "Section {$param} inconnue"
 
 msgid "plugins.importexport.native.error.unknownUser"
-msgstr "L'utilisatrice ou utilisateur spécifié, « {$userName] », n'existe pas."
+msgstr "L'utilisatrice ou utilisateur spécifié, « {$userName} », n'existe pas."
 
 msgid "plugins.importexport.native.import.error.sectionTitleMismatch"
 msgstr ""

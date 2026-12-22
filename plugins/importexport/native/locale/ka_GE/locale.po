@@ -82,7 +82,7 @@ msgstr ""
 
 msgid "plugins.importexport.native.import.error.sectionTitleMatch"
 msgstr ""
-"განყოფილების „{$sectionTitle}“ გამოცემაში „{$sectionTitle}“  ემთხვევა "
+"განყოფილების „{$sectionTitle}“ გამოცემაში „{$issueTitle}“  ემთხვევა "
 "ჟურნალის არსებულ განყოფილებას, მაგრამ ამ განყოფილების სხვა დასახელება არ "
 "ემთხვევა არსებული განყოფილების სხვა დასახელებას."
 

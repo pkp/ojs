@@ -150,7 +150,7 @@ msgstr ""
 msgid "plugins.importexport.crossref.register.error.mdsError"
 msgstr ""
 "A beküldés sikertelen lett! A DOI regisztrációs szerver egy hibát adott "
-"vissza: '{$param}'."
+"vissza."
 
 msgid "plugins.importexport.crossref.register.success.warning"
 msgstr ""

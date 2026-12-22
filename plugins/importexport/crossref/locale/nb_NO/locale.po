@@ -149,8 +149,8 @@ msgstr ""
 
 msgid "plugins.importexport.crossref.register.error.mdsError"
 msgstr ""
-"Overføringen mislyktes. Serveren som skal registrere DOI meldte en feil: "
-"«{$param}»."
+"Overføringen mislyktes. Serveren som skal registrere DOI meldte en feil"
+"."
 
 msgid "plugins.importexport.crossref.register.success.warning"
 msgstr ""
