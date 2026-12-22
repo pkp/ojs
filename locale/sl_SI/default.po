@@ -186,7 +186,7 @@ msgstr ""
 "<br/>\n"
 "_______________________________________________________________________<br/"
 ">\n"
-"<a href=\"{$ldelim}$contextUrl{$rdelim}\">{$ldelim}$contextName{$rdelim}</a>"
+"<a href=\"{$contextUrl}\">{$contextName}</a>"
 
 #~ msgid "default.contextSettings.authorSelfArchivePolicy"
 #~ msgstr ""

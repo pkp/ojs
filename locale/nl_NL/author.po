@@ -121,7 +121,7 @@ msgid "author.submit.journalSection"
 msgstr "Tijdschriftsectie"
 
 msgid "author.submit.journalSectionDescription"
-msgstr "Kies de juiste sectie voor deze inzending (Zie Secties en beleid in <a href=\"{$aboutUrl}\" target=\"_new\">Over</a> het tijdschrift)."
+msgstr "Kies de juiste sectie voor deze inzending (Zie Secties en beleid in Over het tijdschrift)."
 
 msgid "author.submit.verifyChecklist"
 msgstr "U moet zich ervan verzekeren dat alle onderdelen van de inzendings-checklist zijn afgewerkt voordat u verdergaat."

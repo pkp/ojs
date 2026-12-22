@@ -132,8 +132,8 @@ msgstr "Sección de la revista"
 
 msgid "author.submit.journalSectionDescription"
 msgstr ""
-"Seleccione la sección adecuada para el envío (ver Secciones y Política en <a "
-"href=\"{$aboutUrl}\" target=\"_new\">Acerca de</a> la revista)."
+"Seleccione la sección adecuada para el envío (ver Secciones y Política en "
+"Acerca de la revista)."
 
 msgid "author.submit.verifyChecklist"
 msgstr ""

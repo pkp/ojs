@@ -79,7 +79,7 @@ msgid ""
 msgstr ""
 "OJS deponuje DOI automatycznie do CrossRef w momencie publikacji artykułów. "
 "Pamiętaj, że proces deponowania może zająć chwilę. Możesz sprawdzić "
-"wszystkie niezarejestrowane teksty <a href=\"{$unregisteredURL}\">tutaj</a>."
+"wszystkie niezarejestrowane teksty."
 
 msgid "plugins.importexport.crossref.settings.form.testMode.description"
 msgstr ""
