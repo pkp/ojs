@@ -2194,7 +2194,7 @@ msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Крайният срок за етап {$round} за резензия на изпратени материали с "
 "идентификатор {$submissionId} от рецензент {$reviewerName} е зададен до "
-"{$dueDate}."
+"{$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

@@ -2164,7 +2164,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Kierroksen {$round} määräpäivä {$reviewerName}:n arvioinnille "
-"käsikirjoituksesta {$submissionId} on {$dueDate}."
+"käsikirjoituksesta {$submissionId} on {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

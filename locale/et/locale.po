@@ -2135,7 +2135,7 @@ msgstr "Osta uus tellimus"
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Kaastöö ringi {$round} retsensioon {$submissionId} {$reviewerName} poolt on "
-"määratud {$dueDate}."
+"määratud {$reviewDueDate}."
 
 msgid "grid.catalogEntry.approvedRepresentation.removeMessage"
 msgstr "<p>Eemalda selle lõppfaili heakskiit.</p>"

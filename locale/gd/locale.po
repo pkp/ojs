@@ -2266,7 +2266,7 @@ msgstr ""
 
 msgid "log.review.reviewDueDateSet"
 msgstr ""
-"Chaidh {$dueDate} a shuidheachadh le {$reviewerName} mar cheann-là "
+"Chaidh {$reviewDueDate} a shuidheachadh le {$reviewerName} mar cheann-là "
 "lìbhrigidh airson lèirmheas cuairt {$round} dhen tagradh {$submissionId}."
 
 msgid "log.review.reviewRecommendationSet"

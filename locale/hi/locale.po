@@ -2309,7 +2309,7 @@ msgstr ""
 
 msgid "log.review.reviewDueDateSet"
 msgstr ""
-"{$round} सबमिशन {$submissionId} की समीक्षा {$reviewerName} द्वारा {$dueDate} के "
+"{$round} सबमिशन {$submissionId} की समीक्षा {$reviewerName} द्वारा {$reviewDueDate} के "
 "लिए नियत तिथि निर्धारित की गई है।"
 
 msgid "log.review.reviewRecommendationSet"

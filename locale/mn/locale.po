@@ -1823,7 +1823,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "{$submissionId} илгээлтийн {$round}-р үеийн хяналтыг хийх {$reviewerName} "
-"хянагчийн дуусах хугацааг {$dueDate} болгож тохирууллаа."
+"хянагчийн дуусах хугацааг {$reviewDueDate} болгож тохирууллаа."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""
