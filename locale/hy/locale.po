@@ -2167,7 +2167,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "{$reviewerName} -ի {$submissionId} ներկայացման {$round} փուլի գրախոսման "
-"վերջնաժամկետը սահմանվել է {$dueDate}:"
+"վերջնաժամկետը սահմանվել է {$reviewDueDate}:"
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

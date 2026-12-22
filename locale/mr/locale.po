@@ -2273,7 +2273,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "{$reviewerName} द्वारे होणार्‍या {$submissionId} सादरीकरणाच्या {$round} या "
-"फेरीच्या समीक्षणासाठीची अंतिम तारीख {$dueDate} वर सेट केली गेली आहे."
+"फेरीच्या समीक्षणासाठीची अंतिम तारीख {$reviewDueDate} वर सेट केली गेली आहे."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

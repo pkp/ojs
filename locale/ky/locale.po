@@ -556,7 +556,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "{$reviewerName} тарабынан {$submissionId} тапшырмасынын {$round}-раунд "
-"кароосунун мөөнөтү {$dueDate} болуп коюлду."
+"кароосунун мөөнөтү {$reviewDueDate} болуп коюлду."
 
 #, fuzzy
 msgid "log.review.reviewDeclined"

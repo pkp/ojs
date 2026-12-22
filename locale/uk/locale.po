@@ -2173,7 +2173,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Дата кінцевого терміну {$round} раунду рецензування подання {$submissionId} "
-"фахівцем {$reviewerName} була призначена на {$dueDate}."
+"фахівцем {$reviewerName} була призначена на {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

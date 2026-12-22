@@ -2137,7 +2137,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Iesniegtā materiāla {$submissionId} {$round}. kārtas recenzijas, ko veic "
-"{$reviewerName}, termiņš iestatīts uz {$dueDate}."
+"{$reviewerName}, termiņš iestatīts uz {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

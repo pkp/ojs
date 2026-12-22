@@ -2086,7 +2086,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "تأريخ استيجاب التحكيم للجولة {$round} من تحكيم المؤلَّف {$submissionId} من قبل "
-"{$reviewerName}تم ضبطها إلى {$dueDate}."
+"{$reviewerName}تم ضبطها إلى {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

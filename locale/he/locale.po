@@ -1916,7 +1916,7 @@ msgstr "{$reviewerName} דורג עבור סקירת {$round} של הגשה {$su
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "תאריך היעד לסבב הסקירה {$round} של הגשת {$submissionId} על ידי "
-"{$reviewerName} נקבע ל-{$dueDate}."
+"{$reviewerName} נקבע ל-{$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

@@ -2182,7 +2182,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "{$reviewerName} tomonidan taqdim etilgan {$round} turini {$submissionId} "
-"ko'rib chiqish muddati {$dueDate} qilib belgilandi."
+"ko'rib chiqish muddati {$reviewDueDate} qilib belgilandi."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""
