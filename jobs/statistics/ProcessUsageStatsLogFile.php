@@ -63,6 +63,9 @@ class ProcessUsageStatsLogFile extends PKPProcessUsageStatsLogFile
         ];
     }
 
+    /**
+     * @deprecated 3.5.0 Not used any more: the log entries are inserted in batches, see insertTemporaryUsageStatsBatch()
+     */
     protected function insertTemporaryUsageStatsData(object $entry, int $lineNumber): void
     {
         $temporaryInstitutionsDao = DAORegistry::getDAO('TemporaryInstitutionsDAO'); /** @var TemporaryInstitutionsDAO $temporaryInstitutionsDao */
@@ -86,5 +89,21 @@ class ProcessUsageStatsLogFile extends PKPProcessUsageStatsLogFile
             );
             error_log($message);
         }
+    }
+
+    protected function insertTemporaryUsageStatsBatch(array $entries): void
+    {
+        $temporaryInstitutionsDao = DAORegistry::getDAO('TemporaryInstitutionsDAO'); /** @var TemporaryInstitutionsDAO $temporaryInstitutionsDao */
+        $temporaryTotalsDao = DAORegistry::getDAO('TemporaryTotalsDAO'); /** @var TemporaryTotalsDAO $temporaryTotalsDao */
+        $temporaryItemInvestigationsDao = DAORegistry::getDAO('TemporaryItemInvestigationsDAO'); /** @var TemporaryItemInvestigationsDAO $temporaryItemInvestigationsDao */
+        $temporaryItemRequestsDao = DAORegistry::getDAO('TemporaryItemRequestsDAO'); /** @var TemporaryItemRequestsDAO $temporaryItemRequestsDao */
+
+        $entries = $this->insertIntoTable($temporaryTotalsDao, $entries);
+        $investigations = array_filter($entries, fn (object $entry) => !empty($entry->submissionId));
+        $requests = array_filter($investigations, fn (object $entry) => $entry->assocType == Application::ASSOC_TYPE_SUBMISSION_FILE);
+
+        $this->insertIntoTable($temporaryInstitutionsDao, $entries);
+        $this->insertIntoTable($temporaryItemInvestigationsDao, $investigations);
+        $this->insertIntoTable($temporaryItemRequestsDao, $requests);
     }
 }

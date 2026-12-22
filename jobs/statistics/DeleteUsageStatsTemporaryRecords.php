@@ -20,10 +20,10 @@ use APP\statistics\TemporaryItemInvestigationsDAO;
 use APP\statistics\TemporaryItemRequestsDAO;
 use APP\statistics\TemporaryTotalsDAO;
 use PKP\db\DAORegistry;
-use PKP\jobs\BaseJob;
+use PKP\jobs\statistics\UsageStatsJob;
 use PKP\statistics\TemporaryInstitutionsDAO;
 
-class DeleteUsageStatsTemporaryRecords extends BaseJob
+class DeleteUsageStatsTemporaryRecords extends UsageStatsJob
 {
     /**
      * Create a new job instance.

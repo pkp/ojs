@@ -20,7 +20,6 @@
 namespace APP\statistics;
 
 use APP\core\Application;
-use DateTimeImmutable;
 use Illuminate\Support\Facades\DB;
 use PKP\statistics\PKPTemporaryTotalsDAO;
 
@@ -45,8 +44,8 @@ class TemporaryTotalsDAO extends PKPTemporaryTotalsDAO
      */
     public function compileIssueMetrics(string $loadId): void
     {
-        $date = DateTimeImmutable::createFromFormat('Ymd', substr($loadId, -12, 8));
-        DB::table('metrics_issue')->where('load_id', '=', $loadId)->orWhereDate('date', '=', $date)->delete();
+        $date = $this->getLogFileDate($loadId);
+        DB::table('metrics_issue')->where('load_id', '=', $loadId)->orWhere('date', '=', $date)->delete();
 
         $selectIssueMetrics = DB::table($this->table)
             ->select(DB::raw('load_id, context_id, issue_id, DATE(date) as date, count(*) as metric'))

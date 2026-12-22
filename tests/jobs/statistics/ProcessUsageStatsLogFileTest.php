@@ -68,6 +68,7 @@ class ProcessUsageStatsLogFileTest extends PKPTestCase
             ->shouldReceive([
                 'deleteByLoadId' => null,
                 'insert' => null,
+                'insertEntries' => null,
             ])
             ->withAnyArgs()
             ->getMock();
@@ -79,6 +80,7 @@ class ProcessUsageStatsLogFileTest extends PKPTestCase
             ->shouldReceive([
                 'deleteByLoadId' => null,
                 'insert' => null,
+                'insertEntries' => null,
             ])
             ->withAnyArgs()
             ->getMock();
@@ -90,6 +92,7 @@ class ProcessUsageStatsLogFileTest extends PKPTestCase
             ->shouldReceive([
                 'deleteByLoadId' => null,
                 'insert' => null,
+                'insertEntries' => null,
             ])
             ->withAnyArgs()
             ->getMock();
@@ -101,6 +104,7 @@ class ProcessUsageStatsLogFileTest extends PKPTestCase
             ->shouldReceive([
                 'deleteByLoadId' => null,
                 'insert' => null,
+                'insertEntries' => null,
             ])
             ->withAnyArgs()
             ->getMock();
