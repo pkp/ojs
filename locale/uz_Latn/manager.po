@@ -292,7 +292,7 @@ msgstr ""
 "va boshqalarni tegishli qiladigan foydalanuvchini tanlang."
 
 msgid "manager.people.roleEnrollment"
-msgstr "{$ role} Ro'yxatdan o'tish"
+msgstr "{$role} Ro'yxatdan o'tish"
 
 msgid "manager.people.syncUserDescription"
 msgstr ""
@@ -1297,10 +1297,10 @@ msgstr ""
 "saqlab qolishadi."
 
 msgid "manager.subscriptionPolicies.xMonths"
-msgstr "{$ x} oy"
+msgstr "{$x} oy"
 
 msgid "manager.subscriptionPolicies.xWeeks"
-msgstr "{$ x} hafta"
+msgstr "{$x} hafta"
 
 msgid "manager.subscriptionPolicies.expiryReminderAfterMonths"
 msgstr ""
@@ -2040,14 +2040,14 @@ msgid "plugins.importexport.common.invalidXML"
 msgstr "Noto'g'ri XML:"
 
 msgid "plugins.importexport.common.export.error.outputFileNotWritable"
-msgstr "{$ Param} chiqish fayli yozilmaydi."
+msgstr "{$param} chiqish fayli yozilmaydi."
 
 msgid "plugins.importexport.common.export.error.inputFileNotReadable"
-msgstr "{$ Param} kirish fayli o'qilmaydi."
+msgstr "{$param} kirish fayli o'qilmaydi."
 
 msgid "plugins.importexport.common.register.error.mdsError"
 msgstr ""
-"Ro'yxatdan o'tish muvaffaqiyatli bo'lmadi! DOI ro'yxatga olish serveri \"{$ "
+"Ro'yxatdan o'tish muvaffaqiyatli bo'lmadi! DOI ro'yxatga olish serveri \"{$"
 "param}\" xatosini qaytardi."
 
 msgid "plugins.importexport.common.register.success"
@@ -2060,7 +2060,7 @@ msgid "plugins.importexport.common.validation.fail"
 msgstr "Tasdiqlanmadi."
 
 msgid "plugins.importexport.common.senderTask.warning.noDOIprefix"
-msgstr "{$ Path} yo'lli jurnal uchun DOI prefiksi yo'q."
+msgstr "{$path} yo'lli jurnal uchun DOI prefiksi yo'q."
 
 msgid "plugins.importexport.common.error.unknownObjects"
 msgstr "Belgilangan ob'ektlarni topib bo'lmadi."
@@ -2134,7 +2134,7 @@ msgid "stats.publications.totalGalleyViews.timelineInterval"
 msgstr "Sana bo'yicha fayllarning umumiy ko'rinishi"
 
 msgid "stats.publications.countOfTotal"
-msgstr "{$ count} ta maqoladan {$ count}"
+msgstr "{$total} ta maqoladan {$count}"
 
 msgid "stats.publications.abstracts"
 msgstr "Tezislar"
@@ -2167,7 +2167,7 @@ msgid "plugins.importexport.native.export.issues.results"
 msgstr "Eksport muammolari natijalari"
 
 msgid "plugins.importexport.issue.cli.display"
-msgstr "\"{$ issueId}\" - \"{$ issueIdentification}\""
+msgstr "\"{$issueId}\" - \"{$issueIdentification}\""
 
 msgid "plugins.importexport.issueGalleys.exportFailed"
 msgstr "Muammo galereyalarni ajratib bo'lmadi"
@@ -2374,7 +2374,7 @@ msgid "doi.editor.doi"
 msgstr "DOI"
 
 msgid "doi.editor.doi.description"
-msgstr "DOI {$ prefiksi} bilan boshlanishi kerak."
+msgstr "DOI {$prefix} bilan boshlanishi kerak."
 
 msgid "doi.editor.doi.assignDoi"
 msgstr "Belgilang"
@@ -2409,7 +2409,7 @@ msgstr ""
 "katakchani belgilang va shaklni saqlang."
 
 msgid "doi.editor.assigned"
-msgstr "DOI bu {$ pubObjectType} ga tayinlangan."
+msgstr "DOI bu {$pubObjectType} ga tayinlangan."
 
 msgid "doi.editor.doiSuffixCustomIdentifierNotUnique"
 msgstr ""
@@ -2435,31 +2435,31 @@ msgstr ""
 "galleylar) DOIlarni tozalash uchun quyidagi variantdan foydalaning."
 
 msgid "doi.editor.assignDoi"
-msgstr "DOI {$ pubId} ni bu {$ pubObjectType} ga tayinlang"
+msgstr "DOI {$pubId} ni bu {$pubObjectType} ga tayinlang"
 
 msgid "doi.editor.assignDoi.emptySuffix"
 msgstr "DOI tayinlanishi mumkin emas, chunki maxsus qo'shimchasi yo'q."
 
 msgid "doi.editor.assignDoi.pattern"
-msgstr "DOI {$ pubId} tayinlanmaydi, chunki unda hal qilinmagan naqsh mavjud."
+msgstr "DOI {$pubId} tayinlanmaydi, chunki unda hal qilinmagan naqsh mavjud."
 
 msgid "doi.editor.assignDoi.assigned"
-msgstr "DOI {$ pubId} tayinlandi."
+msgstr "DOI {$pubId} tayinlandi."
 
 msgid "doi.editor.assignDoi.toBeAssigned"
 msgstr "DOI {$pubId} nashr etilganda tayinlanadi."
 
 msgid "doi.editor.missingPrefix"
-msgstr "DOI {$ doiPrefix} bilan boshlanishi kerak."
+msgstr "DOI {$doiPrefix} bilan boshlanishi kerak."
 
 msgid "doi.editor.preview.publication"
-msgstr "Bu nashr uchun DOI {$ doi} bo'ladi."
+msgstr "Bu nashr uchun DOI {$doi} bo'ladi."
 
 msgid "doi.editor.preview.publication.none"
 msgstr "DOI bu nashrga tayinlanmagan."
 
 msgid "doi.editor.preview.galleys"
-msgstr "Oshxona: {$ galleyLabel}"
+msgstr "Oshxona: {$galleyLabel}"
 
 msgid "doi.editor.preview.objects"
 msgstr "Element"

@@ -2108,7 +2108,7 @@ msgid "reader.subscriptionOrFeeAccess"
 msgstr "Захиалга эсвэл Төлбөр шаардлагатай"
 
 msgid "reader.purchasePrice"
-msgstr "({$валют} {$үнэ})"
+msgstr "({$currency} {$price})"
 
 msgid "search.results.orderBy"
 msgstr "Үр дүнг эрэмбэлэх"

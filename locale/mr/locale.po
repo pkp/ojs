@@ -2215,7 +2215,7 @@ msgstr ""
 msgid "installer.allowFileUploads"
 msgstr ""
 "तुमचा सर्व्हर सध्या फाईल संक्रमित (अपलोड) करायला अनुमती देतो : "
-"<strong>{$allowFileUloads}</strong>"
+"<strong>{$allowFileUploads}</strong>"
 
 msgid "installer.maxFileUploadSize"
 msgstr ""

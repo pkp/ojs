@@ -25,10 +25,10 @@ msgid "plugins.block.subscription.expires"
 msgstr "Muddati tugaydi"
 
 msgid "plugins.block.subscription.providedBy"
-msgstr "Kirish: {$ institutName}"
+msgstr "Kirish: {$institutionName}"
 
 msgid "plugins.block.subscription.comingFromIP"
-msgstr "Kirish: {$ ip}"
+msgstr "Kirish: {$ip}"
 
 msgid "plugins.block.subscription.about"
 msgstr "Obunalar"

@@ -57,7 +57,7 @@ msgid "author.submissions.queuedReviewRevisions"
 msgstr "بيا کتنه کې: د سمون اړتيا"
 
 msgid "author.submissions.queuedReviewSubsequent"
-msgstr "د بيا کتنې پړاو کې {round$}"
+msgstr "د بيا کتنې پړاو کې {$round}"
 
 msgid "author.submissions.queuedEditingCopyedit"
 msgstr "ايډېټ کې: د کاپي ايډيټ غوښتنه"
@@ -288,7 +288,7 @@ msgid "author.submit.suppFile.researchResults"
 msgstr "د څېړنې پايلې"
 
 msgid "author.submit.submissionComplete"
-msgstr "د مقالې لېږل بشپړ شو. {journalTitle$} سره د مقالې له خپرولو څخه مننه."
+msgstr "د مقالې لېږل بشپړ شو. {$journalTitle} سره د مقالې له خپرولو څخه مننه."
 
 msgid "author.article.copyeditedFile"
 msgstr "کاپي ايډېټ شوی فايل"

@@ -535,7 +535,7 @@ msgstr "Wróć do szczegółów numeru"
 
 msgid "doi.issue.incorrectContext"
 msgstr ""
-"Nie można utworzyć DOI dla następującego wydania [$itemTitle}. Artykuł nie "
+"Nie można utworzyć DOI dla następującego wydania [{$itemTitle}. Artykuł nie "
 "istnieje w aktualnym czasopiśmie."
 
 msgid "doi.issue.incorrectStaleStatus"

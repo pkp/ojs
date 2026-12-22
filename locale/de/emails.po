@@ -346,7 +346,7 @@ msgstr ""
 
 msgid "emails.subscriptionAfterExpiryLast.body"
 msgstr ""
-"Guten Tag {{$recipientName}<br />\n"
+"Guten Tag {$recipientName}<br />\n"
 "<br />\n"
 "Ihr Abonnement für {$contextName} ist abgelaufen.<br />\n"
 "Bitte beachten Sie, dass dies die letzte Erinnerung ist, die Sie per E-Mail "

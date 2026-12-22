@@ -2272,10 +2272,10 @@ msgid "notification.type.submissionSubmitted"
 msgstr "Нови чланак \"{$title}\" је предат."
 
 msgid "notification.type.editorDecisionComment"
-msgstr "Остављен је коментар на уредникову одлуку \"{$param}\"."
+msgstr "Остављен је коментар на уредникову одлуку \"{$title}\"."
 
 msgid "notification.type.galleyModified"
-msgstr "Фајл за приказ је измењен за \"{$param}\"."
+msgstr "Фајл за приказ је измењен за \"{$title}\"."
 
 msgid "notification.type.issuePublished"
 msgstr "Издање је објављено."
@@ -2287,7 +2287,7 @@ msgid "notification.type.openAccess"
 msgstr ""
 
 msgid "notification.type.reviewerFormComment"
-msgstr "Рецензија преко рецензентске форме је предата за \"{$param}\"."
+msgstr "Рецензија преко рецензентске форме је предата за \"{$title}\"."
 
 msgid "notification.type.reviewing"
 msgstr "Догађаји у читалачком делу"
@@ -2296,13 +2296,13 @@ msgid "notification.type.site"
 msgstr "Догађаји на сајту"
 
 msgid "notification.type.submissionComment"
-msgstr "Уредник је коментарисао \"{$param}\"."
+msgstr "Уредник је коментарисао \"{$title}\"."
 
 msgid "notification.type.submissions"
 msgstr "Догађаји у делу за предаје"
 
 msgid "notification.type.userComment"
-msgstr "Читаоц је коментарисао \"{$param}'s\""
+msgstr "Читаоц је коментарисао \"{$title}\""
 
 msgid "notification.type.public"
 msgstr ""

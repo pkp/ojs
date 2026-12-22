@@ -49,10 +49,10 @@ msgstr "DOAJ avtomatik ro'yxatga olish vazifasi"
 
 msgid "plugins.importexport.doaj.register.error.mdsError"
 msgstr ""
-"Depozit muvaffaqiyatli bo'lmadi! DOAJ API xatoni qaytardi: '{$ param}'."
+"Depozit muvaffaqiyatli bo'lmadi! DOAJ API xatoni qaytardi: '{$param}'."
 
 msgid "plugins.importexport.doaj.cliUsage"
 msgstr ""
 "Foydalanish:\n"
-"{$ scriptName} {$ pluginName} eksport qilish [xmlFileName] [journal_path] "
+"{$scriptName} {$pluginName} eksport qilish [xmlFileName] [journal_path] "
 "maqolalar objectId1 [objectId2] ...\n"
