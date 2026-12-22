@@ -2213,7 +2213,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "La data di scadenza per il ciclo di revisione {$round} della proposta "
-"{$submissionId} assegnata a {$reviewerName} è il {$dueDate}."
+"{$submissionId} assegnata a {$reviewerName} è il {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

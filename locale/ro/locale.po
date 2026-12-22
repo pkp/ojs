@@ -2198,7 +2198,7 @@ msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Data scadenței pentru runda {$round} de revizuire a manuscrisului "
 "{$submissionId} ce va fi făcută de {$reviewerName} a fost fixată la "
-"{$dueDate}."
+"{$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

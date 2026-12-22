@@ -2128,7 +2128,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Tenggat waktu untuk ronde {$round} review naskah {$submissionId} oleh "
-"{$reviewerName} adalah tanggal {$dueDate}."
+"{$reviewerName} adalah tanggal {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

@@ -2165,7 +2165,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Ngày hết hạn của vòng phản biện {$round} của bài gửi {$submissionId} bởi "
-"{$reviewerName} đã được đặt thành {$dueDate}."
+"{$reviewerName} đã được đặt thành {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

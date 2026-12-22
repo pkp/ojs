@@ -1942,7 +1942,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "กำหนดวันครบกำหนดสำหรับการทบทวนรอบที่ {$round} ของการส่งบทความ {$submissionId}"
-" โดย {$reviewerName} เป็นวันที่ {$dueDate}"
+" โดย {$reviewerName} เป็นวันที่ {$reviewDueDate}"
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

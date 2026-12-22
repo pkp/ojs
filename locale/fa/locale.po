@@ -2082,7 +2082,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "مهلت داوری دور  {$round} مقاله  {$submissionId} توسط {$reviewerName} به  "
-"{$dueDate} تغییر یافت."
+"{$reviewDueDate} تغییر یافت."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

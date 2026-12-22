@@ -2163,7 +2163,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "რეცენზიის შესრულების ვადა {$round} რაუნდის ფარგლებში მასალის {$submissionId} "
-"რეცენზირებისათვის რეცენზენტის {$reviewerName} დადგენილია შემდეგი: {$dueDate}."
+"რეცენზირებისათვის რეცენზენტის {$reviewerName} დადგენილია შემდეგი: {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

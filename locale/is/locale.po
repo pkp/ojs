@@ -1961,7 +1961,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Skiladagur fyrir ritrýniumferð {$round} fyrir {$submissionId} framkvæmd af "
-"{$reviewerName} er {$dueDate}."
+"{$reviewerName} er {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

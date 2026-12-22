@@ -2180,7 +2180,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Датумот на достасување за кружниот преглед на {$round} прегледот на "
-"поднесувањето {$submissionId} од {$reviewerName} е поставен на {$dueDate}."
+"поднесувањето {$submissionId} од {$reviewerName} е поставен на {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

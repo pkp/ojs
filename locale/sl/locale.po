@@ -2127,7 +2127,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Končni datum za {$round}. krog recenzije prispevka {$submissionId} "
-"recenzenta {$reviewerName} je bil postavljen na {$dueDate}."
+"recenzenta {$reviewerName} je bil postavljen na {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""
