@@ -167,9 +167,7 @@ msgstr "Inskribatutako erabiltzaile guztiak"
 
 msgid "admin.scheduledTask.reviewReminder"
 msgstr ""
-"Ziur zaude \"{$oldUsername}\" erabiltzaile-izena duen kontua ezabatu eta \""
-"{$newUsername}\" erabiltzaile-izena duen kontuarekin batu nahi duzula? \""
-"{$oldUsername}\" kontua galdu egingo da. Ekintza hau ezingo da desegin."
+"Ebaluazioaren ohartarazpena"
 
 msgid "admin.job.processLogFile.invalidLogEntry.issueId"
 msgstr ""

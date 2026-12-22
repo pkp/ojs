@@ -20,7 +20,7 @@ msgstr "اطلاع رسانی پرداخت دستی"
 
 msgid "emails.manualPaymentNotification.body"
 msgstr ""
-"فرآیند پرداخت هزینه کاربر {senderName} (با نام کاربری {$senderUsername}) "
+"فرآیند پرداخت هزینه کاربر {$senderName} (با نام کاربری {$senderUsername}) "
 "برای مجله {$contextName} به طور دستی انجام در حال انجام است:\n"
 "مورد پرداختی: {$paymentName}\n"
 "هزینه: {$paymentAmount} ({$paymentCurrencyCode})\n"

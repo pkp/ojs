@@ -63,7 +63,7 @@ msgstr "بخش ناشناس {$param}"
 
 #, fuzzy
 msgid "plugins.importexport.native.error.unknownUser"
-msgstr "کاربر ذکر شده \"{$userName}\" وجود ندارد."
+msgstr "کاربر ذکر شده وجود ندارد."
 
 msgid "plugins.importexport.native.import.error.sectionTitleMismatch"
 msgstr ""

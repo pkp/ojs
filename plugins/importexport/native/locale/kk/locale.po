@@ -77,7 +77,7 @@ msgid "plugins.importexport.native.error.unknownSection"
 msgstr "Белгісіз бөлім {$param}"
 
 msgid "plugins.importexport.native.error.unknownUser"
-msgstr "Көрсетілген қолданушы \"{$userName}\" жүйеде жоқ."
+msgstr "Көрсетілген қолданушы жүйеде жоқ."
 
 msgid "plugins.importexport.native.import.error.sectionTitleMismatch"
 msgstr ""
@@ -98,7 +98,7 @@ msgstr ""
 
 msgid "plugins.importexport.native.import.error.sectionAbbrevMatch"
 msgstr ""
-"\"{$issuetitle}\" басылымындағы \"{$sectionAbbrev} \" бөлімінің "
+"\"{$issueTitle}\" басылымындағы \"{$sectionAbbrev} \" бөлімінің "
 "аббревиатурасы қолданыстағы журнал бөліміне сәйкес келді, бірақ осы бөлімнің "
 "қосалқы аббревиатурасы қолданыстағы журнал бөлімінің қосалқы "
 "аббревиатурасымен сәйкес келмеді."
@@ -110,7 +110,7 @@ msgstr ""
 
 msgid "plugins.importexport.native.import.error.issueIdentificationDuplicate"
 msgstr ""
-"{$ssueId} идентификаторы \"{$issueIdentification}\" қолданыстағы журнал "
+"{$issueId} идентификаторы \"{$issueIdentification}\" қолданыстағы журнал "
 "басылымының идентификаторымен сәйкес келеді. Бұл журнал басылымы "
 "өзгертілмейді, бірақ мақалалар қосылады."
 

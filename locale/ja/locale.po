@@ -2347,7 +2347,7 @@ msgid "search.cli.rebuildIndex.indexing"
 msgstr "『{$journalName}』インデックス中"
 
 msgid "search.cli.rebuildIndex.unknownJournal"
-msgstr "指定された雑誌パス「{$ journalPath}」を雑誌に定められませんでした。"
+msgstr "指定された雑誌パス「{$journalPath}」を雑誌に定められませんでした。"
 
 msgid "editor.issues.backIssues"
 msgstr "バックナンバー"

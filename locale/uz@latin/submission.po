@@ -42,7 +42,7 @@ msgid "grid.action.workflow"
 msgstr "Material yuborish jarayoni"
 
 msgid "submission.abstract.wordCount.description"
-msgstr "Annotatsiya {$ wordCount} yoki undan kam so'z bo'lishi kerak."
+msgstr "Annotatsiya {$wordCount} yoki undan kam so'z bo'lishi kerak."
 
 msgid "submission.submit.noContext"
 msgstr "Ushbu material uchun jurnal topilmadi."
@@ -63,7 +63,7 @@ msgid "grid.action.issueEntry"
 msgstr "Ushbu material uchun metadata ko'rsating"
 
 msgid "submission.event.articleGalleyMadeAvailable"
-msgstr "{$ GalleyFormatName}\" maqolasi mavjud."
+msgstr "{$galleyFormatName}\" maqolasi mavjud."
 
 msgid "submission.event.articleGalleyMadeUnavailable"
 msgstr "\"{$galleyFormatName}\" maqolasining paneli endi mavjud emas."
@@ -152,7 +152,7 @@ msgid "submission.sectionOptions"
 msgstr "Bo'lim variantlari"
 
 msgid "catalog.browseTitles"
-msgstr "{$ numTitles} elementlar"
+msgstr "{$numTitles} elementlar"
 
 msgid "catalog.category.heading"
 msgstr "Barcha narsalar"
@@ -170,7 +170,7 @@ msgstr "Chiqarishni tayinlash"
 
 msgid "publication.assignedToIssue"
 msgstr ""
-"Bu <a href=\"{$issueUrl}\"> {$ issueName} </a> ga tayinlangan, lekin uni "
+"Bu <a href=\"{$issueUrl}\"> {$issueName} </a> ga tayinlangan, lekin uni "
 "nashr qilish rejalashtirilmagan."
 
 msgid "publication.changeIssue"
@@ -186,7 +186,7 @@ msgid "publication.invalidSection"
 msgstr "Bu nashr uchun bo'lim topilmadi."
 
 msgid "publication.inactiveSection"
-msgstr "{$ section} (faol emas)"
+msgstr "{$section} (faol emas)"
 
 msgid "publication.invalidIssue"
 msgstr "Bu nashr uchun muammo topilmadi."
@@ -198,18 +198,18 @@ msgstr ""
 
 msgid "publication.publish.confirmation.futureIssue"
 msgstr ""
-"Nashrning barcha talablari bajarildi. Bu {$ issue} nashr qilinganida e'lon "
+"Nashrning barcha talablari bajarildi. Bu {$issue} nashr qilinganida e'lon "
 "qilinadi. Haqiqatan ham buni nashrga rejalashtirmoqchimisiz?"
 
 msgid "publication.publish.confirmation.backIssue"
 msgstr ""
-"Nashrning barcha talablari bajarildi. Bu darhol {$ issue} da e'lon qilinadi. "
+"Nashrning barcha talablari bajarildi. Bu darhol {$issue} da e'lon qilinadi. "
 "Haqiqatan ham buni nashr qilmoqchimisiz?"
 
 msgid "publication.publish.confirmation.datePublishedInPast"
 msgstr ""
 "Nashrning barcha talablari bajarildi. Bu darhol e'lon qilinadi, chunki nashr "
-"qilingan sana {$ datePublished} qilib belgilandi. Haqiqatan ham buni nashr "
+"qilingan sana {$datePublished} qilib belgilandi. Haqiqatan ham buni nashr "
 "qilmoqchimisiz?"
 
 msgid "publication.required.issue"
@@ -220,7 +220,7 @@ msgstr "<a href=\"{$issueUrl}\">{$issueName}</a> da nashr etilgan."
 
 msgid "publication.scheduledIn"
 msgstr ""
-"<a href=\"{$issueUrl}\">{$ issueName}</a>da nashr qilish rejalashtirilgan."
+"<a href=\"{$issueUrl}\">{$issueName}</a>da nashr qilish rejalashtirilgan."
 
 msgid "publication.unscheduledIn"
 msgstr "Bu nashrda chop etilishi rejalashtirilmagan."
@@ -300,7 +300,7 @@ msgstr ""
 "target='_blank'>{$licenseName}</a>ga o'rnatiladi."
 
 msgid "submission.copyrightHolder.description"
-msgstr "Mualliflik huquqi avtomatik ravishda {$ copyright} ga yuklanadi."
+msgstr "Mualliflik huquqi avtomatik ravishda {$copyright} ga yuklanadi."
 
 msgid "submission.copyrightOther.description"
 msgstr ""
@@ -317,7 +317,7 @@ msgid "publication.unschedule.confirm"
 msgstr "Ishonchingiz komilki, bu nashrga chiqarilishini xohlamaysizmi?"
 
 msgid "publication.version.details"
-msgstr "{$ Version} versiyasi uchun nashr tafsilotlari"
+msgstr "{$version} versiyasi uchun nashr tafsilotlari"
 
 #, fuzzy
 msgid "submission.queries.production"

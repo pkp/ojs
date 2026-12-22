@@ -2047,9 +2047,9 @@ msgstr "Dieses Plugin ist noch nicht vollständig eingerichtet."
 
 msgid "plugins.importexport.common.error.noDOIContentObjects"
 msgstr ""
-"Es wurde noch kein DOI erzeugt. Die Veröffentlichung der Ausgabe und die "
-"Ansicht der öffentlichen {$pubObjectType}-Seite wird automatisch eindeutige "
-"DOI für diese/n {$pubObjectType}."
+"Im DOI-Plugin sind keine Publikatio"
+"nsobjekte"
+" für die DOI-Vergabe ausgewählt, daher ist mit diesem Plugin weder eine Registrierung noch ein Export möglich."
 
 msgid "plugins.importexport.common.settings.form.password"
 msgstr "Passwort"
@@ -2532,7 +2532,7 @@ msgid "doi.editor.assignDoi.toBeAssigned"
 msgstr "Die DOI {$pubId} wird bei der Veröffentlichung zugewiesen."
 
 msgid "doi.editor.missingPrefix"
-msgstr "Die DOI muss mit {$doiprefix} beginnen."
+msgstr "Die DOI muss mit {$doiPrefix} beginnen."
 
 msgid "doi.editor.preview.publication"
 msgstr "Die DOI für diese Veröffentlichung wird {$doi} sein."

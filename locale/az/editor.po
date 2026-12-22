@@ -473,7 +473,7 @@ msgstr ""
 
 msgid "editor.publicIdentificationExistsForTheSameType"
 msgstr ""
-"{$PublicIdentifier}' ümumi müəyyənedici eyni cür başqa bir element üçün "
+"{$publicIdentifier}' ümumi müəyyənedici eyni cür başqa bir element üçün "
 "zatən istifadə edilir. Zəhmət olmasa Jurnalınız içərisindəki eyni cür "
 "elementlər üçün bənzərsiz müəyyənedicilər seçin"
 

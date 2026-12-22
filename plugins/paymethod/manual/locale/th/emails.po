@@ -18,7 +18,7 @@ msgstr "การแจ้งเตือนการชำระเงินด
 msgid "emails.manualPaymentNotification.body"
 msgstr ""
 "การชำระเงินด้วยตนเองต้องดำเนินการสำหรับวารสาร {$contextName} และผู้ใช้ "
-"{senderName} (ชื่อผู้ใช้ \" {$senderUsername} \").<br />\n"
+"{$senderName} (ชื่อผู้ใช้ \" {$senderUsername} \").<br />\n"
 "<br />\n"
 "รายการที่ต้องชำระเงินคือ \"{$paymentName}\".<br />\n"
 "ค่าใช้จ่ายคือ {$paymentAmount} ({$paymentCurrencyCode}).<br />\n"

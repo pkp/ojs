@@ -412,7 +412,7 @@ msgstr ""
 #, fuzzy
 msgid "submission.wizard.sectionClosed.message"
 msgstr ""
-"{$contextName} {$bölmə} bölməsinə müraciətləri qəbul etmir. Müraciətinizi "
+"{$contextName} {$section} bölməsinə müraciətləri qəbul etmir. Müraciətinizi "
 "bərpa etmək üçün köməyə ehtiyacınız varsa, müraciət edin <a "
 "href='mailto:{$email}'>{$name}</a>."
 

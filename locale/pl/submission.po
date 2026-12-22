@@ -356,7 +356,7 @@ msgstr "Wybierz pliki które powinny przejść do etapu recenzji."
 
 msgid "doi.submission.issueMissing.publication"
 msgstr ""
-"Nie można wygenerować DOI dla zgłoszenia : {$pubObjectTitle]. Zgłoszenie "
+"Nie można wygenerować DOI dla zgłoszenia : {$pubObjectTitle}. Zgłoszenie "
 "powinno być uprzednio przypisane do jakiegoś wydania."
 
 msgid "doi.submission.issueMissing.representation"
@@ -367,7 +367,7 @@ msgstr ""
 
 msgid "doi.submission.incorrectContext"
 msgstr ""
-"Nie można wygenerować DOI dla zgłoszenia : {$pubObjectTitle]. Zgłoszenie nie "
+"Nie można wygenerować DOI dla zgłoszenia : {$pubObjectTitle}. Zgłoszenie nie "
 "istnieje w aktualnie wybranym tytule."
 
 msgid "submission.layout.viewGalley"

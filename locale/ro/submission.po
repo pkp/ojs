@@ -186,7 +186,7 @@ msgid "publication.invalidSection"
 msgstr "Secțiunea pentru această publicație nu a putut fi găsită."
 
 msgid "publication.inactiveSection"
-msgstr "{$secție} (inactiv)"
+msgstr "{$section} (inactiv)"
 
 msgid "publication.invalidIssue"
 msgstr "Numărul pentru această publicație nu a fost găsit."
