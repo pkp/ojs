@@ -123,7 +123,7 @@ msgid "author.submit.journalSection"
 msgstr "Раздел журнала"
 
 msgid "author.submit.journalSectionDescription"
-msgstr "Выберите подходящий раздел для этого материала (смотрите «Разделы и правила» на странице <a href=\"{$aboutUrl}\" target=\"_new\">«О журнале»</a>)."
+msgstr "Выберите подходящий раздел для этого материала (смотрите «Разделы и правила» на странице «О журнале»)."
 
 msgid "author.submit.verifyChecklist"
 msgstr "Чтобы продолжить вы должны убедиться, что выполнены все пункты в контрольном списке отправки."

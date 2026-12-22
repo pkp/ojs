@@ -124,7 +124,7 @@ msgstr "期刊栏目"
 
 msgid "author.submit.journalSectionDescription"
 msgstr ""
-"选择投稿的栏目 (参看在 <a href=\"{$aboutUrl}\" target=\"_new\">关于期刊</a> "
+"选择投稿的栏目 (参看在 关于期刊 "
 "的栏目与政策)."
 
 msgid "author.submit.verifyChecklist"

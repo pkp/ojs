@@ -132,7 +132,7 @@ msgstr "Sezione della rivista"
 msgid "author.submit.journalSectionDescription"
 msgstr ""
 "Scegli la sezione più adatta alla tua proposta (Vedi le politiche delle "
-"sezioni in <a href=\"{$aboutUrl}\" target=\"_new\">Info</a> )."
+"sezioni in Info )."
 
 msgid "author.submit.verifyChecklist"
 msgstr ""

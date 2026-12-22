@@ -94,7 +94,7 @@ msgstr ""
 "megjegyezni, hogy a folyóirat megjelentetésére használt nyílt forráskódú "
 "publikációs rendszere alkalmas arra, hogy infrastrutúrát biztosítson azoknak "
 "a további folyóiratoknak is, melyek szerkesztésében esetlegesen részt "
-"vesznek (lásd <a href = \"http://pkp.sfu.ca / ojs \"> Open Journal Systems </"
+"vesznek (lásd <a href=\"http://pkp.sfu.ca/ojs\"> Open Journal Systems </"
 "a>)."
 
 msgid "default.contextSettings.lockssLicense"

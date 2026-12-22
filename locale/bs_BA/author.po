@@ -131,7 +131,7 @@ msgstr "Rubrika časopisa"
 msgid "author.submit.journalSectionDescription"
 msgstr ""
 "Odaberite prikladnu rubriku za vaš prilog (pogledajte rubrike i uređivačka "
-"politika na <a href=\"{$aboutUrl}\" target=\"_new\">O časopisu</a>)."
+"politika na O časopisu)."
 
 msgid "author.submit.verifyChecklist"
 msgstr ""
