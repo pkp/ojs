@@ -1795,7 +1795,7 @@ msgstr "已評價{$reviewerName}在第{$round}輪對投稿{$submissionId}的評�
 
 msgid "log.review.reviewDueDateSet"
 msgstr ""
-"已設定{$dueDate}為{$reviewerName}為第{$round} 輪投稿{$submissionId}評審的完成"
+"已設定{$reviewDueDate}為{$reviewerName}為第{$round} 輪投稿{$submissionId}評審的完成"
 "日期。"
 
 msgid "log.review.reviewRecommendationSet"

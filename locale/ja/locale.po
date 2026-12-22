@@ -2113,7 +2113,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "投稿物 {$submissionId} の{$reviewerName}による{$round}回目の査読の期限日が"
-"{$dueDate}に設定された。"
+"{$reviewDueDate}に設定された。"
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

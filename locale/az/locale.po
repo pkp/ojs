@@ -2393,7 +2393,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "{$reviewerName} adlı rəyçiyə {$submissionId} nömrəli məqalənin {$round}. "
-"Turdakı dəyərləndirməsi üçün son tarix {$dueDate} olaraq müəyyənləşdirildi."
+"Turdakı dəyərləndirməsi üçün son tarix {$reviewDueDate} olaraq müəyyənləşdirildi."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

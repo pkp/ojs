@@ -2151,7 +2151,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Termin ukończenia recenzji tekstu {$submissionId} w {$round} rundzie dla "
-"recenzenta {$reviewerName} został ustalony na {$dueDate}."
+"recenzenta {$reviewerName} został ustalony na {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

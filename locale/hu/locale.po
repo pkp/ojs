@@ -2176,7 +2176,7 @@ msgstr ""
 
 msgid "log.review.reviewDueDateSet"
 msgstr ""
-"{$reviewerName} beállította a {$dueDate} dátumot induló dátumnak a "
+"{$reviewerName} beállította a {$reviewDueDate} dátumot induló dátumnak a "
 "{$submissionId} beadvány {$round} fordulós lektorálásához."
 
 msgid "log.review.reviewRecommendationSet"

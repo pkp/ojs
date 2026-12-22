@@ -2239,7 +2239,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Abgabetermin für Durchgang {$round} der Begutachtung von Beitrag "
-"{$submissionId} durch {$reviewerName} festgesetzt auf {$dueDate}."
+"{$submissionId} durch {$reviewerName} festgesetzt auf {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

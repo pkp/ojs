@@ -2148,7 +2148,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Termín splnění recenzního kola {$round} příspěvku {$submissionId} recenzenta "
-"{$reviewerName} byl nastaven na {$dueDate}."
+"{$reviewerName} byl nastaven na {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

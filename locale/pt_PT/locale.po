@@ -2175,7 +2175,7 @@ msgstr ""
 
 msgid "log.review.reviewDueDateSet"
 msgstr ""
-"Foi definido para {$dueDate} o prazo para conclusão da ronda {$round} de "
+"Foi definido para {$reviewDueDate} o prazo para conclusão da ronda {$round} de "
 "revisão da submissão {$submissionId}, designada a {$reviewerName}."
 
 msgid "log.review.reviewRecommendationSet"

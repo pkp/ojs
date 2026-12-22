@@ -2127,7 +2127,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "دوا وادە بۆ خولی {$round} هەڵسەنگاندنی {$submissionId} لە لایەن "
-"{$reviewerName}ئەمەیە: {$dueDate}."
+"{$reviewerName}ئەمەیە: {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

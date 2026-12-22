@@ -2142,7 +2142,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Determinouse a data de vencemento para a rolda {$round} de revisión do envío "
-"{$submissionId} asignada a {$reviewerName}: {$dueDate}."
+"{$submissionId} asignada a {$reviewerName}: {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

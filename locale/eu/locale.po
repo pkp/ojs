@@ -2191,7 +2191,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "{$reviewerName} ebaluatzailearen {$submissionId} bidalketaren {$round}. "
-"ebaluazio-itzuliaren mugaeguna {$dueDate} izango da."
+"ebaluazio-itzuliaren mugaeguna {$reviewDueDate} izango da."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""
