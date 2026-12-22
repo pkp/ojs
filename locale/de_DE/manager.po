@@ -2075,9 +2075,9 @@ msgstr "Dieses Plugin ist noch nicht vollständig eingerichtet."
 
 msgid "plugins.importexport.common.error.noDOIContentObjects"
 msgstr ""
-"Es wurde noch kein DOI erzeugt. Die Veröffentlichung der Ausgabe und die "
-"Ansicht der öffentlichen {$pubObjectType}-Seite wird automatisch eindeutige "
-"DOI für diese/n {$pubObjectType}."
+"Im DOI-Plugin sind keine Publikatio"
+"nsobjekte"
+" für die DOI-Vergabe ausgewählt, daher ist mit diesem Plugin weder eine Registrierung noch ein Export möglich."
 
 msgid "plugins.importexport.common.settings.form.password"
 msgstr "Passwort"

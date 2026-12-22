@@ -145,8 +145,8 @@ msgstr ""
 
 msgid "plugins.importexport.crossref.register.error.mdsError"
 msgstr ""
-"Oddaja ni bila uspešna! DOI registracijski strežnik je vrnil napako: "
-"'{$param}'."
+"Oddaja ni bila uspešna! DOI registracijski strežnik je vrnil napako"
+"."
 
 msgid "plugins.importexport.crossref.register.success.warning"
 msgstr "Registracija je bila uspešna z naslednjim opozorilom: '{$param}'."

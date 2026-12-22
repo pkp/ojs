@@ -17,7 +17,7 @@ msgstr "Brath ùr o {$siteTitle}"
 
 msgid "emails.notification.body"
 msgstr ""
-"Tha bhrath ùr agad o {siteTitle}:<br />\n"
+"Tha bhrath ùr agad o {$siteTitle}:<br />\n"
 "<br />\n"
 "{$notificationContents}<br />\n"
 "<br />\n"

@@ -234,7 +234,7 @@ msgid "publication.invalidSection"
 msgstr "La rubrique de cette publication est introuvable."
 
 msgid "publication.inactiveSection"
-msgstr "{$rubrique} (Inactif)"
+msgstr "{$section} (Inactif)"
 
 msgid "publication.invalidIssue"
 msgstr "Le numéro de cette publication est introuvable."

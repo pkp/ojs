@@ -231,7 +231,7 @@ msgid "plugins.pubIds.doi.editor.assignDoi.assigned"
 msgstr "DOI {$pubId} wurde zugewiesen."
 
 msgid "plugins.pubIds.doi.editor.missingPrefix"
-msgstr "Die DOI muss mit {$doiprefix} beginnen."
+msgstr "Die DOI muss mit {$doiPrefix} beginnen."
 
 msgid "plugins.pubIds.doi.editor.preview.publication"
 msgstr "Die DOI für diese Veröffentlichung wird {$doi} sein."

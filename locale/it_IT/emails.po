@@ -1379,7 +1379,7 @@ msgstr ""
 "automatico agli editors."
 
 msgid "emails.announcement.subject"
-msgstr "{$titolo}"
+msgstr "{$title}"
 
 msgid "emails.announcement.body"
 msgstr ""
