@@ -122,8 +122,8 @@ msgstr "Aldizkariaren atala"
 
 msgid "author.submit.journalSectionDescription"
 msgstr ""
-"Hautatu zein Ataletara bidali nahi duzun (ikusi Atalak eta Politikak <a href="
-"\"{$aboutUrl}\" target=\"_new\">Aldizkariari buruz</a> orrian)."
+"Hautatu zein Ataletara bidali nahi duzun (ikusi Atalak eta Politikak "
+"Aldizkariari buruz orrian)."
 
 msgid "author.submit.verifyChecklist"
 msgstr ""
