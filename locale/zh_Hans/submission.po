@@ -178,14 +178,14 @@ msgid "publication.publish.confirmation"
 msgstr "已符合所有发布标准。您要发布吗？"
 
 msgid "publication.publish.confirmation.futureIssue"
-msgstr "已符合所有发布标准。这将在{$ issue}发布。您确定要发布吗？"
+msgstr "已符合所有发布标准。这将在{$issue}发布。您确定要发布吗？"
 
 msgid "publication.publish.confirmation.backIssue"
-msgstr "已符合所有发布标准。将发布在{$ issue}。您确定要发布吗？"
+msgstr "已符合所有发布标准。将发布在{$issue}。您确定要发布吗？"
 
 msgid "publication.publish.confirmation.datePublishedInPast"
 msgstr ""
-"已符合所有发布标准。本文将发布在{$ datePublished}的期刊。您确定要发布吗？"
+"已符合所有发布标准。本文将发布在{$datePublished}的期刊。您确定要发布吗？"
 
 msgid "publication.required.issue"
 msgstr "在发布之前，必须先将该文章分配一个期次。"

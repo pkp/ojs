@@ -481,7 +481,7 @@ msgstr "क्या आप इस जर्नल को सबमिशन्�
 # (pofilter) endpunc: Different punctuation at the end
 # (pofilter) pythonbraceformat: Unknown named placeholders in translation: {$ userGroup}
 msgid "user.reviewerPrompt.userGroup"
-msgstr "हां, {$ userGroup} भूमिका का अनुरोध करें।"
+msgstr "हां, {$userGroup} भूमिका का अनुरोध करें।"
 
 # (pofilter) endpunc: Different punctuation at the end
 # (pofilter) simplecaps: Different capitalization
@@ -1146,7 +1146,7 @@ msgid "sectionEditor.regrets.breadcrumb"
 msgstr "पछतावा"
 
 msgid "sectionEditor.regrets.title"
-msgstr "{{$ सबमिशन}} समीक्षक पछतावा, रद्द करना और पहले की सीमा"
+msgstr "#{$submissionId} समीक्षक पछतावा, रद्द करना और पहले की सीमा"
 
 msgid "sectionEditor.regrets"
 msgstr "पछतावा"
@@ -1155,10 +1155,10 @@ msgid "sectionEditor.regrets.link"
 msgstr "पछतावा, रद्द, पिछले सीमा देखें"
 
 msgid "sectionEditor.regrets.reviewRound"
-msgstr "सहकर्मी की समीक्षा, दौर {$ round}"
+msgstr "सहकर्मी की समीक्षा, दौर {$round}"
 
 msgid "sectionEditor.regrets.decisionRound"
-msgstr "संपादक का निर्णय, दौर {$ round}"
+msgstr "संपादक का निर्णय, दौर {$round}"
 
 msgid "sectionEditor.regrets.regretsAndCancels"
 msgstr "समीक्षक पछतावा और रद्द करना"
@@ -1732,7 +1732,7 @@ msgstr ""
 "</ul>"
 
 msgid "article.pageTitle"
-msgstr "{$ title} देखें"
+msgstr "{$title} देखें"
 
 msgid "article.pdf.title"
 msgstr "पोर्टेबल दस्तावेज़ प्रारूप (पीडीएफ)"
@@ -1784,7 +1784,7 @@ msgid "archive.archives"
 msgstr "पुरालेखागार"
 
 msgid "archive.archivesPageNumber"
-msgstr "पुरालेखागार - पृष्ठ {$ pageNumber}"
+msgstr "पुरालेखागार - पृष्ठ {$pageNumber}"
 
 msgid "archive.browse"
 msgstr "पुराने अंको के माध्यम से ब्राउज़ करें"
@@ -1823,10 +1823,10 @@ msgid "about.onlineSubmissions.register"
 msgstr "रजिस्टर करें"
 
 msgid "about.onlineSubmissions.registrationRequired"
-msgstr "सबमिशन करने के लिए {$ login} या {$ register}।"
+msgstr "सबमिशन करने के लिए {$login} या {$register}।"
 
 msgid "about.onlineSubmissions.submissionActions"
-msgstr "{$ newSubmission} या {$ viewSubmissions}।"
+msgstr "{$newSubmission} या {$viewSubmissions}।"
 
 msgid "about.onlineSubmissions.submitToSection"
 msgstr "<a href=\"{$url}\">{$name}</a> अनुभाग में एक नया सबमिशन करें।"
@@ -1931,7 +1931,7 @@ msgstr ""
 #, fuzzy
 msgid "about.aboutOJSSite"
 msgstr ""
-"यह साइट ओपन जर्नल सिस्टम {$ ojsVersion} का उपयोग करती है, जो ओपन सोर्स जर्नल "
+"यह साइट ओपन जर्नल सिस्टम {$ojsVersion} का उपयोग करती है, जो ओपन सोर्स जर्नल "
 "प्रबंधन और प्रकाशन सॉफ्टवेयर विकसित, समर्थित और स्वतंत्र रूप से <a href=\"http://pkp."
 "sfu.ca/\"> सार्वजनिक ज्ञान परियोजना</a> द्वारा वितरित किया जाता है जीएनयू जनरल पब्लिक "
 "लाइसेंस के तहत ।"
@@ -1946,7 +1946,7 @@ msgid "help.searchReturnResults"
 msgstr "खोज परिणामों पर वापस लौटें"
 
 msgid "help.goToEditPage"
-msgstr "{$ SectionTitle} संपादित करें"
+msgstr "{$sectionTitle} संपादित करें"
 
 msgid "donations.thankYou"
 msgstr "धन्यवाद"
@@ -2031,7 +2031,7 @@ msgid "payment.type.donation"
 msgstr "दान"
 
 msgid "payment.requestPublicationFee"
-msgstr "अनुरोध प्रकाशन शुल्क ({$ feeAmount})"
+msgstr "अनुरोध प्रकाशन शुल्क ({$feeAmount})"
 
 msgid "payment.requestPublicationFee.notEnabled"
 msgstr ""
@@ -2163,7 +2163,7 @@ msgstr ""
 #, fuzzy
 msgid "installer.upgradeInstructions"
 msgstr ""
-"<h4> OJS संस्करण {$ संस्करण} </h4>\n"
+"<h4> OJS संस्करण {$version} </h4>\n"
 "\n"
 "<p> सार्वजनिक ज्ञान परियोजना के <strong> ओपन जर्नल सिस्टम </strong> डाउनलोड करने "
 "के लिए धन्यवाद। आगे बढ़ने से पहले, कृपया <a href=\"{$baseUrl}/README."
@@ -2194,17 +2194,17 @@ msgstr ""
 "आवश्यकताओं को पूरा नहीं करता है, तो आप विस्तारित वर्ण सेट का उपयोग कर समस्याओं का अनुभव "
 "कर सकते हैं।\n"
 "<br /> <br />\n"
-"आपका सर्वर वर्तमान में mbstring का समर्थन करता है: <strong> {$ supportMBString} </"
+"आपका सर्वर वर्तमान में mbstring का समर्थन करता है: <strong> {$supportsMBString} </"
 "strong>"
 
 msgid "installer.allowFileUploads"
 msgstr ""
-"आपका सर्वर वर्तमान में फ़ाइल अपलोड की अनुमति देता है: <strong> {$ allowFileUploads} "
+"आपका सर्वर वर्तमान में फ़ाइल अपलोड की अनुमति देता है: <strong> {$allowFileUploads} "
 "</strong>"
 
 msgid "installer.maxFileUploadSize"
 msgstr ""
-"आपका सर्वर वर्तमान में अधिकतम फ़ाइल अपलोड आकार की अनुमति देता है: <strong> {$ "
+"आपका सर्वर वर्तमान में अधिकतम फ़ाइल अपलोड आकार की अनुमति देता है: <strong> {$"
 "maxFileUploadSize} </strong>"
 
 msgid "installer.localeInstructions"
@@ -2262,7 +2262,7 @@ msgstr ""
 #, fuzzy
 msgid "installer.upgradeComplete"
 msgstr ""
-"<p> OJS के संस्करण {$ संस्करण} का उन्नयन सफलतापूर्वक पूरा हो गया है। </ p>\n"
+"<p> OJS के संस्करण {$version} का उन्नयन सफलतापूर्वक पूरा हो गया है। </ p>\n"
 "<p> अपने config.inc.php कॉन्फ़िगरेशन फ़ाइल में \"स्थापित\" सेटिंग को वापस <em> चालू / "
 "एम> </ p> पर सेट करना न भूलें।\n"
 "<p> यदि आपने पहले से पंजीकरण नहीं किया है और समाचार और अपडेट प्राप्त करना चाहते हैं, तो "
@@ -2273,33 +2273,33 @@ msgstr ""
 
 msgid "site.upgradeAvailable.admin"
 msgstr ""
-"OJS का एक नया संस्करण उपलब्ध है! आप वर्तमान में OJS {$ currentVersion} का उपयोग कर "
-"रहे हैं। सबसे हालिया संस्करण OJS {$ latestVersion} है। हाल के संस्करण को डाउनलोड करने "
+"OJS का एक नया संस्करण उपलब्ध है! आप वर्तमान में OJS {$currentVersion} का उपयोग कर "
+"रहे हैं। सबसे हालिया संस्करण OJS {$latestVersion} है। हाल के संस्करण को डाउनलोड करने "
 "और अपग्रेड निर्देश खोजने के लिए कृपया <a href=\"http://pkp.sfu.ca/ojs_download\" "
 "target=\"_new\"> इस पृष्ठ </a> पर जाएं।"
 
 msgid "site.upgradeAvailable.manager"
 msgstr ""
-"OJS का एक नया संस्करण उपलब्ध है! आप वर्तमान में OJS {$ currentVersion} का उपयोग कर "
-"रहे हैं। सबसे हालिया संस्करण OJS {$ latestVersion} है। इस नई रिलीज़ की सूचना देने के लिए "
-"कृपया अपने साइट एडमिनिस्ट्रेटर ({$ siteAdminName}, <a href=\"mailto:"
-"elling>siteAdminEmail?hl=hi </a>} {$ siteAdminEmail} </a> से संपर्क करें। अधिक "
+"OJS का एक नया संस्करण उपलब्ध है! आप वर्तमान में OJS {$currentVersion} का उपयोग कर "
+"रहे हैं। सबसे हालिया संस्करण OJS {$latestVersion} है। इस नई रिलीज़ की सूचना देने के लिए "
+"कृपया अपने साइट एडमिनिस्ट्रेटर ({$siteAdminName}, <a href=\"mailto:"
+"{$siteAdminEmail}\">{$siteAdminEmail}</a>) से संपर्क करें। अधिक "
 "जानकारी <a href=\"http://pkp.sfu.ca/ojs_download\" target=\"_new\"> यहां </a> "
 "देखी जा सकती है।"
 
 msgid "log.author.documentRevised"
 msgstr ""
-"{$ authorName} ने लेख {$ submissionId} संशोधित किया है। नई फ़ाइल आईडी {$ fileId} "
+"{$authorName} ने लेख {$submissionId} संशोधित किया है। नई फ़ाइल आईडी {$fileId} "
 "है।"
 
 msgid "log.review.reviewerUnassigned"
 msgstr ""
-"{$ reviewerName} समीक्षा दौर {$ round} के लिए समीक्षा प्रस्तुत करने "
-"{{submissionId}} से अप्रकाशित किया गया है।"
+"{$reviewerName} समीक्षा दौर {$round} के लिए समीक्षा प्रस्तुत करने "
+"{$submissionId} से अप्रकाशित किया गया है।"
 
 msgid "log.review.reviewInitiated"
 msgstr ""
-"{{$ submissionId} सबमिशन करने के लिए {$ reviewerName} द्वारा राउंड {$ round} की "
+"{$submissionId} सबमिशन करने के लिए {$reviewerName} द्वारा राउंड {$round} की "
 "समीक्षा शुरू की गई है।"
 
 msgid "log.review.reviewerRated"
@@ -2328,7 +2328,7 @@ msgstr "सबमिशन {$submissionId} को समीक्षा के �
 #, fuzzy
 msgid "log.review.reviewDeclined"
 msgstr ""
-"{$ reviewerName} ने सबमिशन {$ submissionId} के लिए राउंड {$ round} रिव्यू को "
+"{$reviewerName} ने सबमिशन {$submissionId} के लिए राउंड {$round} रिव्यू को "
 "अस्वीकार कर दिया है।"
 
 #, fuzzy
@@ -2362,12 +2362,12 @@ msgstr ""
 
 msgid "log.editor.recommendation"
 msgstr ""
-"लेख {$ submissionId} के लिए एक संपादक की सिफारिश ({$ decision}) {$ EditorName} "
+"लेख {$submissionId} के लिए एक संपादक की सिफारिश ({$decision}) {$editorName} "
 "द्वारा दर्ज की गई थी।"
 
 msgid "log.copyedit.initiate"
 msgstr ""
-"{$ submissionId} पर सबमिशन करने की प्रतिलिपि {$ copyeditorName} द्वारा शुरू की गई "
+"{$submissionId} पर सबमिशन करने की प्रतिलिपि {$copyeditorName} द्वारा शुरू की गई "
 "है।"
 
 msgid "log.copyedit.copyeditFileSet"
@@ -2375,7 +2375,7 @@ msgstr "डिफ़ॉल्ट प्रतिलिपि फ़ाइल क
 
 msgid "log.copyedit.initialEditComplete"
 msgstr ""
-"{$ copyeditorName} ने सबमिशन की प्रारंभिक प्रतिलिपि तैयार कर ली है {$ "
+"{$copyeditorName} ने सबमिशन की प्रारंभिक प्रतिलिपि तैयार कर ली है {$"
 "submissionId}।"
 
 msgid "log.copyedit.finalEditComplete"
@@ -2395,11 +2395,11 @@ msgstr ""
 
 msgid "log.layout.layoutEditorAssigned"
 msgstr ""
-"{$ editorName} को सबमिशन {$ submissionId} लेआउट संपादक के रूप में सौंपा गया है।"
+"{$editorName} को सबमिशन {$submissionId} लेआउट संपादक के रूप में सौंपा गया है।"
 
 msgid "log.layout.layoutEditorUnassigned"
 msgstr ""
-"{$ editorName} को सबमिशन {$ submissionId} लेआउट संपादक के रूप में निर्दिष्ट नहीं किया "
+"{$editorName} को सबमिशन {$submissionId} लेआउट संपादक के रूप में निर्दिष्ट नहीं किया "
 "गया है।"
 
 msgid "log.layout.layoutEditComplete"
@@ -2407,24 +2407,24 @@ msgstr ""
 "{$editorName} सबमिशन {$submissionId} करने के लिए लेआउट संपादन पूरा कर लिया है।"
 
 msgid "log.editor.metadataModified"
-msgstr "इस लेख के मेटाडेटा को {$ editorName} द्वारा संशोधित किया गया था।"
+msgstr "इस लेख के मेटाडेटा को {$editorName} द्वारा संशोधित किया गया था।"
 
 msgid "log.editor.editorFile"
 msgstr "सबमिशन फ़ाइल का एक संपादक संस्करण अपलोड किया गया है।"
 
 msgid "log.editor.archived"
-msgstr "सबमिशन {$ submissionId} को संग्रहीत किया गया है।"
+msgstr "सबमिशन {$submissionId} को संग्रहीत किया गया है।"
 
 msgid "log.editor.restored"
 msgstr "प्रस्तुत लेख को  {$submissionId} कतार में बहाल किया गया है।"
 
 msgid "log.editor.editorAssigned"
 msgstr ""
-"{$ EditorName} को सबमिशन करने के लिए {$ submissionId} संपादक के रूप में सौंपा गया है।"
+"{$editorName} को सबमिशन करने के लिए {$submissionId} संपादक के रूप में सौंपा गया है।"
 
 msgid "log.proofread.assign"
 msgstr ""
-"{$ assignerName} ने {$ proofreaderName} को प्रूफ़रीड सबमिशन {$ submissionId} करने "
+"{$assignerName} ने {$proofreaderName} को प्रूफ़रीड सबमिशन {$submissionId} करने "
 "के लिए असाइन किया है।"
 
 msgid "log.proofread.complete"
@@ -2440,13 +2440,13 @@ msgid "notification.type.editing"
 msgstr "संपादन कार्यक्रम"
 
 msgid "notification.type.submissionSubmitted"
-msgstr "एक नया लेख, \"{$ title}\" प्रस्तुत किया गया है।"
+msgstr "एक नया लेख, \"{$title}\" प्रस्तुत किया गया है।"
 
 msgid "notification.type.editorDecisionComment"
-msgstr "\"{$ title}\" के लिए संपादक के निर्णय पर एक टिप्पणी छोड़ दी गई है।"
+msgstr "\"{$title}\" के लिए संपादक के निर्णय पर एक टिप्पणी छोड़ दी गई है।"
 
 msgid "notification.type.galleyModified"
-msgstr "\"{$ title}\" के लिए एक गैली को संशोधित किया गया है।"
+msgstr "\"{$title}\" के लिए एक गैली को संशोधित किया गया है।"
 
 msgid "notification.type.issuePublished"
 msgstr "एक अंक प्रकाशित किया गया है।"
@@ -2458,7 +2458,7 @@ msgid "notification.type.openAccess"
 msgstr ""
 
 msgid "notification.type.reviewerFormComment"
-msgstr "\"{$ title}\" के लिए एक समीक्षा फ़ॉर्म समीक्षा प्रस्तुत की गई है।"
+msgstr "\"{$title}\" के लिए एक समीक्षा फ़ॉर्म समीक्षा प्रस्तुत की गई है।"
 
 msgid "notification.type.reviewing"
 msgstr "आयोजन की समीक्षा करना"
@@ -2467,13 +2467,13 @@ msgid "notification.type.site"
 msgstr "साइट आयोजन"
 
 msgid "notification.type.submissionComment"
-msgstr "एक संपादक ने \"{$ title}\" पर एक टिप्पणी की है।"
+msgstr "एक संपादक ने \"{$title}\" पर एक टिप्पणी की है।"
 
 msgid "notification.type.submissions"
 msgstr "सबमिशन आयोजन"
 
 msgid "notification.type.userComment"
-msgstr "एक पाठक ने \"{$ title}\" पर एक टिप्पणी की है"
+msgstr "एक पाठक ने \"{$title}\" पर एक टिप्पणी की है"
 
 msgid "notification.type.public"
 msgstr "सार्वजनिक घोषणाएँ"
@@ -2546,11 +2546,11 @@ msgid "grid.catalogEntry.approvedRepresentation.removeMessage"
 msgstr "<p> इस गैली का अनुमोदन हटाएँ। </p>"
 
 msgid "search.cli.rebuildIndex.indexing"
-msgstr "अनुक्रमण \"{$ journalName}\""
+msgstr "अनुक्रमण \"{$journalName}\""
 
 msgid "search.cli.rebuildIndex.unknownJournal"
 msgstr ""
-"दिए गए जर्नल पथ \"{$ journalPath}\" को किसी जर्नल से हल नहीं किया जा सकता है।"
+"दिए गए जर्नल पथ \"{$journalPath}\" को किसी जर्नल से हल नहीं किया जा सकता है।"
 
 msgid "editor.issues.backIssues"
 msgstr "पिछले अंक"
@@ -2562,7 +2562,7 @@ msgid "navigation.subscriptions"
 msgstr "सदस्यता"
 
 msgid "log.editor.submissionExpedited"
-msgstr "{$ editorName} ने लेख के लिए संपादन प्रक्रिया ली है {$ submissionId}।"
+msgstr "{$editorName} ने लेख के लिए संपादन प्रक्रिया ली है {$submissionId}।"
 
 msgid "catalog.sortBy"
 msgstr "लेखों का क्रम"

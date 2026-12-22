@@ -716,7 +716,7 @@ msgid "reader.subscriptionOrFeeAccess"
 msgstr "الوصول عبر الاشتراك أو تسديد الرسوم"
 
 msgid "reader.purchasePrice"
-msgstr "({$العملة} {$السعر})"
+msgstr "({$currency} {$price})"
 
 msgid "comments.commentsOnArticle"
 msgstr "التعليقات عن هذا المؤلَّف"

@@ -1532,7 +1532,7 @@ msgid "user.subscriptions.purchaseInstitutionalSubscription"
 msgstr "Mercar una subscripción institucional"
 
 msgid "user.subscriptions.expires"
-msgstr "Expira lo {$da-te}"
+msgstr "Expira lo {$date}"
 
 msgid "user.subscriptions.expired"
 msgstr "Ha veniu lo {$date}"

@@ -2541,13 +2541,13 @@ msgstr "अमान्य XML:"
 # (pofilter) endpunc: Different punctuation at the end
 # (pofilter) pythonbraceformat: Unknown named placeholders in translation: {$ param}
 msgid "plugins.importexport.common.export.error.outputFileNotWritable"
-msgstr "आउटपुट फ़ाइल {$ param} लेखन योग्य नहीं है।"
+msgstr "आउटपुट फ़ाइल {$param} लेखन योग्य नहीं है।"
 
 # (pofilter) brackets: Added '{', '}'
 # (pofilter) endpunc: Different punctuation at the end
 # (pofilter) pythonbraceformat: Unknown named placeholders in translation: {$ param}
 msgid "plugins.importexport.common.export.error.inputFileNotReadable"
-msgstr "इनपुट फ़ाइल {$ param} पठनीय नहीं है।"
+msgstr "इनपुट फ़ाइल {$param} पठनीय नहीं है।"
 
 # (pofilter) brackets: Added '{', '}'
 # (pofilter) endpunc: Different punctuation at the end

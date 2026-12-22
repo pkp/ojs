@@ -601,7 +601,7 @@ msgstr "Խմբագրական գործունեություն {$month}, {$year} հ
 msgid "emails.statisticsReportNotification.body"
 msgstr ""
 "\n"
-"{$name}, <br />\n"
+"{$recipientName}, <br />\n"
 "<br />\n"
 "Ձեր ամսագրի առողջության հաշվետվությունը {$month}, {$year} համար այժմ "
 "հասանելի է: Այս ամսվա ձեր հիմնական վիճակագրությունը ստորև է:<br />\n"
