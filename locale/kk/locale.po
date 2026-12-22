@@ -2152,7 +2152,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "{$reviewerName} шолушысының {$submissionId} материалын қараудың {$round} "
-"раундында қараудың соңғы мерзімі {$dueDate} деп белгіленді."
+"раундында қараудың соңғы мерзімі {$reviewDueDate} деп белгіленді."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

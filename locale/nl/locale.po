@@ -2169,7 +2169,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "De uiterste reviewdatum voor ronde {$round} van inzending {$submissionId} "
-"door {$reviewerName} is ingesteld op {$dueDate}."
+"door {$reviewerName} is ingesteld op {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

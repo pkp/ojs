@@ -1971,7 +1971,7 @@ msgstr "{$reviewerName}对稿件{$submissionId}进行{$round}审的工作已评�
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "{$reviewerName}对稿件{$submissionId}进行{$round}审工作的截止期限日期已经被配"
-"置为{$dueDate}。"
+"置为{$reviewDueDate}。"
 
 msgid "log.review.reviewRecommendationSet"
 msgstr "{$reviewerName}已经对稿件{$submissionId}的{$round}审工作做出建议。"

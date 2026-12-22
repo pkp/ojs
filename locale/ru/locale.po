@@ -2186,7 +2186,7 @@ msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Срок выполнения рецензии в рамках {$round}-го раунда рецензирования "
 "материала {$submissionId} рецензентом {$reviewerName} был установлен равным "
-"{$dueDate}."
+"{$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

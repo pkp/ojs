@@ -2185,7 +2185,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "La calendata limite pa la tongada de revisión {$round} d'o ninvio "
-"{$submissionId} de {$reviewerName} s'ha establiu pa {$dueDate}."
+"{$submissionId} de {$reviewerName} s'ha establiu pa {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

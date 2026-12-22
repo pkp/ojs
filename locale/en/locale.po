@@ -1992,7 +1992,7 @@ msgid "log.review.reviewerRated"
 msgstr "{$reviewerName} has been rated for the round {$round} review of submission {$submissionId}."
 
 msgid "log.review.reviewDueDateSet"
-msgstr "The due date for the round {$round} review of submission {$submissionId} by {$reviewerName} has been set to {$dueDate}."
+msgstr "The due date for the round {$round} review of submission {$submissionId} by {$reviewerName} has been set to {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr "The recommendation for the round {$round} review of submission {$submissionId} by {$reviewerName} has been set."
