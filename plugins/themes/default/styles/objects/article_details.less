@@ -141,6 +141,47 @@
 		}
 	}
 
+	.data_availability,
+	.funding {
+
+		.value > p:first-child {
+			margin-top: 0;
+		}
+	}
+
+	.data_availability h3 {
+		margin: @double 0 @base;
+		font-size: @font-base;
+		font-weight: @bold;
+	}
+
+	.data_citations .relationship {
+		display: block;
+		font-size: @font-sml;
+		line-height: @line-sml;
+		color: @text-light;
+	}
+
+	.funders {
+		&:extend(.pkp_unstyled_list);
+		margin-top: @double;
+
+		.funder + .funder {
+			margin-top: @base;
+		}
+
+		.name,
+		.grant {
+			display: block;
+		}
+
+		.grant {
+			font-size: @font-sml;
+			line-height: @line-sml;
+			color: @text-light;
+		}
+	}
+
 	.item.doi,
 	.item.keywords {
 		padding-top: 0;
