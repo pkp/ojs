@@ -1,0 +1,8 @@
+{
+	"properties": {
+		"themePluginPath": {
+			"type": "string",
+			"default": "eidos"
+		}
+	}
+}
