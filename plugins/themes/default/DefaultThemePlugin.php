@@ -240,6 +240,16 @@ class DefaultThemePlugin extends \PKP\plugins\ThemePlugin
         return $this->getPluginPath() . '/settings.xml';
     }
 
+    /** @see ThemePlugin::validateOptions */
+    public function validateOptions($options, $themePluginPath, $contextId, $request)
+    {
+        $errors = parent::validateOptions($options, $themePluginPath, $contextId, $request);
+        if (isset($options['baseColour']) && (!is_string($options['baseColour']) || !preg_match('/^#[0-9a-fA-F]{1,6}$/', $options['baseColour']))) {
+            $errors['baseColour'] = [__('validator.regex')];
+        }
+        return $errors;
+    }
+
     /** @see ThemePlugin::saveOption */
     public function saveOption($name, $value, $contextId = null) {
         // Validate the base colour setting value.
