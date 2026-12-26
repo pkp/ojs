@@ -1,3 +1,56 @@
+msgid "acceptInvitation.accountDetails.stepDescription"
+msgstr ""
+"OJS を使い始めて新しいロールを受け入れるには、アカウントを作成する必要があります。そのために、ユーザー名とパスワードを入力してください。"
+
+msgid "acceptInvitation.accountDetails.stepLabel"
+msgstr "{$step} - OJS アカウントを作成"
+
+msgid "acceptInvitation.accountDetails.stepName"
+msgstr "OJS アカウントを作成"
+
+msgid "acceptInvitation.detailsReview.nextButtonLabel"
+msgstr "受け入れて OJS に進む"
+
+msgid "acceptInvitation.detailsReview.stepDescription"
+msgstr "詳細を確認して、OJS で新しいロールを開始してください"
+
+msgid "acceptInvitation.modal.message"
+msgstr ""
+"新しいロールへの就任おめでとうございます！新しいオプションにアクセスできるようになったかもしれません。システムの理解に支援が必要な場合は、システム内の「ヘルプ」ボタンをクリックしてガイダンスを参照してください。"
+
+msgid "acceptInvitation.modal.title"
+msgstr "新しいロールが割り当てられました"
+
+msgid "acceptInvitation.verifyOrcid.stepDescription"
+msgstr ""
+"ORCID iD を認証するか、スキップするかを選択できます。今スキップしても、後で OJS のプロフィールセクションから ORCID iD "
+"を認証できます"
+
+msgid "invitation.orcid.acceptInvitation.message"
+msgstr "未認証です。プロフィールセクションから ORCID iD を認証できます。"
+
+msgid "invitation.role.masthead"
+msgstr "ジャーナルのマストヘッド"
+
+msgid "invitation.wizard.pageTitleDescription"
+msgstr "ユーザーを OJS のロールに招待しています"
+
+msgid "userInvitation.enterDetails.stepDescription"
+msgstr "OJS のロールを引き受けるよう招待できます"
+
+msgid "userInvitation.modal.message"
+msgstr ""
+"{$email} が OJS の新しいロールに招待されました。この招待は、回答を待つ間、「ユーザーとロール」ページの招待一覧に表示されます。"
+
+msgid "userInvitation.roleTable.journalMasthead"
+msgstr "ジャーナルのマストヘッド"
+
+msgid "userInvitation.search.userFound"
+msgstr "そのユーザーはこのジャーナルに既に存在します"
+
+msgid "userInvitation.search.userNotFound"
+msgstr "そのユーザーはこのジャーナルにロールを持っていません"
+
 #
 msgid ""
 msgstr ""
@@ -16,3 +69,6 @@ msgstr ""
 #, fuzzy
 msgid "userInvitation.searchUser.stepDescription"
 msgstr "ユーザーが存在しない場合は、役割への招待を送信できます。既存ユーザーの場合は、ユーザー情報を確認し、追加の役割へ招待できます。"
+
+msgid "userInvitation.sendMail.stepDescription"
+msgstr "招待、次のステップ、ジャーナルの GDPR ポリシー、ORCID 認証について知らせるメールをユーザーに送信します"
