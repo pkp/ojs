@@ -46,9 +46,6 @@ class ArticleGalleyGridHandler extends GridHandler
     /** @var Request */
     public $_request;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();
@@ -304,8 +301,6 @@ class ArticleGalleyGridHandler extends GridHandler
     }
 
     /**
-     * Add a galley
-     *
      * @param array $args
      * @param Request $request
      *
@@ -323,8 +318,6 @@ class ArticleGalleyGridHandler extends GridHandler
     }
 
     /**
-     * Delete a galley.
-     *
      * @param array $args
      * @param Request $request
      *

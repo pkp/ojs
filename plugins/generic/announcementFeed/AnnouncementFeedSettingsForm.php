@@ -26,8 +26,6 @@ class AnnouncementFeedSettingsForm extends Form
     protected $_plugin;
 
     /**
-     * Constructor
-     *
      * @param object $plugin
      * @param int $journalId
      */

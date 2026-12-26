@@ -31,9 +31,6 @@ class IssueGridCellProvider extends GridCellProvider
     /** @var string */
     public $dateFormatShort;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();

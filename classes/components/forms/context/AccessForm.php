@@ -31,8 +31,6 @@ class AccessForm extends FormComponent
     public $method = 'PUT';
 
     /**
-     * Constructor
-     *
      * @param string $action URL to submit the form to
      * @param array $locales Supported locales
      * @param Journal $context Journal to change settings for

@@ -40,8 +40,6 @@ class ArticleGalleyForm extends Form
     public bool $_isEditable = true;
 
     /**
-     * Constructor.
-     *
      * @param Request $request
      * @param Submission $submission
      * @param Publication $publication

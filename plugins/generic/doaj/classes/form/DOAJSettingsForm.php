@@ -25,8 +25,6 @@ class DOAJSettingsForm extends PubObjectsExportSettingsForm
     public $_contextId;
 
     /**
-     * Get the context ID.
-     *
      * @return int
      */
     public function _getContextId()
@@ -38,8 +36,6 @@ class DOAJSettingsForm extends PubObjectsExportSettingsForm
     public $_plugin;
 
     /**
-     * Get the plugin.
-     *
      * @return \PKP\plugins\Plugin
      */
     public function _getPlugin()
@@ -52,8 +48,6 @@ class DOAJSettingsForm extends PubObjectsExportSettingsForm
     // Constructor
     //
     /**
-     * Constructor
-     *
      * @param \PKP\plugins\Plugin $plugin
      * @param int $contextId
      */

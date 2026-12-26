@@ -38,8 +38,6 @@ class DOAJExportDeployment
     }
 
     /**
-     * Constructor
-     *
      * @param \PKP\context\Context $context
      * @param \APP\plugins\generic\doaj\DOAJExportPlugin $plugin
      */
@@ -53,8 +51,6 @@ class DOAJExportDeployment
     // Deployment items for subclasses to override
     //
     /**
-     * Get the root element name
-     *
      * @return string
      */
     public function getRootElementName()
@@ -83,8 +79,6 @@ class DOAJExportDeployment
     }
 
     /**
-     * Get the schema filename.
-     *
      * @return string
      */
     public function getSchemaFilename()

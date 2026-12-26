@@ -39,8 +39,6 @@ class ArticleGalleyGridRow extends GridRow
     public $_isEditable;
 
     /**
-     * Constructor
-     *
      * @param Submission $submission
      * @param bool $isEditable
      */

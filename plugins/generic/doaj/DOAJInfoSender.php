@@ -28,9 +28,6 @@ class DOAJInfoSender extends ScheduledTask
     /** @var DOAJExportPlugin $_plugin */
     public $_plugin;
 
-    /**
-     * Constructor.
-     */
     public function __construct(array $args = [])
     {
         PluginRegistry::loadCategory('importexport');

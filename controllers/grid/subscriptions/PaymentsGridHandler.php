@@ -27,9 +27,6 @@ use PKP\security\Role;
 
 class PaymentsGridHandler extends GridHandler
 {
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();
@@ -131,8 +128,6 @@ class PaymentsGridHandler extends GridHandler
     // Public grid actions.
     //
     /**
-     * View a payment.
-     *
      * @param array $args
      * @param Request $request
      */

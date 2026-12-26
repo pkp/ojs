@@ -23,9 +23,6 @@ use PKP\metadata\MetadataTypeDescription;
 
 class Dc11Schema extends \PKP\plugins\metadata\dc11\schema\PKPDc11Schema
 {
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         // Configure the DC schema.

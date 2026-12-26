@@ -30,9 +30,6 @@ use PKP\security\Role;
 
 class WorkflowHandler extends PKPWorkflowHandler
 {
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();

@@ -32,9 +32,6 @@ class SubscriberSelectGridHandler extends GridHandler
     /** @var array (user group ID => user group name) */
     public $_userGroupOptions;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();

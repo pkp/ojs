@@ -39,9 +39,6 @@ class Application extends PKPApplication
 
     public const REQUIRES_XSL = false;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();
@@ -158,9 +155,6 @@ class Application extends PKPApplication
         return DAORegistry::getDAO('JournalDAO');
     }
 
-    /**
-     * Get the representation DAO.
-     */
     public static function getRepresentationDAO(): RepresentationDAOInterface
     {
         return Repo::galley()->dao;
@@ -216,9 +210,6 @@ class Application extends PKPApplication
         return $roleNames;
     }
 
-    /**
-     * Get the payment manager.
-     */
     public function getPaymentManager(Context $context): OJSPaymentManager
     {
         return new OJSPaymentManager($context);

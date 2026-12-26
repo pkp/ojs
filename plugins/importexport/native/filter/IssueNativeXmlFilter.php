@@ -32,8 +32,6 @@ use PKP\plugins\PluginRegistry;
 class IssueNativeXmlFilter extends \PKP\plugins\importexport\native\filter\NativeExportFilter
 {
     /**
-     * Constructor
-     *
      * @param FilterGroup $filterGroup
      */
     public function __construct($filterGroup)

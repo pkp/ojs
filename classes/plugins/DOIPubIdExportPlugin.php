@@ -48,8 +48,6 @@ abstract class DOIPubIdExportPlugin extends PubObjectsExportPlugin
     }
 
     /**
-     * Get pub ID type
-     *
      * @deprecated 3.4
      *
      * @return string
@@ -60,8 +58,6 @@ abstract class DOIPubIdExportPlugin extends PubObjectsExportPlugin
     }
 
     /**
-     * Get pub ID display type
-     *
      * @deprecated 3.4
      *
      * @return string

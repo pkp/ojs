@@ -42,9 +42,6 @@ class ArticlePubMedXmlFilter extends PersistableFilter
     //
     // Implement abstract methods from SubmissionPubMedXmlFilter
     //
-    /**
-     * Get the representation export filter group name
-     */
     public function getRepresentationExportFilterGroupName(): string
     {
         return 'article-galley=>pubmed-xml';

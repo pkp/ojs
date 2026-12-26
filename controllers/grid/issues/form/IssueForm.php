@@ -38,8 +38,6 @@ class IssueForm extends Form
     public $issue;
 
     /**
-     * Constructor.
-     *
      * @param Issue $issue (optional)
      */
     public function __construct($issue = null)

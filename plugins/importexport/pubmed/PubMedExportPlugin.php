@@ -56,9 +56,6 @@ class PubMedExportPlugin extends ImportExportPlugin
         return 'PubMedExportPlugin';
     }
 
-    /**
-     * Get the display name.
-     */
     public function getDisplayName(): string
     {
         return __('plugins.importexport.pubmed.displayName');

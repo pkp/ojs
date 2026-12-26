@@ -29,9 +29,6 @@ class ManageIssuesHandler extends Handler
     /** @copydoc PKPHandler::_isBackendPage */
     public $_isBackendPage = true;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();

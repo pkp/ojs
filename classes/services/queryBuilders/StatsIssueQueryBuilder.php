@@ -63,9 +63,6 @@ class StatsIssueQueryBuilder extends PKPStatsQueryBuilder
         return $this;
     }
 
-    /**
-     * Get issue IDs
-     */
     public function getIssueIds(): Builder
     {
         return $this->_getObject()

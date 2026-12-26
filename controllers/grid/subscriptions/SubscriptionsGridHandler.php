@@ -30,9 +30,6 @@ use PKP\security\Role;
 
 abstract class SubscriptionsGridHandler extends GridHandler
 {
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();
@@ -148,8 +145,6 @@ abstract class SubscriptionsGridHandler extends GridHandler
     }
 
     /**
-     * Renew a subscription.
-     *
      * @param array $args first parameter is the ID of the subscription to renew
      * @param Request $request
      */

@@ -29,8 +29,6 @@ class AnnouncementFeedGatewayPlugin extends GatewayPlugin
     protected $_parentPlugin;
 
     /**
-     * Constructor
-     *
      * @param AnnouncementFeedPlugin $parentPlugin
      */
     public function __construct($parentPlugin)

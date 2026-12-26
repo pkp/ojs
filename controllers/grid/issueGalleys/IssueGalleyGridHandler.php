@@ -37,9 +37,6 @@ use PKP\security\Role;
 
 class IssueGalleyGridHandler extends GridHandler
 {
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();

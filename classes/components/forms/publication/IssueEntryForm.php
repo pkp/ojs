@@ -42,8 +42,6 @@ class IssueEntryForm extends FormComponent
     public $method = 'PUT';
 
     /**
-     * Constructor
-     *
      * @param string $action URL to submit the form to
      * @param array $locales Supported locales
      * @param \APP\publication\Publication $publication The publication to change settings for

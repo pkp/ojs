@@ -37,9 +37,6 @@ class PubIdExportIssuesListGridHandler extends GridHandler
     /** @var PubObjectsExportPlugin */
     public $_plugin;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();
