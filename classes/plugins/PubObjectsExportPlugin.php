@@ -255,8 +255,6 @@ abstract class PubObjectsExportPlugin extends ImportExportPlugin
     }
 
     /**
-     * Execute export action.
-     *
      * @param Request $request
      * @param array $objects Array of objects to be exported
      * @param string $filter Filter to use
@@ -372,8 +370,6 @@ abstract class PubObjectsExportPlugin extends ImportExportPlugin
 
 
     /**
-     * Get the submission filter.
-     *
      * @return string|null
      */
     public function getSubmissionFilter()
@@ -382,8 +378,6 @@ abstract class PubObjectsExportPlugin extends ImportExportPlugin
     }
 
     /**
-     * Get the Peer Review filter.
-     *
      * @return string|null
      */
     public function getPeerReviewFilter()
@@ -391,17 +385,12 @@ abstract class PubObjectsExportPlugin extends ImportExportPlugin
         return null;
     }
 
-    /**
-     * Get the publication filter.
-     */
     public function getPublicationFilter(): ?string
     {
         return null;
     }
 
     /**
-     * Get the issue filter.
-     *
      * @return string|null
      */
     public function getIssueFilter()
@@ -410,8 +399,6 @@ abstract class PubObjectsExportPlugin extends ImportExportPlugin
     }
 
     /**
-     * Get the representation filter.
-     *
      * @return string|null
      */
     public function getRepresentationFilter()
@@ -746,8 +733,6 @@ abstract class PubObjectsExportPlugin extends ImportExportPlugin
     }
 
     /**
-     * Get deposit status setting name.
-     *
      * @return string
      */
     public function getDepositStatusSettingName()
@@ -854,8 +839,6 @@ abstract class PubObjectsExportPlugin extends ImportExportPlugin
     }
 
     /**
-     * Execute the CLI command
-     *
      * @param string $scriptName The name of the command-line script (displayed as usage info)
      * @param string $command (export or register)
      * @param Journal $context
@@ -1005,8 +988,6 @@ abstract class PubObjectsExportPlugin extends ImportExportPlugin
     }
 
     /**
-     * Instantiate the export deployment.
-     *
      * @param Journal $context
      *
      * @return PKPImportExportDeployment
@@ -1019,8 +1000,6 @@ abstract class PubObjectsExportPlugin extends ImportExportPlugin
     }
 
     /**
-     * Instantiate the settings form.
-     *
      * @param Journal $context
      *
      * @return \PKP\form\Form

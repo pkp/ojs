@@ -25,9 +25,6 @@ use PKP\linkAction\request\RemoteActionConfirmationModal;
 
 class IssueGalleyGridRow extends GridRow
 {
-    /**
-     * Constructor
-     */
     public function __construct($issueId)
     {
         parent::__construct();

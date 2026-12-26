@@ -33,9 +33,6 @@ use PKP\security\Role;
 
 class SubscriptionTypesGridHandler extends GridHandler
 {
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();
@@ -225,8 +222,6 @@ class SubscriptionTypesGridHandler extends GridHandler
     }
 
     /**
-     * Delete a subscription type.
-     *
      * @param array $args
      * @param Request $request
      *

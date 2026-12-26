@@ -28,8 +28,6 @@ class SubmissionPaymentsForm extends FormComponent
     public $method = 'PUT';
 
     /**
-     * Constructor
-     *
      * @param string $action URL to submit the form to
      * @param \APP\submission\Submission $submission The submission to inspect payment status of
      * @param \APP\journal\Journal $submissionContext The context of the submission

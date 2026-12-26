@@ -70,17 +70,11 @@ class IssueGalley extends IssueFile
         $this->setData('label', $label);
     }
 
-    /**
-     * Get locale.
-     */
     public function getLocale(): string
     {
         return $this->getData('locale');
     }
 
-    /**
-     * Set locale.
-     */
     public function setLocale(string $locale): void
     {
         $this->setData('locale', $locale);
@@ -102,17 +96,11 @@ class IssueGalley extends IssueFile
         $this->setData('sequence', $sequence);
     }
 
-    /**
-     * Get file ID.
-     */
     public function getFileId(): int
     {
         return $this->getData('fileId');
     }
 
-    /**
-     * Set file ID.
-     */
     public function setFileId(int $fileId): void
     {
         $this->setData('fileId', $fileId);

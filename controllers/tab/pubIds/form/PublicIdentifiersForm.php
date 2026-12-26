@@ -58,8 +58,6 @@ class PublicIdentifiersForm extends PKPPublicIdentifiersForm
     }
 
     /**
-     * Clear issue objects pub ids.
-     *
      * @param string $pubIdPlugInClassName
      */
     public function clearIssueObjectsPubIds($pubIdPlugInClassName)

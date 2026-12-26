@@ -27,8 +27,6 @@ use PKP\i18n\LocaleConversion;
 class DOAJXmlFilter extends \PKP\plugins\importexport\native\filter\NativeExportFilter
 {
     /**
-     * Constructor
-     *
      * @param \PKP\filter\FilterGroup $filterGroup
      */
     public function __construct($filterGroup)

@@ -35,9 +35,6 @@ use PKP\security\Role;
 
 class SectionGridHandler extends SetupGridHandler
 {
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();
@@ -215,8 +212,6 @@ class SectionGridHandler extends SetupGridHandler
     }
 
     /**
-     * Update a section
-     *
      * @param array $args
      * @param Request $request
      *
@@ -239,8 +234,6 @@ class SectionGridHandler extends SetupGridHandler
     }
 
     /**
-     * Delete a section
-     *
      * @param array $args
      * @param Request $request
      *
@@ -277,8 +270,6 @@ class SectionGridHandler extends SetupGridHandler
     }
 
     /**
-     * Deactivate a section.
-     *
      * @param array $args
      * @param Request $request
      *
@@ -317,8 +308,6 @@ class SectionGridHandler extends SetupGridHandler
     }
 
     /**
-     * Activate a section.
-     *
      * @param array $args
      * @param Request $request
      *

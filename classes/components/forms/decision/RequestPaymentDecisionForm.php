@@ -25,9 +25,6 @@ class RequestPaymentDecisionForm extends FormComponent
     public $id = self::FORM_REQUEST_PAYMENT_DECISION;
     public $action = FormComponent::ACTION_EMIT;
 
-    /**
-     * Constructor
-     */
     public function __construct(Context $context)
     {
         $this->addField(new FieldOptions('requestPayment', [

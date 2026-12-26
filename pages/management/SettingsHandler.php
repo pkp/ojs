@@ -42,9 +42,6 @@ use PKP\submission\reviewer\recommendation\ReviewerRecommendation;
 
 class SettingsHandler extends ManagementHandler
 {
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         parent::__construct();

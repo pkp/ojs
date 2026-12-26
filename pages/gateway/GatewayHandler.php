@@ -31,8 +31,6 @@ class GatewayHandler extends Handler
     public $plugin;
 
     /**
-     * Constructor
-     *
      * @param \APP\core\Request $request
      */
     public function __construct($request)

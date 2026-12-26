@@ -32,8 +32,6 @@ class OjsIssueRequiredPolicy extends DataObjectRequiredPolicy
     public $journal;
 
     /**
-     * Constructor
-     *
      * @param Request $request
      * @param array $args request parameters
      * @param array $operations

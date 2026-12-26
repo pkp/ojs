@@ -24,8 +24,6 @@ class SubmissionDeletionTool extends CommandLineTool
     public array $parameters;
 
     /**
-     * Constructor.
-     *
      * @param array $argv command-line arguments
      */
     public function __construct($argv = [])

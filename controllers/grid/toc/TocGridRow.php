@@ -28,8 +28,6 @@ class TocGridRow extends GridRow
     public $issueId;
 
     /**
-     * Constructor
-     *
      * @param int $issueId
      */
     public function __construct($issueId)

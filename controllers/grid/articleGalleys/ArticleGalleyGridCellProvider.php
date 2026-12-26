@@ -36,8 +36,6 @@ class ArticleGalleyGridCellProvider extends DataObjectGridCellProvider
     public $_isEditable;
 
     /**
-     * Constructor
-     *
      * @param Submission $submission
      */
     public function __construct($submission, $publication, $isEditable)

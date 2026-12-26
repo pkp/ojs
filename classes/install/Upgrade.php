@@ -33,8 +33,6 @@ class Upgrade extends Installer
     ];
 
     /**
-     * Constructor.
-     *
      * @param array $params upgrade parameters
      * @param string $installFile Name of XML descriptor to install
      * @param bool $isPlugin True iff the installer is for a plugin.

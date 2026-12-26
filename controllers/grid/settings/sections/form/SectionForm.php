@@ -27,8 +27,6 @@ use PKP\reviewForm\ReviewFormDAO;
 class SectionForm extends PKPSectionForm
 {
     /**
-     * Constructor.
-     *
      * @param Request $request
      * @param int $sectionId optional
      */

@@ -48,9 +48,6 @@ class OAIDAO extends PKPOAIDAO
     public array $sectionCache;
     public array $issueCache;
 
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         parent::__construct();

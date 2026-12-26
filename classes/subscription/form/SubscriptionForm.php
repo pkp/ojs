@@ -45,8 +45,6 @@ class SubscriptionForm extends Form
     public $validCountries;
 
     /**
-     * Constructor
-     *
      * @param string? $template Template to use for form presentation
      * @param int $subscriptionId The subscription ID for this subscription; null for new subscription
      */

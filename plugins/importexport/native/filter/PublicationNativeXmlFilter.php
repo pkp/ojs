@@ -27,8 +27,6 @@ class PublicationNativeXmlFilter extends \PKP\plugins\importexport\native\filter
     // Implement abstract methods from SubmissionNativeXmlFilter
     //
     /**
-     * Get the representation export filter group name
-     *
      * @return string
      */
     public function getRepresentationExportFilterGroupName()

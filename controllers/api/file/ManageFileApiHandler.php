@@ -26,9 +26,6 @@ use PKP\security\Role;
 
 class ManageFileApiHandler extends PKPManageFileApiHandler
 {
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         parent::__construct();

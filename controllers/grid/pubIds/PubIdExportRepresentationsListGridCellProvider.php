@@ -38,8 +38,6 @@ class PubIdExportRepresentationsListGridCellProvider extends DataObjectGridCellP
     public $_titleColumn;
 
     /**
-     * Constructor
-     *
      * @param null|mixed $authorizedRoles
      */
     public function __construct($plugin, $authorizedRoles = null)

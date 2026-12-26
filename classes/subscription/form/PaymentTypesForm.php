@@ -26,9 +26,6 @@ class PaymentTypesForm extends Form
     /** @var array the setting names */
     protected $settings;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct('payments/paymentTypesForm.tpl');

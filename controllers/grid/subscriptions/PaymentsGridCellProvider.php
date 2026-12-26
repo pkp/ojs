@@ -28,8 +28,6 @@ class PaymentsGridCellProvider extends GridCellProvider
     public $_request;
 
     /**
-     * Constructor.
-     *
      * @param Request $request
      */
     public function __construct($request)

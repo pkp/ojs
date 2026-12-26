@@ -33,8 +33,6 @@ class ExportPublishedPublicationsListGridCellProvider extends DataObjectGridCell
     public GridColumn $_titleColumn;
 
     /**
-     * Constructor
-     *
      * @param null|mixed $authorizedRoles
      */
     public function __construct($plugin, $authorizedRoles = null)

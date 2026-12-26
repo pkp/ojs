@@ -45,8 +45,6 @@ class UserInstitutionalSubscriptionForm extends Form
     public $subscriptionTypes;
 
     /**
-     * Constructor
-     *
      * @param Request $request
      * @param int $userId
      * @param int $subscriptionId

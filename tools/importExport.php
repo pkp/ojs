@@ -28,8 +28,6 @@ class importExport extends CommandLineTool
     public $parameters;
 
     /**
-     * Constructor.
-     *
      * @param array $argv command-line arguments (see usage)
      */
     public function __construct($argv = [])
