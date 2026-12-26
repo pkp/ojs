@@ -42,8 +42,6 @@ class Issue extends \PKP\core\DataObject
     public const ISSUE_ACCESS_SUBSCRIPTION = 2;
 
     /**
-     * get journal id
-     *
      * @return int
      */
     public function getJournalId()
@@ -52,8 +50,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * set journal id
-     *
      * @param int $journalId
      */
     public function setJournalId($journalId)
@@ -62,8 +58,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * Get the localized title
-     *
      * @return string
      */
     public function getLocalizedTitle()
@@ -72,8 +66,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * get title
-     *
      * @param string $locale
      *
      * @return string|array<string,string>
@@ -84,8 +76,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * set title
-     *
      * @param string $title
      * @param string $locale
      */
@@ -95,8 +85,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * get volume
-     *
      * @return int
      */
     public function getVolume()
@@ -105,8 +93,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * set volume
-     *
      * @param int $volume
      */
     public function setVolume($volume)
@@ -115,8 +101,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * get number
-     *
      * @return string
      */
     public function getNumber()
@@ -125,8 +109,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * set number
-     *
      * @param string $number
      */
     public function setNumber($number)
@@ -135,8 +117,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * get year
-     *
      * @return int
      */
     public function getYear()
@@ -145,8 +125,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * set year
-     *
      * @param int $year
      */
     public function setYear($year)
@@ -155,8 +133,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * get published
-     *
      * @return int
      */
     public function getPublished()
@@ -165,8 +141,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * set published
-     *
      * @param int $published
      */
     public function setPublished($published)
@@ -175,8 +149,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * get date published
-     *
      * @return string
      */
     public function getDatePublished()
@@ -185,8 +157,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * set date published
-     *
      * @param string $datePublished
      */
     public function setDatePublished($datePublished)
@@ -263,8 +233,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * get open access date
-     *
      * @return string
      */
     public function getOpenAccessDate()
@@ -273,8 +241,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * set open access date
-     *
      * @param string $openAccessDate
      */
     public function setOpenAccessDate($openAccessDate)
@@ -283,8 +249,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * Get the localized description
-     *
      * @return string
      */
     public function getLocalizedDescription()
@@ -293,8 +257,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * get description
-     *
      * @param string $locale
      *
      * @return string|array<string,string>
@@ -305,8 +267,6 @@ class Issue extends \PKP\core\DataObject
     }
 
     /**
-     * set description
-     *
      * @param string $description
      * @param string $locale
      */

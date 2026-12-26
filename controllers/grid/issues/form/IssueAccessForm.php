@@ -30,8 +30,6 @@ class IssueAccessForm extends Form
     public $_issue;
 
     /**
-     * Constructor.
-     *
      * @param Issue $issue
      */
     public function __construct($issue)

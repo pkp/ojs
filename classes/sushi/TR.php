@@ -210,7 +210,6 @@ class TR extends CounterR5Report
         return $results;
     }
 
-    /** Get report items */
     public function getReportItems(): array
     {
         $results = $this->getQueryResults();

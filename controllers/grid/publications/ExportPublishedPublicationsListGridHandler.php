@@ -33,9 +33,6 @@ class ExportPublishedPublicationsListGridHandler extends GridHandler
 {
     public PubObjectsExportPlugin $_plugin;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();

@@ -196,8 +196,6 @@ class InstitutionalSubscriptionsGridHandler extends SubscriptionsGridHandler
     }
 
     /**
-     * Delete a subscription.
-     *
      * @param array $args
      * @param Request $request
      *

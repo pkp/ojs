@@ -30,8 +30,6 @@ class URNSettingsForm extends Form
     public $_contextId;
 
     /**
-     * Get the context ID.
-     *
      * @return int
      */
     public function _getContextId()
@@ -43,8 +41,6 @@ class URNSettingsForm extends Form
     public $_plugin;
 
     /**
-     * Get the plugin.
-     *
      * @return URNPubIdPlugin
      */
     public function _getPlugin()
@@ -56,8 +52,6 @@ class URNSettingsForm extends Form
     // Constructor
     //
     /**
-     * Constructor
-     *
      * @param URNPubIdPlugin $plugin
      * @param int $contextId
      */

@@ -24,9 +24,6 @@ use PKP\security\Role;
 
 class BackIssueGridHandler extends IssueGridHandler
 {
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();

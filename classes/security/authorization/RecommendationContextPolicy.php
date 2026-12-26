@@ -25,9 +25,6 @@ class RecommendationContextPolicy extends AuthorizationPolicy
     public ?Context $context;
     public int $reviewerRecommendationId;
 
-    /**
-     * Constructor
-     */
     public function __construct(
         PKPRequest $request,
         int $reviewerRecommendationId,

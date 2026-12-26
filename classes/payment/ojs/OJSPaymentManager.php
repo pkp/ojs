@@ -62,8 +62,6 @@ class OJSPaymentManager extends PaymentManager
     }
 
     /**
-     * Create a queued payment.
-     *
      * @param Request $request
      * @param int $type OJSPaymentManager::PAYMENT_TYPE_...
      * @param int $userId ID of user responsible for payment
@@ -199,8 +197,6 @@ class OJSPaymentManager extends PaymentManager
     }
 
     /**
-     * Get the payment plugin.
-     *
      * @return PaymethodPlugin
      */
     public function getPaymentPlugin()
@@ -217,8 +213,6 @@ class OJSPaymentManager extends PaymentManager
     }
 
     /**
-     * Fulfill a queued payment.
-     *
      * @param Request $request
      * @param QueuedPayment $queuedPayment
      * @param string $payMethodPluginName Name of payment plugin.

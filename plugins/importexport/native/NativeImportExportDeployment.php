@@ -29,8 +29,6 @@ class NativeImportExportDeployment extends \PKP\plugins\importexport\native\PKPN
     // Deployment items for subclasses to override
     //
     /**
-     * Get the submission node name
-     *
      * @return string
      */
     public function getSubmissionNodeName()
@@ -39,8 +37,6 @@ class NativeImportExportDeployment extends \PKP\plugins\importexport\native\PKPN
     }
 
     /**
-     * Get the submissions node name
-     *
      * @return string
      */
     public function getSubmissionsNodeName()
@@ -48,17 +44,12 @@ class NativeImportExportDeployment extends \PKP\plugins\importexport\native\PKPN
         return 'articles';
     }
 
-    /**
-     * Get the representation node name
-     */
     public function getRepresentationNodeName()
     {
         return 'article_galley';
     }
 
     /**
-     * Get the schema filename.
-     *
      * @return string
      */
     public function getSchemaFilename()

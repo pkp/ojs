@@ -28,8 +28,6 @@ use PKP\filter\FilterGroup;
 class IssueGalleyNativeXmlFilter extends \PKP\plugins\importexport\native\filter\NativeExportFilter
 {
     /**
-     * Constructor
-     *
      * @param FilterGroup $filterGroup
      */
     public function __construct($filterGroup)

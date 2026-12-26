@@ -33,9 +33,6 @@ use PKP\tombstone\DataObjectTombstoneDAO;
 
 class ArticleTombstoneManager
 {
-    /**
-     * Constructor
-     */
     public function __construct()
     {
     }

@@ -21,8 +21,6 @@ use PKP\form\Form;
 abstract class PubObjectsExportSettingsForm extends Form
 {
     /**
-     * Get form fields
-     *
      * @return array (field name => field type)
      */
     abstract public function getFormFields(): array;

@@ -39,8 +39,6 @@ class SubscriptionTypeForm extends Form
     public $journalId;
 
     /**
-     * Constructor
-     *
      * @param int $journalId Journal ID
      * @param int $typeId leave as default for new subscription type
      * @param null|mixed $typeId

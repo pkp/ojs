@@ -21,8 +21,6 @@ class AnnouncementFeedBlockPlugin extends BlockPlugin
     protected $_parentPlugin;
 
     /**
-     * Constructor
-     *
      * @param AnnouncementFeedPlugin $parentPlugin
      */
     public function __construct($parentPlugin)

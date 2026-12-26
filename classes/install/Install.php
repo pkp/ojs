@@ -27,8 +27,6 @@ use PKP\install\PKPInstall;
 class Install extends PKPInstall
 {
     /**
-     * Constructor.
-     *
      * @see install.form.InstallForm for the expected parameters
      *
      * @param array $params installer parameters

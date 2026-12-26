@@ -38,7 +38,6 @@ class IssueFileManager extends FileManager
     public $_issueId = null;
 
     /**
-     * Constructor.
      * Create a manager for handling issue files.
      *
      * @param int $issueId
@@ -75,8 +74,6 @@ class IssueFileManager extends FileManager
     }
 
     /**
-     * Get the issue ID.
-     *
      * @return int
      */
     public function getIssueId()
@@ -85,8 +82,6 @@ class IssueFileManager extends FileManager
     }
 
     /**
-     * Set the issue ID.
-     *
      * @param int $issueId
      */
     public function setIssueId($issueId)

@@ -45,9 +45,6 @@ class SubscriptionPolicyForm extends Form
     /** @var array keys are valid expiry reminder weeks */
     public $validNumWeeksAfterExpiry;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         $this->validNumMonthsBeforeExpiry = [0 => __('common.disabled')];

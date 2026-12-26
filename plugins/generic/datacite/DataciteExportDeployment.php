@@ -42,8 +42,6 @@ class DataciteExportDeployment
     }
 
     /**
-     * Constructor
-     *
      * @param \PKP\context\Context $context
      * @param \APP\plugins\DOIPubIdExportPlugin $plugin
      */
@@ -57,8 +55,6 @@ class DataciteExportDeployment
     // Deployment items for subclasses to override
     //
     /**
-     * Get the root element name
-     *
      * @return string
      */
     public function getRootElementName()
@@ -107,8 +103,6 @@ class DataciteExportDeployment
     }
 
     /**
-     * Get the schema filename.
-     *
      * @return string
      */
     public function getSchemaFilename()

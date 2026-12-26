@@ -26,8 +26,6 @@ class ReviewerRecommendationForm extends FormComponent
     public $method = 'POST';
 
     /**
-     * Constructor
-     *
      * @param string $action URL to submit the form to
      * @param array $locales Supported locales
      */

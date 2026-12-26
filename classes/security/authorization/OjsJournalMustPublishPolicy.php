@@ -26,8 +26,6 @@ class OjsJournalMustPublishPolicy extends AuthorizationPolicy
     public $_context;
 
     /**
-     * Constructor
-     *
      * @param Request $request
      */
     public function __construct($request)
