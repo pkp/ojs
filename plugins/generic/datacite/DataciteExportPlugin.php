@@ -272,6 +272,11 @@ class DataciteExportPlugin extends DOIPubIdExportPlugin
         if (empty($doi)) {
             throw new Exception('DataCite export: no DOI assigned to the object being deposited.');
         }
+        // A galley with neither a file nor a remote URL has no content to register
+        if ($object instanceof Galley && !$object->getData('submissionFileId') && !$object->getData('urlRemote')) {
+            $this->updateDepositStatus($object, Doi::STATUS_ERROR, __('plugins.generic.datacite.deposit.galleyWithoutFile', ['param' => $doi]));
+            return [['plugins.generic.datacite.deposit.galleyWithoutFile', $doi]];
+        }
         $testDOIPrefix = null;
         if ($this->isTestMode($context)) {
             $testDOIPrefix = $this->getSetting($context->getId(), 'testDOIPrefix');

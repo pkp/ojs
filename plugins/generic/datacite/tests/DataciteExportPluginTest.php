@@ -26,6 +26,7 @@ use Mockery;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PKP\core\Registry;
 use PKP\doi\Doi;
+use PKP\galley\Galley;
 use PKP\tests\PKPTestCase;
 
 #[CoversClass(DataciteExportPlugin::class)]
@@ -158,5 +159,56 @@ class DataciteExportPluginTest extends PKPTestCase
         $plugin->shouldReceive('updateDepositStatus')->once()->with($issue, Doi::STATUS_REGISTERED);
 
         $this->assertTrue($plugin->depositXML($issue, $context, $this->filename));
+    }
+
+    /**
+     * A galley with neither a file nor a remote URL is recorded as an error and not sent to DataCite
+     */
+    public function testGalleyWithoutFileIsNotDeposited(): void
+    {
+        $client = Mockery::mock(Client::class)->makePartial();
+        $client->shouldNotReceive('request');
+        Registry::set(PKPTestCase::MOCKED_GUZZLE_CLIENT_NAME, $client);
+
+        $galley = Mockery::mock(Galley::class)->makePartial();
+        $galley->shouldReceive('getDoi')->andReturn('10.1234/galley.1');
+
+        $plugin = Mockery::mock(DataciteExportPlugin::class)->makePartial();
+        $plugin->shouldReceive('updateDepositStatus')
+            ->once()
+            ->with($galley, Doi::STATUS_ERROR, Mockery::type('string'));
+
+        $result = $plugin->depositXML($galley, $this->getContext(), $this->filename);
+
+        $this->assertSame([['plugins.generic.datacite.deposit.galleyWithoutFile', '10.1234/galley.1']], $result);
+    }
+
+    /**
+     * A remote galley has no file, but is still deposited
+     */
+    public function testRemoteGalleyIsDeposited(): void
+    {
+        $client = Mockery::mock(Client::class)->makePartial();
+        $client->shouldReceive('request')->twice()->andReturn(new Response(201));
+        Registry::set(PKPTestCase::MOCKED_GUZZLE_CLIENT_NAME, $client);
+
+        $galley = Mockery::mock(Galley::class)->makePartial();
+        $galley->setData('urlRemote', 'https://example.org/article.pdf');
+        $galley->shouldReceive('getDoi')->andReturn('10.1234/galley.1');
+
+        $plugin = Mockery::mock(DataciteExportPlugin::class)->makePartial();
+        $plugin->shouldReceive('getSetting')->andReturn('');
+        $plugin->shouldReceive('isTestMode')->andReturn(false);
+        $plugin->shouldReceive('_getObjectUrl')->andReturn('https://example.org/article/view/1/1');
+        $plugin->shouldReceive('updateDepositStatus')->once()->with($galley, Doi::STATUS_REGISTERED);
+
+        $this->assertTrue($plugin->depositXML($galley, $this->getContext(), $this->filename));
+    }
+
+    protected function getContext(): Journal
+    {
+        $context = Mockery::mock(Journal::class);
+        $context->shouldReceive('getId')->andReturn(1);
+        return $context;
     }
 }
