@@ -167,9 +167,7 @@ class DefaultThemePlugin extends \PKP\plugins\ThemePlugin
 
         // Update colour based on theme option
         if (($baseColour = $this->getOption('baseColour')) !== '#1E6292') {
-            if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $baseColour)) {
-                $baseColour = '#1E6292';
-            } // pkp/pkp-lib#11974
+            if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $baseColour)) $baseColour = '#1E6292'; // pkp/pkp-lib#11974
             $additionalLessVariables[] = '@bg-base:' . $baseColour . ';';
             if (!$this->isColourDark($baseColour)) {
                 $additionalLessVariables[] = '@text-bg-base:rgba(0,0,0,0.84);';
@@ -246,12 +244,9 @@ class DefaultThemePlugin extends \PKP\plugins\ThemePlugin
     }
 
     /** @see ThemePlugin::saveOption */
-    public function saveOption($name, $value, $contextId = null)
-    {
+    public function saveOption($name, $value, $contextId = null) {
         // Validate the base colour setting value.
-        if ($name == 'baseColour' && !preg_match('/^#[0-9a-fA-F]{1,6}$/', $value)) {
-            $value = null;
-        } // pkp/pkp-lib#11974
+        if ($name == 'baseColour' && !preg_match('/^#[0-9a-fA-F]{1,6}$/', $value)) $value = null; // pkp/pkp-lib#11974
 
         parent::saveOption($name, $value, $contextId);
     }
