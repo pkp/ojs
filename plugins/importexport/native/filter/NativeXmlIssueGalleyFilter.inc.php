@@ -116,14 +116,14 @@ class NativeXmlIssueGalleyFilter extends NativeImportFilter {
 						break;
 				}
 
-				if (!$issueGalley->getFileId()) {
-					$deployment->addWarning(ASSOC_TYPE_ISSUE_GALLEY, 0, __('plugins.importexport.common.error.import.issueGalleyFileMissing'));
-					return null;
-				}
-
 				$issueFileId = $issueFileDao->insertObject($issueFile);
 				$issueGalley->setFileId($issueFileId);
 				break;
+		}
+
+		if (!$issueGalley->getFileId()) {
+			$deployment->addWarning(ASSOC_TYPE_ISSUE_GALLEY, 0, __('plugins.importexport.common.error.import.issueGalleyFileMissing'));
+			return null;
 		}
 
 		$issueGalleyDao->insertObject($issueGalley);
