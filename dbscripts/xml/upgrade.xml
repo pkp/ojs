@@ -212,6 +212,10 @@
 		<migration class="lib.pkp.classes.migration.upgrade.I10249_FixProfileImageDataLoss" />
 	</upgrade>
 
+	<upgrade minversion="3.0.0.0" maxversion="3.3.0.25">
+		<migration class="classes.migration.upgrade.I11107_UpdateNativeImportFilters" />
+	</upgrade>
+
 	<!-- update plugin configuration - should be done as the final upgrade task -->
 	<code function="addPluginVersions" />
 </install>
