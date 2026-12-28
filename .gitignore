@@ -23,4 +23,5 @@ cypress/logs/
 cypress/screenshots/
 .phpunit.result.cache
 /plugins/themes/default/js/lib/swiper/
+/plugins/themes/default/js/lib/skipto/
 registry/uiLocaleKeysBackend.json
