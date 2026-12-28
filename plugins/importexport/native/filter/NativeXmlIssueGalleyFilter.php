@@ -105,6 +105,7 @@ class NativeXmlIssueGalleyFilter extends \PKP\plugins\importexport\native\filter
                         $issueFileDao = DAORegistry::getDAO('IssueFileDAO'); /** @var IssueFileDAO $issueFileDao */
                         $issueFile = $issueFileDao->newDataObject();
                         $issueFile->setIssueId($issue->getId());
+                        $issueFileManager = new IssueFileManager($issue->getId());
 
                         for ($o = $n->firstChild; $o !== null; $o = $o->nextSibling) {
                             if ($o instanceof DOMElement) {
@@ -113,7 +114,7 @@ class NativeXmlIssueGalleyFilter extends \PKP\plugins\importexport\native\filter
                                         $issueFile->setServerFileName(trim(
                                             preg_replace(
                                                 "/[^a-z0-9\.\-]+/",
-                                                "",
+                                                '',
                                                 str_replace(
                                                     [' ', '_', ':'],
                                                     '-',
@@ -128,14 +129,13 @@ class NativeXmlIssueGalleyFilter extends \PKP\plugins\importexport\native\filter
                                         break;
                                     case 'content_type': $issueFile->setContentType((int)$o->textContent);
                                         break;
-                                    case 'original_file_name': $issueFile->setOriginalFileName($o->textContent);
+                                    case 'original_file_name': $issueFile->setOriginalFileName($issueFileManager->truncateFileName($o->textContent, 127));
                                         break;
                                     case 'date_uploaded': $issueFile->setDateUploaded($o->textContent);
                                         break;
                                     case 'date_modified': $issueFile->setDateModified($o->textContent);
                                         break;
                                     case 'embed':
-                                        $issueFileManager = new IssueFileManager($issue->getId());
                                         $filePath = $issueFileManager->getFilesDir() . $issueFileManager->contentTypeToPath($issueFile->getContentType()) . '/' . $issueFile->getServerFileName();
                                         $issueFileManager->writeFile($filePath, base64_decode($o->textContent));
                                         break;
