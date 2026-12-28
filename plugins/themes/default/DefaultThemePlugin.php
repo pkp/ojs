@@ -167,7 +167,9 @@ class DefaultThemePlugin extends \PKP\plugins\ThemePlugin
 
         // Update colour based on theme option
         if (($baseColour = $this->getOption('baseColour')) !== '#1E6292') {
-            if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $baseColour)) $baseColour = '#1E6292'; // pkp/pkp-lib#11974
+            if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $baseColour)) {
+                $baseColour = '#1E6292';
+            } // pkp/pkp-lib#11974
             $additionalLessVariables[] = '@bg-base:' . $baseColour . ';';
             if (!$this->isColourDark($baseColour)) {
                 $additionalLessVariables[] = '@text-bg-base:rgba(0,0,0,0.84);';
@@ -223,8 +225,7 @@ class DefaultThemePlugin extends \PKP\plugins\ThemePlugin
         $this->addScript('swiper-i18n', $this->getSwiperI18n(), ['inline' => true]);
 
         // Load SkipTo.js to navigate the page landmarks and headings
-        $this->addScript('skipto', 'js/lib/skipto/skipto' . $min . '.js');
-        $this->addScript('skipto-config', $this->getSkipToConfig(), ['inline' => true]);
+        $this->addSkipTo($this->getSkipToConfig());
 
         // Load custom JavaScript for this theme
         $this->addScript('default', 'js/main.js');
@@ -245,9 +246,12 @@ class DefaultThemePlugin extends \PKP\plugins\ThemePlugin
     }
 
     /** @see ThemePlugin::saveOption */
-    public function saveOption($name, $value, $contextId = null) {
+    public function saveOption($name, $value, $contextId = null)
+    {
         // Validate the base colour setting value.
-        if ($name == 'baseColour' && !preg_match('/^#[0-9a-fA-F]{1,6}$/', $value)) $value = null; // pkp/pkp-lib#11974
+        if ($name == 'baseColour' && !preg_match('/^#[0-9a-fA-F]{1,6}$/', $value)) {
+            $value = null;
+        } // pkp/pkp-lib#11974
 
         parent::saveOption($name, $value, $contextId);
     }
@@ -295,9 +299,9 @@ class DefaultThemePlugin extends \PKP\plugins\ThemePlugin
     }
 
     /**
-     * Get the SkipTo.js configuration, using the theme's base colour
+     * Get the SkipTo.js colours, using the theme's base colour
      */
-    public function getSkipToConfig(): string
+    public function getSkipToConfig(): array
     {
         $baseColour = $this->getOption('baseColour');
         if (!preg_match('/^#[0-9a-fA-F]{6}$/', $baseColour)) {
@@ -305,12 +309,7 @@ class DefaultThemePlugin extends \PKP\plugins\ThemePlugin
         }
         $contrastColour = $this->isColourDark($baseColour) ? '#ffffff' : 'rgba(0,0,0,0.84)';
 
-        return 'var SkipToConfig = ' . json_encode([
-            // Shown only when focused, like the skip links it replaces
-            'displayOption' => 'popup',
-            'landmarks' => 'main search navigation complementary contentinfo',
-            'headings' => 'h1 h2',
-            'highlightTarget' => 'smooth',
+        return [
             'buttonTextColor' => $contrastColour,
             'buttonBackgroundColor' => $baseColour,
             'focusBorderColor' => $baseColour,
@@ -318,6 +317,6 @@ class DefaultThemePlugin extends \PKP\plugins\ThemePlugin
             'menuBackgroundColor' => '#ffffff',
             'menuitemFocusTextColor' => $contrastColour,
             'menuitemFocusBackgroundColor' => $baseColour,
-        ]);
+        ];
     }
 }
