@@ -47,13 +47,13 @@ msgid "editor.notifyUsers"
 msgstr "کاروونکو ته خبر ورکړئ"
 
 msgid "editor.notifyUsers.allReaders"
-msgstr "ټول لوستونکي ({count$} کاروونکي)"
+msgstr "ټول لوستونکي ({$count} کاروونکي)"
 
 msgid "editor.notifyUsers.allAuthors"
-msgstr "ټول خپاره شوي لیکوالان ({count$} کاروونکي)"
+msgstr "ټول خپاره شوي لیکوالان ({$count} کاروونکي)"
 
 msgid "editor.notifyUsers.allIndividualSubscribers"
-msgstr "ټول انفرادي ګډونوال ({count$} کاروونکي)"
+msgstr "ټول انفرادي ګډونوال ({$count} کاروونکي)"
 
 msgid "editor.notifyUsers.inProgress"
 msgstr "کاروونکو ته خبر ورکول روان دي..."
@@ -64,7 +64,7 @@ msgstr "کاروونکو ته خبر ورکړل شو"
 msgid "editor.notifyUsers.interestedUsers"
 msgstr ""
 "دا پیغام هغو کاروونکو ته واستوئ چې ویلي یې دي غواړي په دې اړه تازه معلومات "
-"ترلاسه کړي ({count$} کاروونکي)"
+"ترلاسه کړي ({$count} کاروونکي)"
 
 msgid "editor.notifyUsers.includeToc"
 msgstr "د دې موضوع/ګڼې د مطالبو لیکلړ شامل کړئ:"
@@ -76,7 +76,7 @@ msgid "editor.issues.createIssue"
 msgstr "ګڼه/موضوع جوړه کړئ"
 
 msgid "editor.issues.editIssue"
-msgstr "د ګڼې مدیریت : {issueIdentification$}"
+msgstr "د ګڼې مدیریت : {$issueIdentification}"
 
 msgid "editor.issues.currentIssue"
 msgstr "اوسنۍ ګڼه"
@@ -360,7 +360,7 @@ msgstr "ټول اېډېټر (اوډونکي)"
 
 msgid "editor.publicIdentificationExists"
 msgstr ""
-"عامه پېژندونکی '{publicIdentifier$}' لا دمخه د بل څیز (موضو/ګڼه، مقالې، فایل)"
+"عامه پېژندونکی '{$publicIdentifier}' لا دمخه د بل څیز (موضو/ګڼه، مقالې، فایل)"
 " لپاره کارول شوی دی. مهرباني وکړئ د خپل ژورنال لپاره ځانګړي پېژندونکي وټاکئ."
 
 msgid "editor.submissionReview.emailWillArchive"
@@ -369,7 +369,7 @@ msgstr ""
 "ته واستول شي یا د برېښنالیک مه لېږئ تڼۍ کېکاږل شي."
 
 msgid "editor.notifyUsers.allInstitutionalSubscribers"
-msgstr "ټول اداري ګډونوال ({count$} کاروونکي)"
+msgstr "ټول اداري ګډونوال ({$count} کاروونکي)"
 
 msgid "editor.issues.datePublished.invalid"
 msgstr ""
@@ -419,7 +419,7 @@ msgstr ""
 
 msgid "editor.publicIdentificationExistsForTheSameType"
 msgstr ""
-"عامه پېژندونکی '{publicIdentifier$}' لا دمخه د ورته ډول یو بل شی لپاره موجود "
+"عامه پېژندونکی '{$publicIdentifier}' لا دمخه د ورته ډول یو بل شی لپاره موجود "
 "دي. مهرباني وکړئ د ورته ډول شیانو لپاره ځانګړي پېژندونکي وټاکئ."
 
 msgid "editor.submissionReview.cannotSendToCopyediting"
@@ -429,7 +429,7 @@ msgstr ""
 
 msgid "editor.notifyUsers.allUsers"
 msgstr ""
-"دا پیغام ټولو هغو کاروونکو ته واستوئ چې له دغه ژورنال سره تړلي دي ({count$} "
+"دا پیغام ټولو هغو کاروونکو ته واستوئ چې له دغه ژورنال سره تړلي دي ({$count} "
 "کاروونکي)"
 
 msgid "editor.issues.yearRequired"

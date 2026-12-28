@@ -34,9 +34,6 @@ msgstr "Importēt rezultātus"
 msgid "plugins.importexport.native.importComplete"
 msgstr "Imports ir pabeigts veiksmīgi. Tika importēti šādi elementi:"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Nezināma sadaļa {$param}"
-
 msgid "plugins.importexport.common.error.invalidFileExtension"
 msgstr "Ir norādīts vāka attēls ar nederīgu faila paplašinājumu."
 

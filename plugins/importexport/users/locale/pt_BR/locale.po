@@ -78,11 +78,11 @@ msgstr "Aviso"
 msgid "plugins.importexport.users.import.encryptionMismatch"
 msgstr ""
 "Não é possível criptografados com {$importHash}; o sisema está configurado "
-"para utilizar {$ompHash}. Caso continue, será necessário recriar todas as "
+"para utilizar {$ojsHash}. Caso continue, será necessário recriar todas as "
 "senhas de usuários importados."
 
 msgid "plugins.importexport.users.unknownPress"
-msgstr "Caminho de periódico inválido: \"{$pressPath}\"."
+msgstr "Caminho de periódico inválido: \"{$journalPath}\"."
 
 msgid "plugins.importexport.users.export.exportUsers"
 msgstr "Exportar Cadastros"

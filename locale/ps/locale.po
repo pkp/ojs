@@ -170,7 +170,7 @@ msgid "submission.editorDecision"
 msgstr "د مدیر پریکړه"
 
 msgid "submission.round"
-msgstr "ګرد {$ ګرد}"
+msgstr "ګرد {$round}"
 
 msgid "submission.editorReview"
 msgstr "د مدیر بیاکتنه"

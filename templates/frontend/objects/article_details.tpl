@@ -341,7 +341,7 @@
 			{/if}
 
 			{* JATS XML Link *}
-			{if isset($jatsDownloadUrl)}
+			{if $jatsDownloadUrl}
 				<div class="item jats">
 					<span class="value jats_link">
 						<a class="obj_galley_link xml" href="{$jatsDownloadUrl|escape}">
@@ -510,7 +510,7 @@
 			{if $enablePublicComments}
 			    <div class="item comments">
 				    <section class="sub_item" data-vue-root>
-                        <h2 class="label"> {translate key="userComment.comments"} </h2>
+                        <h2 class="label"> {translate key="manager.userComment.comments"} </h2>
                         <pkp-scroll-to-comments></pkp-scroll-to-comments>
 				    </section>
 			    </div>
@@ -550,13 +550,13 @@
 					{if $publication->getData('licenseUrl')}
 						{if $ccLicenseBadge}
 							{if $publication->getLocalizedData('copyrightHolder')}
-								<p>{translate key="submission.copyrightStatement" copyrightHolder=$publication->getLocalizedData('copyrightHolder') copyrightYear=$publication->getData('copyrightYear')}</p>
+								<p>{translate|escape key="submission.copyrightStatement" copyrightHolder=$publication->getLocalizedData('copyrightHolder') copyrightYear=$publication->getData('copyrightYear')}</p>
 							{/if}
 							{$ccLicenseBadge}
 						{else}
 							<a href="{$publication->getData('licenseUrl')|escape}" class="copyright">
 								{if $publication->getLocalizedData('copyrightHolder')}
-									{translate key="submission.copyrightStatement" copyrightHolder=$publication->getLocalizedData('copyrightHolder') copyrightYear=$publication->getData('copyrightYear')}
+									{translate|escape key="submission.copyrightStatement" copyrightHolder=$publication->getLocalizedData('copyrightHolder') copyrightYear=$publication->getData('copyrightYear')}
 								{else}
 									{translate key="submission.license"}
 								{/if}

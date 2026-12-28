@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-05-04 06:23+0000\n"
+"PO-Revision-Date: 2026-11-11 22:00+0000\n"
 "Last-Translator: Primož Svetek <primoz.svetek@gmail.com>\n"
 "Language-Team: Slovenian <http://translate.pkp.sfu.ca/projects/ojs/"
 "invitation/sl/>\n"
@@ -27,6 +27,7 @@ msgstr "Preglejte podrobnosti, da začnete s svojo novo vloge v OJS"
 msgid "acceptInvitation.modal.title"
 msgstr "V OJS ste dobili novo vlogo"
 
+#, fuzzy
 msgid "acceptInvitation.verifyOrcid.stepDescription"
 msgstr ""
 "Lahko se odločite, da potrdite svoj ORCID iD ali to preskočite. Če se "
@@ -37,12 +38,12 @@ msgid "invitation.role.masthead"
 msgstr "Kolofon revije"
 
 msgid "invitation.wizard.pageTitleDescription"
-msgstr ""
-"Uporabnika vabite, da prevzame vlogo v OJS in se pojavi v kolofonu revije"
+msgstr "Uporabnika vabite, da prevzame vlogo v OJS"
 
 msgid "userInvitation.enterDetails.stepDescription"
 msgstr "Lahko jih povabite, da prevzamejo vlogo v OJS"
 
+#, fuzzy
 msgid "userInvitation.modal.message"
 msgstr ""
 "{$email} je bil povabljen za novo vlogo v OJS. Odločitev uporabnika lahko "
@@ -58,6 +59,7 @@ msgstr "Ta uporabnik že obstaja pri reviji"
 msgid "userInvitation.search.userNotFound"
 msgstr "Ta uporabnik še nima vloge pri reviji"
 
+#, fuzzy
 msgid "userInvitation.searchUser.stepDescription"
 msgstr ""
 "Poiščite uporabnika po njegovem e-poštnem naslovu, uporabniškem imenu ali "

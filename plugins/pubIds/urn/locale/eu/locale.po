@@ -1,7 +1,7 @@
 # Informatikaria <informatikaria@ueu.eus>, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-05-27 13:35+0000\n"
+"PO-Revision-Date: 2026-11-14 10:06+0000\n"
 "Last-Translator: Informatikaria <informatikaria@ueu.eus>\n"
 "Language-Team: Basque <http://translate.pkp.sfu.ca/projects/ojs/pubIds-urn/"
 "eu/>\n"
@@ -20,3 +20,6 @@ msgid "plugins.pubIds.urn.description"
 msgstr ""
 "Plugin honek OJSko ale, artikulu eta galeradei Uniform Resource Name (URN) "
 "identifikatzaileak esleitzea ahalbidetzen du."
+
+msgid "plugins.pubIds.urn.manager.settings.urnObjectsRequired"
+msgstr "Mesedez, hautatu zein objekturi esleitu behar zaizkion URNak."

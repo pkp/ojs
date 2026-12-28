@@ -123,8 +123,5 @@ msgstr ""
 "{$scriptName} {$pluginName} import [xmlFileName] [journal_path]\n"
 "issue_id [issueId] section_abbrev [abbrev]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Nežinomas skyrius {$param}"
-
 msgid "plugins.importexport.common.error.invalidFileExtension"
 msgstr "Nurodytas viršelio paveikslėlis su netinkamu failo plėtiniu."

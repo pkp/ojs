@@ -3,8 +3,8 @@
 /**
  * @file plugins/importexport/pubmed/PubMedExportPlugin.php
  *
- * Copyright (c) 2014-2025 Simon Fraser University
- * Copyright (c) 2003-2025 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class PubMedExportPlugin
@@ -21,12 +21,14 @@ use APP\journal\JournalDAO;
 use APP\notification\NotificationManager;
 use APP\plugins\importexport\pubmed\filter\ArticlePubMedXmlFilter;
 use APP\template\TemplateManager;
+use DOMDocument;
 use Exception;
 use PKP\context\Context;
 use PKP\core\JSONMessage;
 use PKP\core\PKPApplication;
 use PKP\db\DAORegistry;
 use PKP\file\FileManager;
+use PKP\filter\Filter;
 use PKP\filter\FilterDAO;
 use PKP\plugins\ImportExportPlugin;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -189,7 +191,7 @@ class PubMedExportPlugin extends ImportExportPlugin
             }
         }
         libxml_use_internal_errors(true);
-        $submissionXml = $exportFilter->execute($submissions, true);
+        $submissionXml = $this->executeExportFilter($exportFilter, $submissions);
         $xml = $submissionXml->saveXml();
         $errors = array_filter(libxml_get_errors(), function ($a) {
             return $a->level == LIBXML_ERR_ERROR || $a->level == LIBXML_ERR_FATAL;
@@ -225,7 +227,7 @@ class PubMedExportPlugin extends ImportExportPlugin
         }
 
         libxml_use_internal_errors(true);
-        $submissionXml = $exportFilter->execute($input, true);
+        $submissionXml = $this->executeExportFilter($exportFilter, $input);
         $xml = $submissionXml->saveXml();
         $errors = array_filter(libxml_get_errors(), function ($a) {
             return $a->level == LIBXML_ERR_ERROR || $a->level == LIBXML_ERR_FATAL;
@@ -234,6 +236,36 @@ class PubMedExportPlugin extends ImportExportPlugin
             $this->displayXMLValidationErrors($errors, $xml);
         }
         return $xml;
+    }
+
+    /**
+     * Run the export filter, loading the PubMed DTD from the copy bundled with the plugin instead of from NCBI.
+     */
+    public function executeExportFilter(Filter $exportFilter, array $input): DOMDocument
+    {
+        $previousLoader = libxml_get_external_entity_loader();
+        libxml_set_external_entity_loader(function (?string $publicId, string $systemId, ?array $context) use ($previousLoader) {
+            return self::getBundledDtdPath($systemId)
+                ?? ($previousLoader ? $previousLoader($publicId, $systemId, $context) : $systemId);
+        });
+        try {
+            return $exportFilter->execute($input, true);
+        } finally {
+            libxml_set_external_entity_loader($previousLoader);
+        }
+    }
+
+    /**
+     * Get the bundled copy of a file from the PubMed DTD set, or null if the URL is not one of them.
+     */
+    public static function getBundledDtdPath(string $systemId): ?string
+    {
+        if (!str_starts_with($systemId, ArticlePubMedXmlFilter::DTD_URL)) {
+            return null;
+        }
+        $dtdDir = __DIR__ . DIRECTORY_SEPARATOR . 'dtd' . DIRECTORY_SEPARATOR;
+        $path = realpath($dtdDir . substr($systemId, strlen(ArticlePubMedXmlFilter::DTD_URL)));
+        return $path && str_starts_with($path, $dtdDir) && is_file($path) ? $path : null;
     }
 
     /**

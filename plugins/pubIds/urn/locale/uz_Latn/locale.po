@@ -179,7 +179,7 @@ msgstr ""
 "katakchani belgilang va shaklni saqlang."
 
 msgid "plugins.pubIds.urn.editor.assigned"
-msgstr "URN bu {$ pubObjectType} ga tayinlangan."
+msgstr "URN bu {$pubObjectType} ga tayinlangan."
 
 msgid "plugins.pubIds.urn.editor.urnSuffixCustomIdentifierNotUnique"
 msgstr ""
@@ -208,22 +208,22 @@ msgid "plugins.pubIds.urn.editor.addCheckNo"
 msgstr "Tekshirish raqamini qo'shing"
 
 msgid "plugins.pubIds.urn.editor.assignURN"
-msgstr "{$ PubIb} URN -ni bu {$ pubObjectType} ga belgilang"
+msgstr "{$pubId} URN -ni bu {$pubObjectType} ga belgilang"
 
 msgid "plugins.pubIds.urn.editor.assignURN.emptySuffix"
 msgstr "URN tayinlanmaydi, chunki maxsus qo'shimchasi yo'q."
 
 msgid "plugins.pubIds.urn.editor.assignURN.pattern"
-msgstr "URN {$ pubId} tayinlanmaydi, chunki unda hal qilinmagan naqsh mavjud."
+msgstr "URN {$pubId} tayinlanmaydi, chunki unda hal qilinmagan naqsh mavjud."
 
 msgid "plugins.pubIds.urn.editor.assignURN.assigned"
-msgstr "URN {$ pubId} tayinlandi."
+msgstr "URN {$pubId} tayinlandi."
 
 msgid "plugins.pubIds.urn.form.checkNoRequired"
 msgstr "Chek raqami yo'q."
 
 msgid "plugins.pubIds.urn.editor.urn.description"
-msgstr "URN {$ prefiks} bilan boshlanishi kerak."
+msgstr "URN {$prefix} bilan boshlanishi kerak."
 
 msgid "plugins.pubIds.urn.editor.urn.assignUrn"
 msgstr "Belgilang"
@@ -238,16 +238,16 @@ msgstr ""
 "o'rnatishingiz yoki sahifa raqamlarini kiritishingiz kerak bo'lishi mumkin."
 
 msgid "plugins.pubIds.urn.editor.missingPrefix"
-msgstr "URN {$ urnPrefix} bilan boshlanishi kerak."
+msgstr "URN {$urnPrefix} bilan boshlanishi kerak."
 
 msgid "plugins.pubIds.urn.editor.preview.publication"
-msgstr "Bu nashrning URN qiymati {$ urn} bo'ladi."
+msgstr "Bu nashrning URN qiymati {$urn} bo'ladi."
 
 msgid "plugins.pubIds.urn.editor.preview.publication.none"
 msgstr "URN bu nashrga tayinlanmagan."
 
 msgid "plugins.pubIds.urn.editor.preview.galleys"
-msgstr "Oshxona: {$ galleyLabel}"
+msgstr "Oshxona: {$galleyLabel}"
 
 msgid "plugins.pubIds.urn.editor.preview.objects"
 msgstr "Element"

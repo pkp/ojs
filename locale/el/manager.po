@@ -609,7 +609,7 @@ msgstr "Οδηγίες προς τους Συγγραφείς για την ευ
 msgid "manager.setup.forAuthorsToIndexTheirWorkDescription"
 msgstr ""
 "Για την ευρετηρίαση των μεταδεδομένων, το OJS υλοποιεί το διεθνές πρότυπο <a "
-"href=\"http://www.openarchives.org/\" target=\"_blank>Open Archives "
+"href=\"http://www.openarchives.org/\" target=\"_blank\">Open Archives "
 "Initiative</a>. Οι Συγγραφείς θα χρησιμοποιούν ένα αντίστοιχο πρότυπο για "
 "την καταχώριση των μεταδεδομένων της υποβολής. Ο Διαχειριστής του περιοδικού "
 "θα πρέπει να επιλέξει τις κατηγορίες μεταδεδομένων προς ευρετηρίαση και να "

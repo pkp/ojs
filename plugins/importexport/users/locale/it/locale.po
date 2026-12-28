@@ -77,11 +77,11 @@ msgstr "Attenzione"
 msgid "plugins.importexport.users.import.encryptionMismatch"
 msgstr ""
 "Non si possono usare password criptate con {$importHash}; OMP è configurato "
-"per usare {$ompHash}. Se continui, dovrai resettare le password degli utenti "
+"per usare {$ojsHash}. Se continui, dovrai resettare le password degli utenti "
 "importati."
 
 msgid "plugins.importexport.users.unknownPress"
-msgstr "È stata specificata una path del press sconosciuta \"{$pressPath}\"."
+msgstr "È stata specificata una path del press sconosciuta \"{$journalPath}\"."
 
 msgid "plugins.importexport.users.export.exportUsers"
 msgstr "Esporta Utenti"

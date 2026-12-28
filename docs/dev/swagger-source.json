@@ -1391,7 +1391,7 @@
 		"VersionStage": {
 			"type": "string",
 			"enum": ["AO", "PMUR", "VoR"],
-			"description": "Enum for version stages: AO (Author Original), PMUR (Published Manuscript Under Review), VoR (Version of Record)"
+			"description": "Enum for version stages: AO (Author's Original), PMUR (Published Manuscript Under Review), VoR (Version of Record)"
 		},
 		"PublicationVersionInfo": {
 			"type": "object",
@@ -1469,6 +1469,11 @@
 					"type": "string",
 					"nullable": true,
 					"description": "The user's ORCID identifier."
+				},
+				"userOrcid": {
+					"type": "string",
+					"nullable": true,
+					"description": "The User's full ORCID URL."
 				},
 				"isUserOrcidAuthenticated": {
 					"type": "boolean",
@@ -1550,6 +1555,11 @@
 					"type": "string",
 					"nullable": true,
 					"description": "The user's ORCID identifier."
+				},
+				"userOrcid": {
+					"type": "string",
+					"nullable": true,
+					"description": "The User's full ORCID URL."
 				},
 				"note": {
 					"type": "string",
@@ -2480,6 +2490,54 @@
 				}
 			}
 		},
+		"/submissions/{submissionId}/files/{submissionFileId}/download": {
+			"get": {
+				"tags": [
+					"Submissions / Files"
+				],
+				"summary": "Download a submission file.",
+				"description": "Download the current revision of a submission file. You must pass the correct `stageId` when requesting a file.",
+				"produces": [
+					"application/octet-stream"
+				],
+				"parameters": [
+					{
+						"name": "submissionId",
+						"in": "path",
+						"description": "Submission ID",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "submissionFileId",
+						"in": "path",
+						"description": "Submission File ID",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "stageId",
+						"in": "query",
+						"description": "The workflow stage ID of the requested file. For example, `WORKFLOW_STAGE_ID_PRODUCTION`.",
+						"required": true,
+						"type": "integer"
+					}
+				],
+				"responses": {
+					"200": {
+						"x-summary": "Success",
+						"description": "The file contents."
+					},
+					"403": {
+						"x-summary": "Request Unauthorized",
+						"description": "You are not allowed to access the requested file.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					}
+				}
+			}
+		},
 		"/submissions/{submissionId}/files/{submissionFileId}/copy": {
 			"put": {
 				"tags": [
@@ -2900,7 +2958,7 @@
 							"versionStage": {
 								"type": "string",
 								"enum": ["AO", "PMUR", "VoR"],
-								"description": "Enum representing the version stage: AO (Author Original), PMUR (Published Manuscript Under Review), VoR (Version of Record)."
+								"description": "Enum representing the version stage: AO (Author's Original), PMUR (Published Manuscript Under Review), VoR (Version of Record)."
 							},
 							"versionIsMinor": {
 								"type": "boolean",
@@ -2938,7 +2996,7 @@
 			"put": {
 				"tags": ["Submissions / Publications"],
 				"summary": "Change publication version",
-				"description": "Change the version number of an existing publication. This endpoint is typically used to promote a publication to a new major or minor version. You can optionally pass a `versionStage` to indicate what version type this is (e.g., Author Original or Version of Record), and whether this is a minor update using `versionIsMinor`.",
+				"description": "Change the version number of an existing publication. This endpoint is typically used to promote a publication to a new major or minor version. You can optionally pass a `versionStage` to indicate what version type this is (e.g., Author's Original or Version of Record), and whether this is a minor update using `versionIsMinor`.",
 				"parameters": [
 				{
 					"name": "submissionId",
@@ -2960,7 +3018,7 @@
 							"versionStage": {
 								"type": "string",
 								"enum": ["AO", "PMUR", "VoR"],
-								"description": "Enum representing the version stage: AO (Author Original), PMUR (Published Manuscript Under Review), VoR (Version of Record)"
+								"description": "Enum representing the version stage: AO (Author's Original), PMUR (Published Manuscript Under Review), VoR (Version of Record)"
 							},
 								"versionIsMinor": {
 								"type": "boolean",
@@ -2980,6 +3038,304 @@
 					},
 					"400": {
 						"description": "Invalid request data",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					}
+				}
+			}
+		},
+		"/submissions/{submissionId}/publications/{publicationId}/bodyText": {
+			"parameters": [
+				{
+					"name": "contentLocale",
+					"description": "Body-text locale; defaults to the publication locale. A supported submission locale or an existing translation may be selected.",
+					"in": "query",
+					"type": "string"
+				}
+			],
+			"get": {
+				"tags": [
+					"Submissions / Publications"
+				],
+				"summary": "Get localized body text.",
+				"parameters": [
+					{
+						"name": "submissionId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "publicationId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Body-text file metadata, contentLocales (locale codes mapped to labels), citationStyles (an ordered array of {id, label} objects with editor style IDs and localized titles for styles enabled by the journal's Citation Style Language plugin, or only IEEE when the plugin is disabled or unavailable), and bodyTextContent (a JSON string containing doc and optional citationStyle). If the saved citation style is no longer enabled for the journal, savedCitationStyleLabel provides its localized name when available. If the body-text file has no saved translation for the requested locale, doc is null."
+					},
+					"422": {
+						"description": "Invalid content locale."
+					}
+				}
+			},
+			"put": {
+				"tags": [
+					"Submissions / Publications"
+				],
+				"summary": "Save localized body text.",
+				"consumes": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"name": "contentLocale",
+						"description": "Locale of the body text to save.",
+						"in": "query",
+						"required": true,
+						"type": "string"
+					},
+					{
+						"name": "submissionId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "publicationId",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "body",
+						"in": "body",
+						"required": true,
+						"schema": {
+							"type": "object",
+							"required": [
+								"doc"
+							],
+							"properties": {
+								"doc": {
+									"type": "object",
+									"description": "SciFlow document for the selected locale.",
+									"required": [
+										"type"
+									],
+									"properties": {
+										"type": {
+											"type": "string",
+											"enum": [
+												"doc"
+											]
+										},
+										"content": {
+											"type": "array",
+											"items": {
+												"type": "object"
+											}
+										}
+									}
+								},
+								"citationStyle": {
+									"type": "string",
+									"description": "Enabled citation style ID shared across translations. Omit to keep the current style."
+								}
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Body-text file metadata, contentLocales (locale codes mapped to labels), citationStyles (an ordered array of {id, label} objects with editor style IDs and localized titles for styles enabled by the journal's Citation Style Language plugin, or only IEEE when the plugin is disabled or unavailable), and bodyTextContent (a JSON string containing the saved doc and optional citationStyle). If the saved citation style is no longer enabled for the journal, savedCitationStyleLabel provides its localized name when available."
+					},
+					"422": {
+						"description": "Invalid locale, document, or citation style."
+					}
+				}
+			},
+			"post": {
+				"tags": [
+					"Submissions / Publications"
+				],
+				"summary": "Create or revise an HTML galley from body text.",
+				"description": "Accepts the editor's body text exported as HTML and creates or revises the HTML galley file together with its metadata and references.",
+				"consumes": [
+					"text/html"
+				],
+				"parameters": [
+					{
+						"name": "submissionId",
+						"description": "Submission ID",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "publicationId",
+						"description": "Publication ID",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "body",
+						"description": "Exported HTML document. Whitespace-only content is rejected.",
+						"in": "body",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"example": "<!DOCTYPE html><html><body><p>Article body text.</p></body></html>"
+						}
+					}
+				],
+				"responses": {
+					"201": {
+						"x-summary": "Success",
+						"description": "Details of the created or revised HTML galley. This status is returned for both creation and revision.",
+						"schema": {
+							"$ref": "#/definitions/Galley"
+						}
+					},
+					"400": {
+						"x-summary": "Request Invalid",
+						"description": "The request body is empty or contains only whitespace.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					},
+					"403": {
+						"x-summary": "Request Unauthorized",
+						"description": "You do not have permission to create a galley for this submission or access this publication. Only managers, site administrators, sub editors and assistants with access to the production stage are allowed.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					},
+					"404": {
+						"x-summary": "Request Not Found",
+						"description": "The submission or publication could not be found.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					},
+					"415": {
+						"x-summary": "Unsupported Media Type",
+						"description": "The request Content-Type must be text/html.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					},
+					"422": {
+						"x-summary": "Export Rejected",
+						"description": "The existing galley references a missing or unrelated submission file, an image references a local submission file not attached to this body text, or an image URL uses an unsupported type.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					},
+					"500": {
+						"x-summary": "Export Failed",
+						"description": "An unexpected error prevented the HTML galley from being stored.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					}
+				}
+			}
+		},
+		"/submissions/{submissionId}/publications/{publicationId}/bodyText/pdf": {
+			"parameters": [
+				{
+					"name": "contentLocale",
+					"description": "Language of the generated PDF galley; defaults to the publication locale.",
+					"in": "query",
+					"type": "string"
+				}
+			],
+			"post": {
+				"tags": [
+					"Submissions / Publications"
+				],
+				"summary": "Create or revise a PDF galley from a PDF generated from the body text.",
+				"description": "Accepts the editor's body text exported as PDF and creates or revises the PDF galley file together with its metadata and references.",
+				"consumes": [
+					"application/pdf"
+				],
+				"parameters": [
+					{
+						"name": "submissionId",
+						"description": "Submission ID",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "publicationId",
+						"description": "Publication ID",
+						"in": "path",
+						"required": true,
+						"type": "integer"
+					},
+					{
+						"name": "body",
+						"description": "Raw PDF bytes beginning with the %PDF- header.",
+						"in": "body",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "binary"
+						}
+					}
+				],
+				"responses": {
+					"201": {
+						"x-summary": "Success",
+						"description": "Details of the created or revised PDF galley. This status is returned for both creation and revision.",
+						"schema": {
+							"$ref": "#/definitions/Galley"
+						}
+					},
+					"400": {
+						"x-summary": "Request Invalid",
+						"description": "The request body does not begin with the PDF header.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					},
+					"403": {
+						"x-summary": "Request Unauthorized",
+						"description": "You do not have permission to create a galley for this submission or access this publication. Only managers, site administrators, sub editors and assistants with access to the production stage are allowed.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					},
+					"404": {
+						"x-summary": "Request Not Found",
+						"description": "The submission or publication could not be found.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					},
+					"415": {
+						"x-summary": "Unsupported Media Type",
+						"description": "The request Content-Type must be application/pdf.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					},
+					"422": {
+						"x-summary": "Export Rejected",
+						"description": "The existing galley references a missing submission file or a file belonging to another submission.",
+						"schema": {
+							"$ref": "#/definitions/ErrorResponse"
+						}
+					},
+					"500": {
+						"x-summary": "Export Failed",
+						"description": "An unexpected error prevented the PDF galley from being stored.",
 						"schema": {
 							"$ref": "#/definitions/ErrorResponse"
 						}
@@ -6016,7 +6372,7 @@
 					},
 					"400": {
 						"x-summary": "Request Invalid",
-						"description": "The export could not be completed because of invalid request parameters or other required settings.\n\n|Error Code|Description|\n|---|---|\n|`api.dois.400.invalidPubObjectIncluded`|One or more invalid publication objects were included with the request.|\n|`api.dois.400.noRegistrationAgencyConfigured`|No DOI registration agency has been configured for this journal.|\n|`api.dois.400.xmlExportFailed`|An XML validation error occurred and the XML could not be exported.|",
+						"description": "The export could not be completed because of invalid request parameters or other required settings.\n\n|Error Code|Description|\n|---|---|\n|`api.dois.400.invalidPubObjectIncluded`|One or more invalid publication objects were included with the request.|\n|`api.dois.400.noRegistrationAgencyConfigured`|No DOI registration agency has been configured for this journal.|\n|`api.dois.400.xmlExportFailed`|An XML validation error occurred and the XML could not be exported. The `error` message lists the validation errors.|",
 						"schema": {
 							"$ref": "#/definitions/ErrorResponse"
 						}
@@ -6413,7 +6769,7 @@
 					},
 					"400": {
 						"x-summary": "Request Invalid",
-						"description": "The export could not be completed because of invalid request parameters or other required settings.\n\n|Error Code|Description|\n|---|---|\n|`api.dois.400.invalidPubObjectIncluded`|One or more invalid publication objects were included with the request.|\n|`api.dois.400.noRegistrationAgencyConfigured`|No DOI registration agency has been configured for this journal.|\n|`api.dois.400.xmlExportFailed`|An XML validation error occurred and the XML could not be exported.|",
+						"description": "The export could not be completed because of invalid request parameters or other required settings.\n\n|Error Code|Description|\n|---|---|\n|`api.dois.400.invalidPubObjectIncluded`|One or more invalid publication objects were included with the request.|\n|`api.dois.400.noRegistrationAgencyConfigured`|No DOI registration agency has been configured for this journal.|\n|`api.dois.400.xmlExportFailed`|An XML validation error occurred and the XML could not be exported. The `error` message lists the validation errors.|",
 						"schema": {
 							"$ref": "#/definitions/ErrorResponse"
 						}

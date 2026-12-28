@@ -77,9 +77,6 @@ msgstr ""
 "{$scriptName} {$pluginName} import [xmlBestandsNaam] [tijdschriftPad]\n"
 "\tissue_id [nummerId] section_abbrev [afkorting]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Onbekende sectie {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr ""
 "Er moet een gebruiker aangegeven worden door gebruik van de --user_name "

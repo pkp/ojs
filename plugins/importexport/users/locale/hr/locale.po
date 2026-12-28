@@ -81,11 +81,11 @@ msgstr "Upozorenje"
 msgid "plugins.importexport.users.import.encryptionMismatch"
 msgstr ""
 "Nije moguće koristiti lozinke pohranjene hash funkcijom {$importHash}; OMP "
-"je podešen da koristi {$ompHash}. Ukoliko nastavite, morat ćete ponovno "
+"je podešen da koristi {$ojsHash}. Ukoliko nastavite, morat ćete ponovno "
 "postaviti lozinke ovako unesenih korisnika."
 
 msgid "plugins.importexport.users.unknownPress"
-msgstr "Navedena je nepoznata putanja \"{$pressPath}\"."
+msgstr "Navedena je nepoznata putanja \"{$journalPath}\"."
 
 msgid "plugins.importexport.users.export.exportUsers"
 msgstr "Iznesi korisnike"

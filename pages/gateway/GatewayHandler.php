@@ -227,6 +227,7 @@ class GatewayHandler extends Handler
     protected function getPublishedIssuesByNumber(int $contextId, ?int $volume = null, ?int $number = null, ?int $year = null): LazyCollection
     {
         $collector = Repo::issue()->getCollector()
+            ->filterByPublished(true)
             ->filterByContextIds([$contextId]);
 
         if ($volume !== null) {

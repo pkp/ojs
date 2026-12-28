@@ -2155,7 +2155,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "S’ha definit la data de venciment per a la ronda {$round} de revisió de la "
-"tramesa {$submissionId} feta per {$reviewerName}: {$dueDate}."
+"tramesa {$submissionId} feta per {$reviewerName}: {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

@@ -406,7 +406,7 @@ msgstr "सबमिशन खत्म करो"
 # (pofilter) sentencecount: Different number of sentences: 1 ≠ 2
 # (pofilter) simplecaps: Different capitalization
 msgid "author.submit.submissionComplete"
-msgstr "सबमिशन पूर्ण। {$ JournalTitle} के साथ प्रकाशन में आपकी रुचि के लिए धन्यवाद।"
+msgstr "सबमिशन पूर्ण। {$journalTitle} के साथ प्रकाशन में आपकी रुचि के लिए धन्यवाद।"
 
 msgid "author.article.uploadAuthorVersion"
 msgstr "लेखक संस्करण अपलोड करें"

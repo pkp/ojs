@@ -33,9 +33,6 @@ msgstr "Импорттоо жыйынтыктары"
 msgid "plugins.importexport.native.importComplete"
 msgstr "Импорттоо ийгиликтүү аяктады. Төмөнкү элементтер импорттолду:"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Белгисиз бөлүм {$param}"
-
 msgid "plugins.importexport.common.error.coverImageNameUnspecified"
 msgstr "Капкак сүрөтү аталышы көрсөтүлбөстөн кошулган."
 

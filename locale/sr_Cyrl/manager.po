@@ -1745,7 +1745,7 @@ msgstr "Употребите понуђене опције."
 
 msgid "manager.subscriptionTypes.form.membership"
 msgstr ""
-"неопходно је у претплатама унети информацију о чланству <br />/>(у "
+"неопходно је у претплатама унети информацију о чланству <br />(у "
 "асоцијацији, организацији, конзорцију итд.)"
 
 msgid "manager.subscriptionTypes.form.membershipValid"

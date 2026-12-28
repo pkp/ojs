@@ -165,7 +165,7 @@ class SubscriptionType extends \PKP\core\DataObject
     public function getCurrencyString()
     {
         $currency = Locale::getCurrencies()->getByLetterCode($this->getData('currencyCodeAlpha'));
-        return $currency ? $currency->getLocalName() : 'subscriptionTypes.currency';
+        return $currency ? $currency->getLocalName() : $this->getData('currencyCodeAlpha');
     }
 
     /**
@@ -176,7 +176,7 @@ class SubscriptionType extends \PKP\core\DataObject
     public function getCurrencyStringShort()
     {
         $currency = Locale::getCurrencies()->getByLetterCode($this->getData('currencyCodeAlpha'));
-        return $currency ? $currency->getLetterCode() : 'subscriptionTypes.currency';
+        return $currency ? $currency->getLetterCode() : $this->getData('currencyCodeAlpha');
     }
 
     /**

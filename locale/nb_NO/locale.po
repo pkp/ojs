@@ -2149,7 +2149,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Frist for vurderingsrunde {$round} av {$submissionId} ved {$reviewerName} er "
-"satt til {$dueDate}."
+"satt til {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

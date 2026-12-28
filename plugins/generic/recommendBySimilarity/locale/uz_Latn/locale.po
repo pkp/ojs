@@ -24,7 +24,7 @@ msgid "plugins.generic.recommendBySimilarity.heading"
 msgstr "O'xshash maqolalar"
 
 msgid "plugins.generic.recommendBySimilarity.advancedSearchIntro"
-msgstr "Siz ham ushbu maqola uchun {$ advancedSearchLink} olishingiz mumkin."
+msgstr "Siz ham ushbu maqola uchun {$advancedSearchLink} olishingiz mumkin."
 
 msgid "plugins.generic.recommendBySimilarity.advancedSearch"
 msgstr "kengaytirilgan o'xshashlik qidiruvini boshlang"

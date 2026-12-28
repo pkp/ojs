@@ -58,8 +58,41 @@ export default defineConfig(({mode}) => {
 						dest: 'js/build/chart.js',
 					},
 					{
+						src: 'node_modules/vivliostyle-pdf/public/fonts/*',
+						dest: 'js/build/vivliostyle-pdf/fonts',
+					},
+					{
+						src: 'node_modules/vivliostyle-pdf/public/woff2/*',
+						dest: 'js/build/vivliostyle-pdf/woff2',
+					},
+					{
 						src: 'node_modules/mathjax/**/*',
 						dest: 'js/build/mathjax',
+					},
+					// MathJax loads glyphs outside its embedded font data on demand,
+					// from cdn.jsdelivr.net unless pointed at this copy (see loadMathJax)
+					{
+						src: 'node_modules/@mathjax/mathjax-newcm-font/svg/dynamic/*.js',
+						dest: 'js/build/mathjax-fonts/mathjax-newcm-font/svg/dynamic',
+					},
+					// The body text editor fetches the citation processor, and the
+					// citation style and locales in use, on demand (see
+					// citationStyleLoader). citeproc-js is published as CommonJS
+					// only, so it is wrapped into a module the browser can import.
+					{
+						src: 'node_modules/citeproc/citeproc_commonjs.js',
+						dest: 'js/build/citeproc',
+						rename: 'citeproc.js',
+						transform: (source) =>
+							`const module = {exports: {}};\n${source}\nexport default module.exports;\n`,
+					},
+					{
+						src: 'lib/ui-library/src/components/BodyTextEditor/csl/styles/*',
+						dest: 'js/build/citation-styles',
+					},
+					{
+						src: 'lib/ui-library/src/components/BodyTextEditor/csl/locales/*',
+						dest: 'js/build/citation-locales',
 					},
 				],
 			}),
@@ -102,6 +135,8 @@ export default defineConfig(({mode}) => {
 				'mathjax',
 				'@sciflow/editor-core',
 				'@sciflow/editor-start',
+				'@sciflow/pandoc-ast',
+				'@sciflow/schema-prosemirror',
 			],
 		},
 		build: {

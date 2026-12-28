@@ -78,9 +78,6 @@ msgstr ""
 "{$scriptName} {$pluginName} import [nazwaPlikuXML] [ścieżkaCzasopisma]\n"
 "issue_id [identyfikatorWydania] section_abbrev [skrótSekcji]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Nieznany dział {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr ""
 "Należy wprowadzić użytkownika, używając parametru polecenia --username lub "

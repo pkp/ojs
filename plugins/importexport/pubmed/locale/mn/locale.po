@@ -51,10 +51,10 @@ msgid "plugins.importexport.pubmed.cliError"
 msgstr "АЛДАА:"
 
 msgid "plugins.importexport.pubmed.export.error.issueNotFound"
-msgstr "Сонгосон \\\"{$issueId}\\\" ID-тай таарах дугаар олдсонгүй."
+msgstr "Сонгосон \"{$issueId}\" ID-тай таарах дугаар олдсонгүй."
 
 msgid "plugins.importexport.pubmed.export.error.articleNotFound"
-msgstr "Сонгосон \\\"{$articleId}\\\" ID-тай таарах өгүүлэл олдсонгүй."
+msgstr "Сонгосон \"{$articleId}\" ID-тай таарах өгүүлэл олдсонгүй."
 
 msgid "plugins.importexport.pubmed.settings.form.nlmTitle"
 msgstr "NLM гарчгийн товчлол"

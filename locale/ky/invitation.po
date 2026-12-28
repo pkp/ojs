@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-05-06 16:49+0000\n"
+"PO-Revision-Date: 2026-11-21 01:06+0000\n"
 "Last-Translator: Mahmut  VURAL <mahmut.vural@outlook.com>\n"
 "Language-Team: Kyrgyz <http://translate.pkp.sfu.ca/projects/ojs/invitation/"
 "ky/>\n"
@@ -20,13 +20,12 @@ msgid "acceptInvitation.accountDetails.stepLabel"
 msgstr "{$step} - OJS эсебин түзүү"
 
 msgid "invitation.wizard.pageTitleDescription"
-msgstr ""
-"Сиз колдонуучуну OJSте роль алууга чакырып жатасыз жана журналдын титулдук "
-"барагында көрсөтүлөт"
+msgstr "Сиз колдонуучуну OJS'те роль алууга чакырып жатасыз"
 
 msgid "userInvitation.enterDetails.stepDescription"
 msgstr "Аларды OJSте роль алууга чакыра аласыз"
 
+#, fuzzy
 msgid "userInvitation.modal.message"
 msgstr ""
 "{$email} OJSте жаңы ролго чакырылды. Колдонуучунун чечими жөнүндө «"
@@ -42,6 +41,7 @@ msgstr "Колдонуучу журналда мурунтан бар"
 msgid "userInvitation.search.userNotFound"
 msgstr "Колдонуучунун бул журналда ролу жок"
 
+#, fuzzy
 msgid "userInvitation.searchUser.stepDescription"
 msgstr ""
 "Колдонуучуну электрондук почта дареги, колдонуучу аты же ORCID ID аркылуу "
@@ -73,6 +73,7 @@ msgstr ""
 msgid "acceptInvitation.modal.title"
 msgstr "Сизге OJSте жаңы роль дайындалды"
 
+#, fuzzy
 msgid "acceptInvitation.verifyOrcid.stepDescription"
 msgstr ""
 "ORCID iD ырастоону тандасаңыз болот же өткөрүп жиберсеңиз болот. Эгер азыр "
@@ -83,4 +84,5 @@ msgstr "Журналдын титулдук барагы"
 
 msgid "invitation.orcid.acceptInvitation.message"
 msgstr ""
-"Тастыкталган жок. ORCID iDңызды OJSтеги профилұңыздын тастыктасаңыз болот."
+"Тастыкталган эмес. ORCID iD'иңизди OJS'теги профилиңиздин бөлүмүнөн "
+"тастыктай аласыз."

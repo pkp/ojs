@@ -1644,12 +1644,12 @@ msgstr "No s'ha puesto importar la galerada d'o numero, falta lo fichero."
 
 msgid "plugins.importexport.common.error.issueGalleyFileMissing"
 msgstr ""
-"No s'ha puesto exportar la galerada d'o numero {$iz}, no se trobó lo fichero "
+"No s'ha puesto exportar la galerada d'o numero {$id}, no se trobó lo fichero "
 "en a rota \"{$path}\"."
 
 msgid "plugins.importexport.common.error.issueCoverImageMissing"
 msgstr ""
-"No s'ha puesto exportar la imachen de cubierta d'o numero {$iz}, no se trobó "
+"No s'ha puesto exportar la imachen de cubierta d'o numero {$id}, no se trobó "
 "lo fichero en a rota \"{$path}\"."
 
 msgid "plugins.importexport.common.settings.form.password"

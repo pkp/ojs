@@ -75,9 +75,6 @@ msgstr ""
 "{$scriptName} {$pluginName} importer [xmlFileName] [journal_path]\n"
 "\tissue_id [issueId] section_abbrev [abbrev]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Ukendt sektion {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr ""
 "Der skal angives en bruger ved at benytte --user_name eller -u kommando-"

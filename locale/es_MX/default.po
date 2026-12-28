@@ -106,7 +106,7 @@ msgstr ""
 "Esta revista utiliza el sistema LOCKSS para crear un sistema de archivos "
 "distribuido entre las bibliotecas participantes y permite a estas "
 "bibliotecas crear archivos permanentes con finalidades de preservación y "
-"restauración. <a href=\"https://wwwlockss.org\">Saber más...</a>"
+"restauración. <a href=\"https://www.lockss.org\">Saber más...</a>"
 
 msgid "default.contextSettings.clockssLicense"
 msgstr ""

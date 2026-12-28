@@ -118,8 +118,8 @@ msgstr "Tidsskriftseksjon"
 
 msgid "author.submit.journalSectionDescription"
 msgstr ""
-"Velg en passende seksjon (se «Seksjoner» og «Retningslinjer» i <a href="
-"\"{$aboutUrl}\">«Om»</a> tidsskriftet)."
+"Velg en passende seksjon (se «Seksjoner» og «Retningslinjer» i "
+"«Om» tidsskriftet)."
 
 msgid "author.submit.verifyChecklist"
 msgstr ""

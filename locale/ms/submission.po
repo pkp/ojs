@@ -167,7 +167,7 @@ msgstr "Tugaskan ke Terbitan"
 
 msgid "publication.assignedToIssue"
 msgstr ""
-"Naskah ini telah diberikan kepada <a href=\"{$issueUrl}\">{$ issueName}</a> "
+"Naskah ini telah diberikan kepada <a href=\"{$issueUrl}\">{$issueName}</a> "
 "tetapi belum dijadualkan untuk diterbitkan."
 
 msgid "publication.changeIssue"

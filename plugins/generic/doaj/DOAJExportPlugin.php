@@ -3,8 +3,8 @@
 /**
  * @file plugins/generic/doaj/DOAJExportPlugin.php
  *
- * Copyright (c) 2014-2025 Simon Fraser University
- * Copyright (c) 2003-2025 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class DOAJExportPlugin
@@ -37,6 +37,9 @@ define('DOAJ_API_OPERATION', 'articles');
 
 class DOAJExportPlugin extends PubObjectsExportPlugin implements HasTaskScheduler
 {
+    /** URL of the ISO 639-2b language codes schema imported by doajArticles.xsd */
+    public const ISO_639_2B_XSD_URL = 'http://www.doaj.org/static/doaj/iso_639-2b.xsd';
+
     /**
      * @copydoc Plugin::getName()
      */
@@ -170,7 +173,7 @@ class DOAJExportPlugin extends PubObjectsExportPlugin implements HasTaskSchedule
         try {
             $response = $httpClient->request(
                 'DELETE',
-                DOAJ_API_URL . DOAJ_API_OPERATION . '/' . $doajId,
+                DOAJ_API_URL . DOAJ_API_OPERATION . '/' . rawurlencode($doajId),
                 [
                     'query' => ['api_key' => $apiKey, 'article_id' => $doajId],
                 ]
@@ -352,6 +355,30 @@ class DOAJExportPlugin extends PubObjectsExportPlugin implements HasTaskSchedule
             $request->redirect(null, null, null, $path, null, $tab);
         } else {
             parent::executeExportAction($request, $objects, $filter, $tab, $objectsFileNamePart, $noValidation);
+        }
+    }
+
+    /**
+     * Loads the ISO 639-2b schema from the copy bundled with the plugin instead of from DOAJ.
+     *
+     * @copydoc PubObjectsExportPlugin::exportXML()
+     *
+     * @param null|mixed $noValidation
+     * @param null|mixed $outputErrors
+     */
+    public function exportXML($objects, $filter, $context, $noValidation = null, &$outputErrors = null)
+    {
+        $previousLoader = libxml_get_external_entity_loader();
+        libxml_set_external_entity_loader(function (?string $publicId, string $systemId, ?array $entityContext) use ($previousLoader) {
+            if ($systemId === self::ISO_639_2B_XSD_URL) {
+                return __DIR__ . '/schema/iso_639-2b.xsd';
+            }
+            return $previousLoader ? $previousLoader($publicId, $systemId, $entityContext) : $systemId;
+        });
+        try {
+            return parent::exportXML($objects, $filter, $context, $noValidation, $outputErrors);
+        } finally {
+            libxml_set_external_entity_loader($previousLoader);
         }
     }
 

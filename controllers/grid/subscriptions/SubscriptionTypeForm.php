@@ -106,7 +106,7 @@ class SubscriptionTypeForm extends Form
         $templateMgr = TemplateManager::getManager($request);
         $templateMgr->assign([
             'typeId' => $this->typeId,
-            'validCurrencies' => $this->validCurrencies,
+            'validCurrencies' => ['' => '', ...$this->validCurrencies],
             'validFormats' => $this->validFormats,
         ]);
         return parent::fetch($request, $template, $display);

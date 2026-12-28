@@ -75,9 +75,6 @@ msgstr ""
 "{$scriptName} {$pluginName} import [[ИмяФайлаXML] [путь_журнала]\n"
 "\tissue_id [IdВыпуска] section_abbrev [АббревиатураРаздела]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Неизвестный раздел {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr "Пользователь должен быть указан с помощью параметра --user_name или -u."
 

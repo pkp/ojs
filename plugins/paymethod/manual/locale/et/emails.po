@@ -17,7 +17,7 @@ msgstr "Käsitsi makse teade"
 
 msgid "emails.manualPaymentNotification.body"
 msgstr ""
-"Käsitsi makset vajatakse ajakirja {$contextName} ja kasutaja {senderName} ("
+"Käsitsi makset vajatakse ajakirja {$contextName} ja kasutaja {$senderName} ("
 "username &quot;{$senderUsername}&quot;) jaoks.<br />\n"
 "<br />\n"
 "Makstakse &quot;{$paymentName}&quot; jaoks.<br />\n"

@@ -47,7 +47,7 @@ msgstr ""
 ":nbn:de:0000-\""
 
 msgid "plugins.pubIds.urn.manager.settings.form.urnPrefixPattern"
-msgstr "รูปแบบคำนำหน้า URN ต้องเป็น \"urn:\"<NID>\":\"<NSS>"
+msgstr "รูปแบบคำนำหน้า URN ต้องเป็น \"urn:\"&lt;NID&gt;\":\"&lt;NSS&gt;"
 
 msgid "plugins.pubIds.urn.manager.settings.urnSuffix"
 msgstr "คำต่อท้าย URN"

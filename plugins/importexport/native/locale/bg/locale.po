@@ -74,9 +74,6 @@ msgstr ""
 "{$scriptName} {$pluginName} import [xmlFileName] [journal_path]\n"
 "\tissue_id [issueId] section_abbrev [abbrev]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Непозната секция/раздел {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr ""
 "Потребителят трябва да бъде предоставен чрез команден параметър --user_name "
@@ -97,7 +94,7 @@ msgstr ""
 msgid "plugins.importexport.native.import.error.sectionAbbrevMismatch"
 msgstr ""
 "Абревиатурата на секцията \"{$section1Abbrev}\" и абревиатурата на секцията "
-"\"{$section2Title}\" в \"{$issueTitle}\" в броя съвпадат с различните "
+"\"{$section2Abbrev}\" в \"{$issueTitle}\" в броя съвпадат с различните "
 "съществуващи раздели на списанието."
 
 msgid "plugins.importexport.native.import.error.sectionAbbrevMatch"

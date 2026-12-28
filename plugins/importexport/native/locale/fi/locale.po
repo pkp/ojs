@@ -75,9 +75,6 @@ msgstr ""
 "{$scriptName} {$pluginName} import [xmlFileName] [journal_path]\n"
 "\tissue_id [issueId] section_abbrev [abbrev]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Tuntematon osasto {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr "Käyttäjä on annettava käyttämällä valintaa --user_name- tai -u."
 

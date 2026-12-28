@@ -20,6 +20,7 @@ use APP\facades\Repo;
 use APP\issue\Issue;
 use APP\journal\Journal;
 use APP\journal\JournalDAO;
+use APP\publication\Publication;
 use APP\submission\Submission;
 use DOMDocument;
 use DOMElement;
@@ -28,6 +29,7 @@ use PKP\citation\Citation;
 use PKP\core\PKPString;
 use PKP\db\DAORegistry;
 use PKP\filter\PersistableFilter;
+use PKP\funder\Funder;
 use PKP\i18n\interfaces\LocaleInterface;
 use PKP\i18n\LocaleConversion;
 use PKP\plugins\Plugin;
@@ -35,6 +37,8 @@ use PKP\plugins\PluginRegistry;
 
 class ArticlePubMedXmlFilter extends PersistableFilter
 {
+    public const DTD_URL = 'https://dtd.nlm.nih.gov/ncbi/pubmed/in/';
+
     //
     // Implement abstract methods from SubmissionPubMedXmlFilter
     //
@@ -61,7 +65,7 @@ class ArticlePubMedXmlFilter extends PersistableFilter
     {
         // Create the XML document
         $implementation = new \DOMImplementation();
-        $dtd = $implementation->createDocumentType('ArticleSet', '-//NLM//DTD PubMed 2.8//EN', 'https://dtd.nlm.nih.gov/ncbi/pubmed/in/PubMed.dtd');
+        $dtd = $implementation->createDocumentType('ArticleSet', '-//NLM//DTD PubMed 2.8//EN', self::DTD_URL . 'PubMed.dtd');
         $doc = $implementation->createDocument('', '', $dtd);
         $doc->preserveWhiteSpace = false;
         $doc->formatOutput = true;
@@ -161,18 +165,24 @@ class ArticlePubMedXmlFilter extends PersistableFilter
                 $articleNode->appendChild($plainLanguageSummaryNode);
             }
 
-            // Keywords
-            $keywords = $publication->getData('keywords', $publicationLocale);
+            if ($copyrightInformationNode = $this->createCopyrightInformationNode($doc, $publication)) {
+                $articleNode->appendChild($copyrightInformationNode);
+            }
 
-            if (!empty($keywords)) {
+            if ($coiStatementNode = $this->createCoiStatementNode($doc, $publication)) {
+                $articleNode->appendChild($coiStatementNode);
+            }
+
+            // Keywords and grants
+            $objectNodes = [];
+            foreach ($publication->getData('keywords', $publicationLocale) ?? [] as $keyword) {
+                $objectNodes[] = $this->createObjectNode($doc, 'keyword', ['value' => $keyword['name']]);
+            }
+            array_push($objectNodes, ...$this->createGrantObjectNodes($doc, $submission, $publicationLocale));
+
+            if (!empty($objectNodes)) {
                 $objectListNode = $doc->createElement('ObjectList');
-                foreach ($keywords as $keyword) {
-                    $objectNode = $doc->createElement('Object');
-                    $objectNode->setAttribute('Type', 'keyword');
-                    $keywordNode = $doc->createElement('Param');
-                    $keywordNode->appendChild($doc->createTextNode($keyword['name']));
-                    $keywordNode->setAttribute('Name', 'value');
-                    $objectNode->appendChild($keywordNode);
+                foreach ($objectNodes as $objectNode) {
                     $objectListNode->appendChild($objectNode);
                 }
                 $articleNode->appendChild($objectListNode);
@@ -212,13 +222,14 @@ class ArticlePubMedXmlFilter extends PersistableFilter
     public function createJournalNode($doc, $plugin, $journal, $issue, $submission): DOMElement
     {
         $nlmTitle = $plugin->getSetting($journal->getId(), 'nlmTitle');
+        $publication = $submission->getCurrentPublication();
         $journalNode = $doc->createElement('Journal');
 
         $publisherNameNode = $doc->createElement('PublisherName');
-        $publisherNameNode->appendChild($doc->createTextNode($journal->getData('publisherInstitution')));
+        $publisherNameNode->appendChild($doc->createTextNode($publication->getPublisher($journal) ?? ''));
         $journalNode->appendChild($publisherNameNode);
 
-        $journalTitle = $nlmTitle ?? $journal->getName($journal->getPrimaryLocale());
+        $journalTitle = $nlmTitle ?: $publication->getPrimaryContextName($journal);
 
         $journalTitleNode = $doc->createElement('JournalTitle');
         $journalTitleNode->appendChild($doc->createTextNode($journalTitle));
@@ -226,15 +237,10 @@ class ArticlePubMedXmlFilter extends PersistableFilter
         $journalNode->appendChild($journalTitleNode);
 
         // check various ISSN fields to create the ISSN tag
-        if ($journal->getData('printIssn') != '') {
-            $issn = $journal->getData('printIssn');
-        } elseif ($journal->getData('issn') != '') {
-            $issn = $journal->getData('issn');
-        } elseif ($journal->getData('onlineIssn') != '') {
-            $issn = $journal->getData('onlineIssn');
-        } else {
-            $issn = '';
-        }
+        $issn = $publication->getPrintIssn($journal)
+            ?: $journal->getData('issn')
+            ?: $publication->getOnlineIssn($journal)
+            ?: '';
         if ($issn != '') {
             $journalNode->appendChild($doc->createElement('Issn', $issn));
         }
@@ -253,6 +259,102 @@ class ArticlePubMedXmlFilter extends PersistableFilter
         }
 
         return $journalNode;
+    }
+
+    /**
+     * Construct and return a CopyrightInformation element, if the publication has a copyright holder and year.
+     *
+     * @throws DOMException
+     */
+    public function createCopyrightInformationNode(DOMDocument $doc, Publication $publication): ?DOMElement
+    {
+        $publicationLocale = $publication->getData('locale');
+        $copyrightHolder = $publication->getData('copyrightHolder', $publicationLocale);
+        $copyrightYear = $publication->getData('copyrightYear');
+        if (!$copyrightHolder || !$copyrightYear) {
+            return null;
+        }
+
+        $copyrightInformationNode = $doc->createElement('CopyrightInformation');
+        $copyrightInformationNode->appendChild($doc->createTextNode(__('submission.copyrightStatement', ['copyrightHolder' => $copyrightHolder, 'copyrightYear' => $copyrightYear], $publicationLocale)));
+
+        return $copyrightInformationNode;
+    }
+
+    /**
+     * Construct and return a CoiStatement element from the authors' competing interests, if any author declared them.
+     *
+     * @throws DOMException
+     */
+    public function createCoiStatementNode(DOMDocument $doc, Publication $publication): ?DOMElement
+    {
+        $publicationLocale = $publication->getData('locale');
+        $statements = [];
+        foreach ($publication->getData('authors') ?? [] as $author) { /** @var Author $author */
+            $competingInterests = trim(PKPString::html2text($author->getData('competingInterests', $publicationLocale) ?? ''));
+            if ($competingInterests !== '') {
+                $statements[] = $author->getFullName(false, false, $publicationLocale) . ': ' . $competingInterests;
+            }
+        }
+        if (empty($statements)) {
+            return null;
+        }
+
+        $coiStatementNode = $doc->createElement('CoiStatement');
+        $coiStatementNode->appendChild($doc->createTextNode(implode("\n", $statements)));
+
+        return $coiStatementNode;
+    }
+
+    /**
+     * Construct and return a grant Object element for each of the submission's grants. A funder with no grant
+     * numbers gets one Object with only its name.
+     *
+     * @throws DOMException
+     *
+     * @return DOMElement[]
+     */
+    public function createGrantObjectNodes(DOMDocument $doc, Submission $submission, string $locale): array
+    {
+        $objectNodes = [];
+        foreach ($submission->getData('funders') ?? [] as $funder) { /** @var Funder $funder */
+            $grantor = trim((string) $funder->getLocalizedData('name', $locale));
+            if ($grantor === '') {
+                continue;
+            }
+            $grantNumbers = array_filter(array_map(
+                fn (array $grant) => trim((string) ($grant['grantNumber'] ?? '')),
+                $funder->grants ?? []
+            ), fn (string $grantNumber) => $grantNumber !== '');
+
+            if (empty($grantNumbers)) {
+                $objectNodes[] = $this->createObjectNode($doc, 'grant', ['grantor' => $grantor]);
+            }
+            foreach ($grantNumbers as $grantNumber) {
+                $objectNodes[] = $this->createObjectNode($doc, 'grant', ['id' => $grantNumber, 'grantor' => $grantor]);
+            }
+        }
+
+        return $objectNodes;
+    }
+
+    /**
+     * Construct and return an Object element of the given type, with a Param element for each name and value.
+     *
+     * @throws DOMException
+     */
+    public function createObjectNode(DOMDocument $doc, string $type, array $params): DOMElement
+    {
+        $objectNode = $doc->createElement('Object');
+        $objectNode->setAttribute('Type', $type);
+        foreach ($params as $name => $value) {
+            $paramNode = $doc->createElement('Param');
+            $paramNode->setAttribute('Name', $name);
+            $paramNode->appendChild($doc->createTextNode($value));
+            $objectNode->appendChild($paramNode);
+        }
+
+        return $objectNode;
     }
 
     /**

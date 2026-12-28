@@ -193,7 +193,7 @@ msgstr ""
 "funtzio hau gaitu aurretik, eta kontuan hartu aldizkarien kudeatzaileekin "
 "kontsultatzea, behar bezala erabiltzen dela ziurtatzeko.<br><br>Ezaugarri "
 "honen murrizketa gehiago aktiba daitezke aldizkari bakoitzerako, <a href=\"{$"
-"iken ContextsUrl}\">Ostatatutako aldizkarien</a> zerrendan doikuntzen "
+"hostedContextsUrl}\">Ostatatutako aldizkarien</a> zerrendan doikuntzen "
 "laguntzailea bisitatuz."
 
 msgid "admin.settings.disableBulkEmailRoles.description"

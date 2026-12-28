@@ -406,7 +406,7 @@ msgid "user.reviewerPrompt"
 msgstr "Ați fi dispus să evaluați manuscrise înregistrate la acest jurnal?"
 
 msgid "user.reviewerPrompt.userGroup"
-msgstr "Da, solicitați rolul {$ userGroup}."
+msgstr "Da, solicitați rolul {$userGroup}."
 
 msgid "user.reviewerPrompt.optin"
 msgstr ""
@@ -721,14 +721,14 @@ msgid "reader.subscriptionOrFeeAccess"
 msgstr "Necesită abonare sau plată"
 
 msgid "reader.purchasePrice"
-msgstr "({$valuta} {$preț})"
+msgstr "({$currency} {$price})"
 
 msgid "comments.commentsOnArticle"
 msgstr "Comentarii pentru acest articol"
 
 msgid "comments.authenticated"
 msgstr ""
-"by <a href=\"{$publicProfileUrl}\" target=\"_parent\">{$NumeUtilzator}</a>"
+"by <a href=\"{$publicProfileUrl}\" target=\"_parent\">{$userName}</a>"
 
 msgid "search.results.orderBy"
 msgstr "Ordonează rezultatele după"
@@ -2190,7 +2190,7 @@ msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Data scadenței pentru runda {$round} de revizuire a manuscrisului "
 "{$submissionId} ce va fi făcută de {$reviewerName} a fost fixată la "
-"{$dueDate}."
+"{$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

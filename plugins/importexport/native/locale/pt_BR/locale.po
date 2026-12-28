@@ -77,9 +77,6 @@ msgstr ""
 "{$scriptName} {$pluginName} import [xmlFileName] [journal_path]\n"
 "issue_id [issueId] section_abbrev [abbrev]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "Seção desconhecida {$param}"
-
 msgid "plugins.importexport.native.error.unknownUser"
 msgstr ""
 "Um usuário deve ser fornecido usando o parâmetro de comando --user_name ou "

@@ -1,8 +1,8 @@
-# Osman Durmaz <osmandurmaz@hotmail.de>, 2022, 2023.
+# Osman Durmaz <osmandurmaz@hotmail.de>, 2022, 2023, 2026.
 # Gadirova <leylakb@yahoo.com>, 2022.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2023-06-02 22:43+0000\n"
+"PO-Revision-Date: 2026-11-14 13:31+0000\n"
 "Last-Translator: Osman Durmaz <osmandurmaz@hotmail.de>\n"
 "Language-Team: Azerbaijani <http://translate.pkp.sfu.ca/projects/ojs/author/"
 "az/>\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.13.1\n"
+"X-Generator: Weblate 4.18.2\n"
 
 msgid "author.submit"
 msgstr "Yeni Göndərmə"
@@ -116,7 +116,7 @@ msgid "author.submit.journalSection"
 msgstr "Jurnal Bölümü"
 
 msgid "author.submit.journalSectionDescription"
-msgstr ""
+msgstr "Təqdimatlar jurnalın bölmələrindən birinə göndərilməlidir."
 
 msgid "author.submit.verifyChecklist"
 msgstr ""
@@ -193,7 +193,7 @@ msgid "author.submit.replaceSubmissionFile"
 msgstr "Faylı dəyişdirin"
 
 msgid "author.submit.noSubmissionFile"
-msgstr "Fayl yüklənmədi."
+msgstr "Təqdimat faylı yüklənməyib."
 
 msgid "author.submit.noSubmissionConfirm"
 msgstr "Müraciət üçün bir fayl göndərmədən davam etmək istəyirsinizmi?"

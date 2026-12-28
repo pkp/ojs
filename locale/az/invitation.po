@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-11-14 13:31+0000\n"
+"Last-Translator: Osman Durmaz <osmandurmaz@hotmail.de>\n"
+"Language-Team: Azerbaijani <http://translate.pkp.sfu.ca/projects/ojs/"
+"invitation/az/>\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18.2\n"
+
+msgid "acceptInvitation.accountDetails.stepDescription"
+msgstr ""
+"OJS-dən istifadə etməyə başlamaq və yeni rolu qəbul etmək üçün hesab "
+"yaratmalısınız. Bunun üçün istifadəçi adı və parol daxil edin."
+
+msgid "acceptInvitation.accountDetails.stepLabel"
+msgstr "{$step} - OJS hesabı yaradın"
+
+msgid "acceptInvitation.accountDetails.stepName"
+msgstr "OJS hesabı yaradın"
+
+msgid "acceptInvitation.detailsReview.nextButtonLabel"
+msgstr "Qəbul edin və OJS-ə keçin"
+
+msgid "acceptInvitation.detailsReview.stepDescription"
+msgstr "OJS-də yeni rollarınıza başlamaq üçün təfərrüatları nəzərdən keçirin"
+
+msgid "acceptInvitation.modal.title"
+msgstr "OJS-də sizə yeni rol təyin edilib"
+
+msgid "acceptInvitation.verifyOrcid.stepDescription"
+msgstr ""
+"ORCID iD-nizi təsdiqləyə və ya bu addımı ötürə bilərsiniz. İndi bu addımı "
+"ötürsəniz, ORCID iD-nizi daha sonra OJS-də profilinizdən təsdiqləyə "
+"bilərsiniz"
+
+msgid "userInvitation.search.userNotFound"
+msgstr "İstifadəçinin bu jurnalda rolu yoxdur"
+
+msgid "userInvitation.searchUser.stepDescription"
+msgstr ""
+"İstifadəçini e-poçt ünvanı, istifadəçi adı və ya ORCID iD ilə axtarın. "
+"Başlamaq üçün bu məlumatlardan ən azı birini daxil edin. İstifadəçi sistemdə "
+"yoxdursa, onu jurnalınızda rol almağa dəvət edə bilərsiniz. İstifadəçi artıq "
+"sistemdədirsə, məlumatlarına baxa və onu əlavə rollar almağa dəvət edə "
+"bilərsiniz."
+
+msgid "userInvitation.sendMail.stepDescription"
+msgstr ""
+"İstifadəçiyə dəvət, növbəti addımlar, jurnalın GDPR siyasəti və ORCID "
+"təsdiqi barədə məlumat vermək üçün e-poçt göndərin"
+
+msgid "invitation.orcid.acceptInvitation.message"
+msgstr ""
+"Təsdiqlənməyib. ORCID iD-nizi OJS-də profilinizdən təsdiqləyə bilərsiniz."
+
+msgid "invitation.role.masthead"
+msgstr "Jurnalın redaksiya heyəti"
+
+msgid "invitation.wizard.pageTitleDescription"
+msgstr "İstifadəçini OJS-də rol almağa dəvət edirsiniz"
+
+msgid "userInvitation.enterDetails.stepDescription"
+msgstr "İstifadəçini OJS-də rol almağa dəvət edə bilərsiniz"
+
+msgid "userInvitation.modal.message"
+msgstr ""
+"{$email} OJS-də yeni rol almağa dəvət edilib. İstifadəçinin qərarını «"
+"İstifadəçilər və rollar» səhifəsində, OJS bildirişlərində və ya e-poçt "
+"vasitəsilə öyrənə bilərsiniz"
+
+msgid "userInvitation.roleTable.journalMasthead"
+msgstr "Jurnalın redaksiya heyəti"
+
+msgid "userInvitation.search.userFound"
+msgstr "İstifadəçi artıq jurnalda mövcuddur"
+
+msgid "acceptInvitation.modal.message"
+msgstr ""
+"OJS-də yeni rolunuz münasibətilə sizi təbrik edirik! Artıq yeni seçimlərə "
+"girişiniz ola bilər. Sistemdən istifadə ilə bağlı köməyə ehtiyacınız varsa, "
+"müvafiq bölmədə «Yardım» düyməsinə klikləyin."

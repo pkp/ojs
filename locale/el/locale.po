@@ -2233,7 +2233,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Ως ημερομηνία λήξης για τον γύρο αξιολόγησης {$round} της υποβολής "
-"{$submissionId} από τον/την {$reviewerName} έχει οριστεί η {$dueDate}."
+"{$submissionId} από τον/την {$reviewerName} έχει οριστεί η {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

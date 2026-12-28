@@ -3,8 +3,8 @@
 /**
  * @file plugins/importexport/native/filter/NativeXmlIssueFilter.php
  *
- * Copyright (c) 2014-2021 Simon Fraser University
- * Copyright (c) 2000-2021 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2000-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class NativeXmlIssueFilter
@@ -23,6 +23,7 @@ use APP\plugins\importexport\native\NativeImportExportDeployment;
 use APP\section\Section;
 use DOMElement;
 use DOMNode;
+use Exception;
 use PKP\filter\FilterGroup;
 use PKP\plugins\importexport\PKPImportExportFilter;
 use PKP\plugins\PluginRegistry;
@@ -152,6 +153,10 @@ class NativeXmlIssueFilter extends \PKP\plugins\importexport\native\filter\Nativ
                     }
                     break;
                 case 'articles':
+                    if (!$processOnlyChildren) {
+                        // Persist the issue identity first, so its articles can inherit it
+                        Repo::issue()->edit($issue, []);
+                    }
                     $this->parseArticles($n, $issue);
                     break;
                 case 'issue_galleys':
@@ -171,6 +176,41 @@ class NativeXmlIssueFilter extends \PKP\plugins\importexport\native\filter\Nativ
                 case 'issue_identification':
                     if (!$processOnlyChildren) {
                         $this->parseIssueIdentification($n, $issue);
+                    }
+                    break;
+                case 'contextName':
+                case 'contextAbbreviation':
+                    if (!$processOnlyChildren) {
+                        [$locale, $value] = $this->parseLocalizedContent($n);
+                        if (empty($locale)) {
+                            $locale = $context->getPrimaryLocale();
+                        }
+                        $issue->setData($n->tagName, $value, $locale);
+                    }
+                    break;
+                case 'contextPrimaryLocale':
+                    if (!$processOnlyChildren) {
+                        $issue->setData('contextPrimaryLocale', $n->textContent);
+                    }
+                    break;
+                case 'onlineIssn':
+                    if (!$processOnlyChildren) {
+                        $issue->setData('onlineIssn', $n->textContent);
+                    }
+                    break;
+                case 'printIssn':
+                    if (!$processOnlyChildren) {
+                        $issue->setData('printIssn', $n->textContent);
+                    }
+                    break;
+                case 'publisher':
+                    if (!$processOnlyChildren) {
+                        $issue->setData('publisher', $n->textContent);
+                    }
+                    break;
+                case 'publisherLocation':
+                    if (!$processOnlyChildren) {
+                        $issue->setData('publisherLocation', $n->textContent);
                     }
                     break;
                 default:
@@ -383,6 +423,12 @@ class NativeXmlIssueFilter extends \PKP\plugins\importexport\native\filter\Nativ
         }
 
         if (!$this->_sectionExist($section)) {
+            if ($section->getLocalizedData('title') === null || $section->getLocalizedData('abbrev') === null) {
+                throw new Exception(__('plugins.importexport.native.import.error.sectionTitleOrAbbrevMissing', [
+                    'sectionName' => $section->getLocalizedData('title') ?? $section->getLocalizedData('abbrev') ?? '',
+                    'issueTitle' => $deployment->getIssue()->getIssueIdentification(),
+                ]));
+            }
             $sectionId = Repo::section()->add($section);
             if (count($unknownNodes)) {
                 foreach ($unknownNodes as $tagName) {

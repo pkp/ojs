@@ -73,16 +73,9 @@
 		&:extend(.pkp_unstyled_list);
 		margin-top: @base;
 		display: flex;
-		flex-flow: row nowrap;
+		flex-flow: row wrap;
+		gap: 1rem;
 		justify-content: start;
-
-		li {
-			margin-inline-end: 1rem;
-
-			&:last-child {
-				margin-inline-end: 0;
-			}
-		}
 	}
 
 	@media(min-width: @screen-tablet) {

@@ -45,7 +45,7 @@ msgstr ""
 "trebuie să fie complet. Acest lucru va crește probabilitatea ca evaluatorii "
 "să accepte să revizuiască lucrarea. După ce sunteți convins că lucrarea dvs. "
 "îndeplinește acest standard, vă rugăm să urmați lista de verificare de mai "
-"jos pentru a vă pregăti lucrarea.</p> <p>"
+"jos pentru a vă pregăti lucrarea.</p> "
 
 msgid "default.contextSettings.checklist"
 msgstr ""

@@ -74,7 +74,7 @@ msgstr ""
 "jurnallar fondiga kiritishni taklif qilamiz. Shuni ham ta'kidlash joizki, "
 "ushbu jurnalning ochiq manbali nashriyot tizimi kutubxonalarga o'z "
 "o'qituvchilarini tahrir qilishda qatnashadigan jurnallarda foydalanishga mos "
-"keladi (qarang <a href = \"http://pkp.sfu.ca /ojs \"> Ochiq jurnal tizimlari "
+"keladi (qarang <a href=\"https://pkp.sfu.ca/ojs\"> Ochiq jurnal tizimlari "
 "</a>)."
 
 msgid "default.contextSettings.lockssLicense"

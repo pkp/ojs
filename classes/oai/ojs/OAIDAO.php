@@ -25,7 +25,6 @@ use APP\journal\Journal;
 use APP\journal\JournalDAO;
 use APP\publication\enums\VersionStage;
 use APP\section\Section;
-use DateTime;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use PKP\context\Context;
@@ -170,7 +169,7 @@ class OAIDAO extends PKPOAIDAO
             $sectionId = 0;
             $sections = Repo::section()->getCollector()->filterByContextIds([$journalId])->getMany();
             foreach ($sections as $section) {
-                if ($sectionSpec == OAIUtils::toValidSetSpec($section->getLocalizedAbbrev())) {
+                if (self::setSpec($journal, $section) === $journal->getPath() . ':' . $sectionSpec) {
                     $sectionId = $section->getId();
                     break;
                 }
@@ -182,10 +181,12 @@ class OAIDAO extends PKPOAIDAO
 
     public static function setSpec($journal, $section = null): string
     {
-        // journal path is already restricted to ascii alphanumeric, '-' and '_'
-        return isset($section)
-            ? $journal->getPath() . ':' . OAIUtils::toValidSetSpec($section->getLocalizedAbbrev())
-            : $journal->getPath();
+        if (!isset($section)) {
+            // journal path is already restricted to ascii alphanumeric, '-' and '_'
+            return $journal->getPath();
+        }
+        $sectionSpec = OAIUtils::toValidSetSpec($section->getLocalizedAbbrev());
+        return $journal->getPath() . ':' . ($sectionSpec !== '' ? $sectionSpec : 'section-' . $section->getId());
     }
 
     //
@@ -291,10 +292,18 @@ class OAIDAO extends PKPOAIDAO
         // Version stages exposed as their own OAI record when DOI versioning is enabled.
         $versionedStages = array_column(VersionStage::cases(), 'value');
 
+        // On MySQL and MariaDB, GREATEST returns NULL if any argument is NULL,
+        // e.g. the issue date of an article without an issue.
+        $lastModified = 'GREATEST(
+            COALESCE(a.last_modified, p.last_modified),
+            COALESCE(p.last_modified, a.last_modified),
+            COALESCE(i.last_modified, a.last_modified, p.last_modified)
+        )';
+
         // Records for the current publication (journals without per-version OAI records).
         $query = DB::table('submissions AS a')
             ->select([
-                DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified) AS last_modified'),
+                DB::raw("{$lastModified} AS last_modified"),
                 'a.submission_id AS submission_id',
                 'i.issue_id',
                 DB::raw('NULL AS tombstone_id'),
@@ -325,19 +334,12 @@ class OAIDAO extends PKPOAIDAO
             ->when(isset($sectionId), function ($query) use ($sectionId) {
                 return $query->where('p.section_id', '=', (int) $sectionId);
             })
-            ->when($from, function ($query, $from) {
-                return $query->whereDate(
-                    DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified)'),
-                    '>=',
-                    DateTime::createFromFormat('U', $from)
-                );
+            ->when($from, function ($query, $from) use ($lastModified) {
+                return $query->where(DB::raw($lastModified), '>=', date('Y-m-d H:i:s', $from));
             })
-            ->when($until, function ($query, $until) {
-                return $query->whereDate(
-                    DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified)'),
-                    '<=',
-                    DateTime::createFromFormat('U', $until)
-                );
+            // Until is inclusive: compare with the next second, as older PostgreSQL databases store fractions of a second
+            ->when($until, function ($query, $until) use ($lastModified) {
+                return $query->where(DB::raw($lastModified), '<', date('Y-m-d H:i:s', $until + 1));
             })
             ->when($submissionId, function ($query, $submissionId) {
                 return $query->where('a.submission_id', '=', (int) $submissionId);
@@ -348,10 +350,11 @@ class OAIDAO extends PKPOAIDAO
 
         // Records for each published (major) version of record, exposed via the latest
         // minor version of each major, for journals with DOI versioning.
+        $versionQuery = null;
         if (!empty($versioningJournalIds)) {
             $versionQuery = DB::table('submissions AS a')
                 ->select([
-                    DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified) AS last_modified'),
+                    DB::raw("{$lastModified} AS last_modified"),
                     'a.submission_id AS submission_id',
                     'i.issue_id',
                     DB::raw('NULL AS tombstone_id'),
@@ -390,19 +393,11 @@ class OAIDAO extends PKPOAIDAO
                 ->when(isset($sectionId), function ($query) use ($sectionId) {
                     return $query->where('p.section_id', '=', (int) $sectionId);
                 })
-                ->when($from, function ($query, $from) {
-                    return $query->whereDate(
-                        DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified)'),
-                        '>=',
-                        DateTime::createFromFormat('U', $from)
-                    );
+                ->when($from, function ($query, $from) use ($lastModified) {
+                    return $query->where(DB::raw($lastModified), '>=', date('Y-m-d H:i:s', $from));
                 })
-                ->when($until, function ($query, $until) {
-                    return $query->whereDate(
-                        DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified)'),
-                        '<=',
-                        DateTime::createFromFormat('U', $until)
-                    );
+                ->when($until, function ($query, $until) use ($lastModified) {
+                    return $query->where(DB::raw($lastModified), '<', date('Y-m-d H:i:s', $until + 1));
                 })
                 ->when($submissionId, function ($query, $submissionId) {
                     return $query->where('a.submission_id', '=', (int) $submissionId);
@@ -414,7 +409,6 @@ class OAIDAO extends PKPOAIDAO
                 ->when($submissionId && !$publicationId, function ($query) {
                     return $query->whereColumn('p.publication_id', '=', 'a.current_publication_id');
                 });
-            $query->union($versionQuery);
         }
 
         $tombstoneQuery = DB::table('data_object_tombstones AS dot')
@@ -426,7 +420,7 @@ class OAIDAO extends PKPOAIDAO
                 'dot.set_spec',
                 'dot.oai_identifier'
             ])
-            ->when(isset($journalId), function ($query, $journalId) {
+            ->when(isset($journalId), function ($query) use ($journalId) {
                 return $query->join('data_object_tombstone_oai_set_objects AS tsoj', function ($join) use ($journalId) {
                     $join->on('tsoj.tombstone_id', '=', 'dot.tombstone_id');
                     $join->where('tsoj.assoc_type', '=', Application::ASSOC_TYPE_JOURNAL);
@@ -452,14 +446,16 @@ class OAIDAO extends PKPOAIDAO
                 DB::raw('NULL AS version_stage'),
             ])
             ->when(isset($set), function ($query) use ($set) {
-                return $query->where('dot.set_spec', '=', $set)
-                    ->orWhere('dot.set_spec', 'like', $set . ':%');
+                return $query->where(function ($query) use ($set) {
+                    $query->where('dot.set_spec', '=', $set)
+                        ->orWhere('dot.set_spec', 'like', $set . ':%');
+                });
             })
             ->when($from, function ($query, $from) {
-                return $query->whereDate('dot.date_deleted', '>=', DateTime::createFromFormat('U', $from));
+                return $query->where('dot.date_deleted', '>=', date('Y-m-d H:i:s', $from));
             })
             ->when($until, function ($query, $until) {
-                return $query->whereDate('dot.date_deleted', '<=', DateTime::createFromFormat('U', $until));
+                return $query->where('dot.date_deleted', '<', date('Y-m-d H:i:s', $until + 1));
             })
             ->when($submissionId, function ($query, $submissionId) {
                 return $query->where('dot.data_object_id', '=', (int) $submissionId);
@@ -470,8 +466,11 @@ class OAIDAO extends PKPOAIDAO
         // same journal_id and submission_id. Add a deterministic tiebreaker so
         // offset-based resumption-token pagination stays stable across requests:
         // publication_id disambiguates live version rows, tombstone_id the tombstones.
+        // PostgreSQL types UNION columns pairwise from the left: the tombstone branch's typed
+        // columns must come before the version branch's NULLs.
         return $query
             ->union($tombstoneQuery)
+            ->when($versionQuery, fn (Builder $query) => $query->union($versionQuery))
             ->orderBy(DB::raw($orderBy . ', publication_id, tombstone_id'));
     }
 }

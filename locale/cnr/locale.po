@@ -1950,7 +1950,7 @@ msgstr "Nadogradi OJS"
 
 msgid "installer.reinstallAfterDatabaseError"
 msgstr ""
-"<strong>Upozorenje:<strong> Ako instalacija nije uspjela djelimično prilikom "
+"<strong>Upozorenje:</strong> Ako instalacija nije uspjela djelimično prilikom "
 "instalacije baze podataka mora ćete izbrisati vašu OJS bazu podataka ili "
 "tabele baze podataka prije ponovnog pokušaja instalacije baze podataka."
 
@@ -1994,7 +1994,7 @@ msgstr ""
 msgid "log.review.reviewDueDateSet"
 msgstr ""
 "Krajnji rok za {$round}. krug recenzije za prilog {$submissionId} za "
-"recenzenta {$reviewerName} je izmijenjen na {$dueDate}."
+"recenzenta {$reviewerName} je izmijenjen na {$reviewDueDate}."
 
 msgid "log.review.reviewRecommendationSet"
 msgstr ""

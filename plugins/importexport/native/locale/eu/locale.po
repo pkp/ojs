@@ -75,9 +75,6 @@ msgstr ""
 "{$scriptName} {$pluginName} import [xmlFileName] [journal_path]\n"
 "\tissue_id [issueId] section_abbrev [abbrev]\n"
 
-msgid "plugins.importexport.native.error.unknownSection"
-msgstr "{$param} atal ezezaguna"
-
 msgid "plugins.importexport.common.error.invalidFileExtension"
 msgstr "Fitxategi-luzapen baliogabea duen azaleko irudi bat zehaztu da."
 

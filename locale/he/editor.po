@@ -40,7 +40,7 @@ msgstr "אני"
 
 msgid "editor.publicIdentificationExists"
 msgstr ""
-"המזהה הציבורי '{publicIdentifier$}' כבר קיים עבור אובייקט אחר (גיליון, מאמר "
+"המזהה הציבורי '{$publicIdentifier}' כבר קיים עבור אובייקט אחר (גיליון, מאמר "
 "או קובץ). בחר מזהים ייחודיים בכתב עת שלך."
 
 msgid "editor.submissionArchive.noSubmissions"
@@ -67,16 +67,16 @@ msgid "editor.notifyUsers"
 msgstr "הודע למשתמשים"
 
 msgid "editor.notifyUsers.allReaders"
-msgstr "כל הקוראים ({count$} משתמשים)"
+msgstr "כל הקוראים ({$count} משתמשים)"
 
 msgid "editor.notifyUsers.allAuthors"
-msgstr "כל המחברים שפורסמו ({count$} משתמשים)"
+msgstr "כל המחברים שפורסמו ({$count} משתמשים)"
 
 msgid "editor.notifyUsers.allIndividualSubscribers"
-msgstr "כל המנויים הפרטיים ({count$} משתמשים)"
+msgstr "כל המנויים הפרטיים ({$count} משתמשים)"
 
 msgid "editor.notifyUsers.allInstitutionalSubscribers"
-msgstr "כל המנויים המוסדיים ({count$} משתמשים)"
+msgstr "כל המנויים המוסדיים ({$count} משתמשים)"
 
 msgid "editor.notifyUsers.inProgress"
 msgstr "מודיע למשתמשים ..."
@@ -85,12 +85,12 @@ msgid "editor.usersNotified"
 msgstr "משתמשים קיבלו הודעה"
 
 msgid "editor.notifyUsers.allUsers"
-msgstr "שלח הודעה זו לכל המשתמשים הקשורים לכתב עת זה ({count$} משתמשים)"
+msgstr "שלח הודעה זו לכל המשתמשים הקשורים לכתב עת זה ({$count} משתמשים)"
 
 msgid "editor.notifyUsers.interestedUsers"
 msgstr ""
 "שלח הודעה זו למשתמשים הקשורים לכתב עת זה שציינו כי הם רוצים לקבל עדכונים "
-"({count$} משתמשים)"
+"({$count} משתמשים)"
 
 msgid "editor.notifyUsers.includeToc"
 msgstr "כלול את תוכן העניינים מגליון זה:"
@@ -102,7 +102,7 @@ msgid "editor.issues.createIssue"
 msgstr "צור גיליון"
 
 msgid "editor.issues.editIssue"
-msgstr "ניהול גיליון: {issueIdentification$}"
+msgstr "ניהול גיליון: {$issueIdentification}"
 
 msgid "editor.issues.currentIssue"
 msgstr "גיליון נוכחי"
@@ -461,7 +461,7 @@ msgstr ""
 
 msgid "editor.publicIdentificationExistsForTheSameType"
 msgstr ""
-"המזהה הציבורי '{publicIdentifier$}' כבר קיים עבור אובייקט אחר מאותו סוג. בחר "
+"המזהה הציבורי '{$publicIdentifier}' כבר קיים עבור אובייקט אחר מאותו סוג. בחר "
 "מזהים ייחודיים לאובייקטים מאותו סוג בכתב העת."
 
 msgid "editor.article.coverImage"

@@ -65,7 +65,7 @@ class OrcidWork extends PKPOrcidWork
     {
         $ids = [];
 
-        $issueDoiObject = $this->issue->getData('doiObject');
+        $issueDoiObject = $this->issue?->getData('doiObject');
         if ($issueDoiObject) {
             $ids[] = [
                 'external-id-type' => self::PUBID_TO_ORCID_EXT_ID['doi'],
