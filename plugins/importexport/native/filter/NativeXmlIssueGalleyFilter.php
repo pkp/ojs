@@ -136,8 +136,15 @@ class NativeXmlIssueGalleyFilter extends \PKP\plugins\importexport\native\filter
                                     case 'date_modified': $issueFile->setDateModified($o->textContent);
                                         break;
                                     case 'embed':
+                                        $fileContent = base64_decode($o->textContent, true);
+
+                                        if ($fileContent === false || $issueFile->getServerFileName() == '') {
+                                            $deployment->addError(Application::ASSOC_TYPE_ISSUE, $issue->getId(), __('plugins.importexport.common.error.import.issueGalleyFileMissing'));
+                                            return null;
+                                        }
+
                                         $filePath = $issueFileManager->getFilesDir() . $issueFileManager->contentTypeToPath($issueFile->getContentType()) . '/' . $issueFile->getServerFileName();
-                                        $issueFileManager->writeFile($filePath, base64_decode($o->textContent));
+                                        $issueFileManager->writeFile($filePath, $fileContent);
                                         break;
                                 }
                             }
