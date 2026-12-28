@@ -105,44 +105,43 @@ class NativeXmlIssueGalleyFilter extends \PKP\plugins\importexport\native\filter
                         $issueFileDao = DAORegistry::getDAO('IssueFileDAO'); /** @var IssueFileDAO $issueFileDao */
                         $issueFile = $issueFileDao->newDataObject();
                         $issueFile->setIssueId($issue->getId());
+                        $issueFileManager = new IssueFileManager($issue->getId());
+                        $fileContent = '';
 
                         for ($o = $n->firstChild; $o !== null; $o = $o->nextSibling) {
                             if ($o instanceof DOMElement) {
                                 switch ($o->tagName) {
-                                    case 'file_name':
-                                        $issueFile->setServerFileName(trim(
-                                            preg_replace(
-                                                "/[^a-z0-9\.\-]+/",
-                                                "",
-                                                str_replace(
-                                                    [' ', '_', ':'],
-                                                    '-',
-                                                    strtolower($o->textContent)
-                                                )
-                                            )
-                                        ));
-                                        break;
                                     case 'file_type': $issueFile->setFileType($o->textContent);
                                         break;
                                     case 'file_size': $issueFile->setFileSize($o->textContent);
                                         break;
                                     case 'content_type': $issueFile->setContentType((int)$o->textContent);
                                         break;
-                                    case 'original_file_name': $issueFile->setOriginalFileName($o->textContent);
+                                    case 'original_file_name': $issueFile->setOriginalFileName($issueFileManager->truncateFileName($o->textContent, 127));
                                         break;
                                     case 'date_uploaded': $issueFile->setDateUploaded($o->textContent);
                                         break;
                                     case 'date_modified': $issueFile->setDateModified($o->textContent);
                                         break;
                                     case 'embed':
-                                        $issueFileManager = new IssueFileManager($issue->getId());
-                                        $filePath = $issueFileManager->getFilesDir() . $issueFileManager->contentTypeToPath($issueFile->getContentType()) . '/' . $issueFile->getServerFileName();
-                                        $issueFileManager->writeFile($filePath, base64_decode($o->textContent));
+                                        $fileContent = base64_decode($o->textContent, true);
                                         break;
                                 }
                             }
                         }
+
+                        if ((string) $fileContent === '') {
+                            $deployment->addError(Application::ASSOC_TYPE_ISSUE, $issue->getId(), __('plugins.importexport.common.error.import.issueGalleyFileMissing'));
+                            return null;
+                        }
+
+                        // Name the stored file as an upload does (IssueFileManager::fromTemporaryFile())
+                        $issueFile->setServerFileName('');
                         $issueFileId = $issueFileDao->insertObject($issueFile);
+                        $issueFile->setServerFileName($issue->getId() . '-' . $issueFileId . '-' . $issueFileManager->contentTypeToAbbrev($issueFile->getContentType()) . '.' . $issueFileManager->parseFileExtension($issueFile->getOriginalFileName()));
+                        $filePath = $issueFileManager->getFilesDir() . $issueFileManager->contentTypeToPath($issueFile->getContentType()) . '/' . $issueFile->getServerFileName();
+                        $issueFileManager->writeFile($filePath, $fileContent);
+                        $issueFileDao->updateObject($issueFile);
                         $issueGalley->setFileId($issueFileId);
                         break;
                 }
