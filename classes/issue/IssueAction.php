@@ -151,7 +151,7 @@ class IssueAction
     {
         $subscriptionDao = DAORegistry::getDAO('InstitutionalSubscriptionDAO'); /** @var InstitutionalSubscriptionDAO $subscriptionDao */
         $result = false;
-        if (isset($journal)) {
+        if (isset($journal) && $journal->getData('publishingMode') == Journal::PUBLISHING_MODE_SUBSCRIPTION) {
             $result = $subscriptionDao->isValidInstitutionalSubscription($request->getRemoteDomain(), $request->getRemoteAddr(), $journal->getId());
 
             // If no valid subscription, check if there is an expired subscription
