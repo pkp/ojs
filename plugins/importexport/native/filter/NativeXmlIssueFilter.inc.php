@@ -215,7 +215,7 @@ class NativeXmlIssueFilter extends NativeImportFilter {
 	 */
 	function parseIssueGalley($n, $issue) {
 		$filterDao = DAORegistry::getDAO('FilterDAO'); /* @var $filterDao FilterDAO */
-		$importFilters = $filterDao->getObjectsByGroup('native-xml=>IssueGalley');
+		$importFilters = $filterDao->getObjectsByGroup('native-xml=>issuegalley');
 		assert(count($importFilters)==1); // Assert only a single unserialization filter
 		$importFilter = array_shift($importFilters);
 		$importFilter->setDeployment($this->getDeployment());
