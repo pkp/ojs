@@ -77,13 +77,13 @@ class SubmissionController extends \PKP\API\v1\submissions\PKPSubmissionControll
                 Role::ROLE_ID_SITE_ADMIN,
                 Role::ROLE_ID_ASSISTANT
             ]),
-        ])->group(function () {
+        ])->group(function (): void {
             Route::get(
                 '{submissionId}/publications/{publicationId}/issueAssignmentStatus',
                 $this->getIssueAssignmentStatus(...)
             )->name('submission.publication.issue.assignmentStatus');
 
-            Route::prefix('{submissionId}/publications/{publicationId}/_components')->group(function () {
+            Route::prefix('{submissionId}/publications/{publicationId}/_components')->group(function (): void {
                 Route::get('issue', $this->getPublicationIssueForm(...))->name('submission.publication._components.issue');
                 Route::get('submissionPayment', $this->getSubmissionPaymentForm(...))->name('submission.publication._components.submissionPayment');
 

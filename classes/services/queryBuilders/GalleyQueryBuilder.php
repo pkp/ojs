@@ -86,8 +86,8 @@ class GalleyQueryBuilder implements EntityQueryBuilderInterface
         }
 
         // Contexts
-        $q->when($this->contextIds !== null, function (Builder $q) {
-            $q->whereIn('g.galley_id', function (Builder $q) {
+        $q->when($this->contextIds !== null, function (Builder $q): void {
+            $q->whereIn('g.galley_id', function (Builder $q): void {
                 $q->select('g.galley_id')
                     ->from('publication_galleys as g')
                     ->leftJoin('publications as p', 'p.publication_id', '=', 'g.publication_id')

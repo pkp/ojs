@@ -195,7 +195,7 @@ class StampJournalIdentityMetadata extends StampIdentityMetadataTool
             'issue',
             "issue {$issue->getId()}",
             fn () => $issue->stampContextIdentity($this->context),
-            function () use ($issue) {
+            function () use ($issue): void {
                 Repo::issue()->edit($issue, []);
                 Repo::doi()->markStale(Repo::doi()->getDoisForIssue($issue->getId()));
             }

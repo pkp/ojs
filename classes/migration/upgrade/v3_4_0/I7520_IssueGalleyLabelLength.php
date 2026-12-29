@@ -24,7 +24,7 @@ class I7520_IssueGalleyLabelLength extends \PKP\migration\Migration
      */
     public function up(): void
     {
-        Schema::table('issue_galleys', function (Blueprint $table) {
+        Schema::table('issue_galleys', function (Blueprint $table): void {
             $table->string('label', 255)->nullable()->change();
         });
     }
@@ -34,7 +34,7 @@ class I7520_IssueGalleyLabelLength extends \PKP\migration\Migration
      */
     public function down(): void
     {
-        Schema::table('issue_galleys', function (Blueprint $table) {
+        Schema::table('issue_galleys', function (Blueprint $table): void {
             $table->string('label', 32)->nullable()->change();
         });
     }

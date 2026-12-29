@@ -28,7 +28,7 @@ class OJSMigration extends \PKP\migration\Migration
     public function up(): void
     {
         // Journal sections.
-        Schema::create('sections', function (Blueprint $table) {
+        Schema::create('sections', function (Blueprint $table): void {
             $table->comment('A list of all sections into which submissions can be organized, forming the table of contents.');
             $table->bigInteger('section_id')->autoIncrement();
 
@@ -52,7 +52,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Section-specific settings
-        Schema::create('section_settings', function (Blueprint $table) {
+        Schema::create('section_settings', function (Blueprint $table): void {
             $table->comment('More data about sections, including localized properties like section titles.');
             $table->bigIncrements('section_setting_id');
 
@@ -68,7 +68,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Journal issues.
-        Schema::create('issues', function (Blueprint $table) {
+        Schema::create('issues', function (Blueprint $table): void {
             $table->comment('A list of all journal issues, with identifying information like year, number, volume, etc.');
             $table->bigInteger('issue_id')->autoIncrement();
 
@@ -101,7 +101,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Locale-specific issue data
-        Schema::create('issue_settings', function (Blueprint $table) {
+        Schema::create('issue_settings', function (Blueprint $table): void {
             $table->comment('More data about issues, including localized properties such as issue titles.');
             $table->bigIncrements('issue_setting_id');
 
@@ -123,7 +123,7 @@ class OJSMigration extends \PKP\migration\Migration
                 DB::unprepared("CREATE INDEX issue_settings_name_value ON issue_settings (setting_name, setting_value) WHERE setting_name IN ('medra::registeredDoi', 'datacite::registeredDoi')")
         };
 
-        Schema::create('issue_files', function (Blueprint $table) {
+        Schema::create('issue_files', function (Blueprint $table): void {
             $table->comment('Relationships between issues and issue files, such as cover images.');
             $table->bigInteger('file_id')->autoIncrement();
 
@@ -141,7 +141,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Issue galleys.
-        Schema::create('issue_galleys', function (Blueprint $table) {
+        Schema::create('issue_galleys', function (Blueprint $table): void {
             $table->comment('Issue galleys are representations of the entire issue in a single file, such as a complete issue PDF.');
             $table->bigInteger('galley_id')->autoIncrement();
 
@@ -163,7 +163,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Issue galley metadata.
-        Schema::create('issue_galley_settings', function (Blueprint $table) {
+        Schema::create('issue_galley_settings', function (Blueprint $table): void {
             $table->comment('More data about issue galleys, including localized content such as labels.');
             $table->bigIncrements('issue_galley_setting_id');
 
@@ -179,7 +179,7 @@ class OJSMigration extends \PKP\migration\Migration
             $table->unique(['galley_id', 'locale', 'setting_name'], 'issue_galley_settings_unique');
         });
 
-        Schema::create('custom_issue_orders', function (Blueprint $table) {
+        Schema::create('custom_issue_orders', function (Blueprint $table): void {
             $table->comment('Ordering information for the issue list, when custom issue ordering is specified.');
             $table->bigIncrements('custom_issue_order_id');
 
@@ -196,7 +196,7 @@ class OJSMigration extends \PKP\migration\Migration
             $table->unique(['issue_id'], 'custom_issue_orders_unique');
         });
 
-        Schema::create('custom_section_orders', function (Blueprint $table) {
+        Schema::create('custom_section_orders', function (Blueprint $table): void {
             $table->comment('Ordering information for sections within issues, when issue-specific section ordering is specified.');
             $table->bigIncrements('custom_section_order_id');
 
@@ -214,7 +214,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Publications
-        Schema::create('publications', function (Blueprint $table) {
+        Schema::create('publications', function (Blueprint $table): void {
             $table->comment('Each publication is one version of a submission.');
             $table->bigInteger('publication_id')->autoIncrement();
 
@@ -263,25 +263,25 @@ class OJSMigration extends \PKP\migration\Migration
         });
         // The following foreign key relationships are for tables defined in SubmissionsMigration
         // but they depend on publications to exist so are created here.
-        Schema::table('submissions', function (Blueprint $table) {
+        Schema::table('submissions', function (Blueprint $table): void {
             $table->foreign('current_publication_id', 'submissions_publication_id')->references('publication_id')->on('publications')->onDelete('set null');
             $table->index(['current_publication_id'], 'submissions_publication_id');
         });
-        Schema::table('publication_settings', function (Blueprint $table) {
+        Schema::table('publication_settings', function (Blueprint $table): void {
             $table->foreign('publication_id', 'publication_settings_publication_id')->references('publication_id')->on('publications')->onDelete('cascade');
             $table->index(['publication_id'], 'publication_settings_publication_id');
         });
-        Schema::table('authors', function (Blueprint $table) {
+        Schema::table('authors', function (Blueprint $table): void {
             $table->foreign('publication_id')->references('publication_id')->on('publications')->onDelete('cascade');
             $table->index(['publication_id'], 'authors_publication_id');
         });
-        Schema::table('review_rounds', function (Blueprint $table) {
+        Schema::table('review_rounds', function (Blueprint $table): void {
             $table->foreign('publication_id')->references('publication_id')->on('publications');
             $table->index(['publication_id'], 'review_rounds_publication_id');
         });
 
         // Publication galleys
-        Schema::create('publication_galleys', function (Blueprint $table) {
+        Schema::create('publication_galleys', function (Blueprint $table): void {
             $table->comment('Publication galleys are representations of a publication in a specific format, e.g. a PDF.');
             $table->bigInteger('galley_id')->autoIncrement();
             $table->string('locale', 28)->nullable();
@@ -309,7 +309,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Galley metadata.
-        Schema::create('publication_galley_settings', function (Blueprint $table) {
+        Schema::create('publication_galley_settings', function (Blueprint $table): void {
             $table->comment('More data about publication galleys, including localized content such as labels.');
             $table->bigIncrements('publication_galley_setting_id');
 
@@ -332,7 +332,7 @@ class OJSMigration extends \PKP\migration\Migration
         };
 
         // Subscription types.
-        Schema::create('subscription_types', function (Blueprint $table) {
+        Schema::create('subscription_types', function (Blueprint $table): void {
             $table->comment('Subscription types represent the kinds of subscriptions that a user or institution may have, such as an annual subscription or a discounted subscription.');
             $table->bigInteger('type_id')->autoIncrement();
 
@@ -351,7 +351,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Locale-specific subscription type data
-        Schema::create('subscription_type_settings', function (Blueprint $table) {
+        Schema::create('subscription_type_settings', function (Blueprint $table): void {
             $table->comment('More data about subscription types, including localized properties such as names.');
             $table->bigIncrements('subscription_type_setting_id');
 
@@ -368,7 +368,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Journal subscriptions.
-        Schema::create('subscriptions', function (Blueprint $table) {
+        Schema::create('subscriptions', function (Blueprint $table): void {
             $table->comment('A list of subscriptions, both institutional and individual, for journals that use subscription-based publishing.');
             $table->bigInteger('subscription_id')->autoIncrement();
 
@@ -393,7 +393,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Journal institutional subscriptions.
-        Schema::create('institutional_subscriptions', function (Blueprint $table) {
+        Schema::create('institutional_subscriptions', function (Blueprint $table): void {
             $table->comment('A list of institutional subscriptions, linking a subscription with an institution.');
             $table->bigInteger('institutional_subscription_id')->autoIncrement();
 
@@ -412,7 +412,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Logs queued (unfulfilled) payments.
-        Schema::create('queued_payments', function (Blueprint $table) {
+        Schema::create('queued_payments', function (Blueprint $table): void {
             $table->comment('Unfulfilled (queued) payments, i.e. payments that have not yet been completed via an online payment system.');
             $table->bigInteger('queued_payment_id')->autoIncrement();
             $table->datetime('date_created');
@@ -422,7 +422,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Logs completed (fulfilled) payments.
-        Schema::create('completed_payments', function (Blueprint $table) {
+        Schema::create('completed_payments', function (Blueprint $table): void {
             $table->comment('A list of completed (fulfilled) payments relating to a payment type such as a subscription payment.');
             $table->bigInteger('completed_payment_id')->autoIncrement();
             $table->datetime('timestamp');
@@ -443,7 +443,7 @@ class OJSMigration extends \PKP\migration\Migration
         });
 
         // Add additional foreign key constraints once all tables have been created
-        Schema::table('journals', function (Blueprint $table) {
+        Schema::table('journals', function (Blueprint $table): void {
             $table->foreign('current_issue_id')->references('issue_id')->on('issues')->onDelete('set null');
             $table->index(['current_issue_id'], 'journals_issue_id');
         });

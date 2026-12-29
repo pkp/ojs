@@ -46,7 +46,7 @@ class HomepageBlocksRegistry extends \PKP\view\HomepageBlocksRegistry
             new HomepageBlock(
                 component: 'homepage-blocks.latest-articles',
                 title: __('submissions.published.latest'),
-                loader: function (?Context $context) {
+                loader: function (?Context $context): void {
                     $collector = Repo::submission()
                         ->getCollector()
                         ->filterByLatestPublished(true)
@@ -94,7 +94,7 @@ class HomepageBlocksRegistry extends \PKP\view\HomepageBlocksRegistry
                 component: 'homepage-blocks.latest-articles-by-category',
                 title: __('submissions.published.latestByCategory'),
                 forSite: false,
-                loader: function (Context $context) {
+                loader: function (Context $context): void {
                     $latestPublicationsByCategory = $this->getCategories($context)
                         ->map(function (Category $category) use ($context) {
                             return [
@@ -124,7 +124,7 @@ class HomepageBlocksRegistry extends \PKP\view\HomepageBlocksRegistry
             new HomepageBlock(
                 component: 'homepage-blocks.search',
                 title: __('common.search'),
-                loader: function (?Context $context) {
+                loader: function (?Context $context): void {
                     $count = Repo::submission()
                         ->getCollector()
                         ->filterByStatus([Submission::STATUS_PUBLISHED])
@@ -160,7 +160,7 @@ class HomepageBlocksRegistry extends \PKP\view\HomepageBlocksRegistry
                 component: 'homepage-blocks.categories',
                 title: __('submissions.browseByCategory'),
                 forSite: false,
-                loader: function (Context $context) {
+                loader: function (Context $context): void {
                     $categories = $this->getCategories($context);
                     $templateMgr = TemplateManager::getManager(Application::get()->getRequest());
                     $templateMgr->assign([
@@ -178,7 +178,7 @@ class HomepageBlocksRegistry extends \PKP\view\HomepageBlocksRegistry
             new HomepageBlock(
                 component: 'homepage-blocks.recent-issues',
                 title: __('issues.recentIssues'),
-                loader: function (?Context $context) {
+                loader: function (?Context $context): void {
                     $issues = Repo::issue()
                         ->getCollector()
                         ->filterByPublished(true)

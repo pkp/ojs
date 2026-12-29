@@ -19,7 +19,7 @@ class I7264_UpdateEmailTemplates extends \PKP\migration\upgrade\v3_4_0\I7264_Upd
     protected function oldNewVariablesMap(): array
     {
         $oldNewVariablesMap = parent::oldNewVariablesMap();
-        array_walk_recursive($oldNewVariablesMap, function (&$newVariable, $oldVariable) {
+        array_walk_recursive($oldNewVariablesMap, function (&$newVariable, $oldVariable): void {
             if ($newVariable === 'contextName') {
                 $newVariable = 'journalName';
             } elseif ($newVariable === 'contextUrl') {

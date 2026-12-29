@@ -48,7 +48,7 @@ class StatsPublicationQueryBuilder extends PKPStatsPublicationQueryBuilder
             $issueSubmissionIds = DB::table('publications as p')->select('p.submission_id')->distinct()
                 ->where('p.status', Publication::STATUS_PUBLISHED)
                 ->whereIn('p.issue_id', $this->issueIds);
-            $q->joinSub($issueSubmissionIds, 'is', function ($join) {
+            $q->joinSub($issueSubmissionIds, 'is', function ($join): void {
                 $join->on('metrics_submission.' . PKPStatisticsHelper::STATISTICS_DIMENSION_SUBMISSION_ID, '=', 'is.submission_id');
             });
         }

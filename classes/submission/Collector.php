@@ -76,7 +76,7 @@ class Collector extends \PKP\submission\Collector
 
         // By issue IDs
         if (is_array($this->issueIds)) {
-            $q->whereIn('s.submission_id', function ($query) {
+            $q->whereIn('s.submission_id', function ($query): void {
                 $query->select('p.submission_id')
                     ->from('publications as p')
                     ->whereIn('p.issue_id', $this->issueIds)
@@ -89,7 +89,7 @@ class Collector extends \PKP\submission\Collector
 
         // By section IDs
         if (is_array($this->sectionIds)) {
-            $q->whereIn('s.submission_id', function ($query) {
+            $q->whereIn('s.submission_id', function ($query): void {
                 $query->select('p.submission_id')
                     ->from('publications as p')
                     ->whereIn('p.section_id', $this->sectionIds);
@@ -127,7 +127,7 @@ class Collector extends \PKP\submission\Collector
      */
     protected function addDoiStatusFilterToQuery(Builder $q)
     {
-        $q->whereIn('s.current_publication_id', function (Builder $q) {
+        $q->whereIn('s.current_publication_id', function (Builder $q): void {
             $q->select('current_p.publication_id')
                 ->from('publications as current_p')
                 ->leftJoin('publication_galleys as current_g', 'current_g.publication_id', '=', 'current_p.publication_id')
@@ -143,36 +143,36 @@ class Collector extends \PKP\submission\Collector
      */
     protected function addHasDoisFilterToQuery(Builder $q)
     {
-        $q->whereIn('s.current_publication_id', function (Builder $q) {
+        $q->whereIn('s.current_publication_id', function (Builder $q): void {
             $q->select('current_p.publication_id')
                 ->from('publications', 'current_p')
                 ->leftJoin('submissions as current_s', 'current_s.current_publication_id', '=', 'current_p.publication_id')
                 ->leftJoin('publication_galleys as current_g', 'current_g.publication_id', '=', 'current_p.publication_id')
                 ->leftJoin('review_rounds as current_rr', 'current_rr.publication_id', '=', 'current_p.publication_id')
                 ->leftJoin('review_assignments as current_ra', 'current_ra.review_round_id', '=', 'current_rr.review_round_id')
-                ->where(function (Builder $q) {
-                    $q->when($this->hasDois === true, function (Builder $q) {
-                        $q->when(in_array(Repo::doi()::TYPE_PUBLICATION, $this->enabledDoiTypes), function (Builder $q) {
+                ->where(function (Builder $q): void {
+                    $q->when($this->hasDois === true, function (Builder $q): void {
+                        $q->when(in_array(Repo::doi()::TYPE_PUBLICATION, $this->enabledDoiTypes), function (Builder $q): void {
                             $q->orWhereNotNull('current_p.doi_id');
                         });
-                        $q->when(in_array(Repo::doi()::TYPE_REPRESENTATION, $this->enabledDoiTypes), function (Builder $q) {
+                        $q->when(in_array(Repo::doi()::TYPE_REPRESENTATION, $this->enabledDoiTypes), function (Builder $q): void {
                             $q->orWhereNotNull('current_g.doi_id');
                         });
-                        $q->when(in_array(Repo::doi()::TYPE_PEER_REVIEW, $this->enabledDoiTypes), function (Builder $q) {
+                        $q->when(in_array(Repo::doi()::TYPE_PEER_REVIEW, $this->enabledDoiTypes), function (Builder $q): void {
                             $q->orWhereNotNull('current_ra.doi_id');
                         });
                     });
-                    $q->when($this->hasDois === false, function (Builder $q) {
-                        $q->when(in_array(Repo::doi()::TYPE_PUBLICATION, $this->enabledDoiTypes), function (Builder $q) {
+                    $q->when($this->hasDois === false, function (Builder $q): void {
+                        $q->when(in_array(Repo::doi()::TYPE_PUBLICATION, $this->enabledDoiTypes), function (Builder $q): void {
                             $q->orWhereNull('current_p.doi_id');
                         });
-                        $q->when(in_array(Repo::doi()::TYPE_REPRESENTATION, $this->enabledDoiTypes), function (Builder $q) {
-                            $q->orWhere(function (Builder $q) {
+                        $q->when(in_array(Repo::doi()::TYPE_REPRESENTATION, $this->enabledDoiTypes), function (Builder $q): void {
+                            $q->orWhere(function (Builder $q): void {
                                 $q->whereNull('current_g.doi_id');
                                 $q->whereNotNull('current_g.galley_id');
                             });
                         });
-                        $q->when(in_array(Repo::doi()::TYPE_PEER_REVIEW, $this->enabledDoiTypes), function (Builder $q) {
+                        $q->when(in_array(Repo::doi()::TYPE_PEER_REVIEW, $this->enabledDoiTypes), function (Builder $q): void {
                             $q->orWhereNull('current_ra.doi_id');
                         });
                     });
@@ -192,7 +192,7 @@ class Collector extends \PKP\submission\Collector
         if ($this->inEditingOrPublished) {
             $this->addInEditingPublishedOrWithDoisToQuery($q);
         } else {
-            $q->where(function (Builder $q) {
+            $q->where(function (Builder $q): void {
                 $q->where('s.status', '!=', Submission::STATUS_DECLINED)
                     ->orWhere(fn (Builder $q) => $this->addInEditingPublishedOrWithDoisToQuery($q));
             });
@@ -204,9 +204,9 @@ class Collector extends \PKP\submission\Collector
      */
     protected function addInEditingPublishedOrWithDoisToQuery(Builder $q): void
     {
-        $q->where(function (Builder $q) {
+        $q->where(function (Builder $q): void {
             $q->whereIn('s.stage_id', [WORKFLOW_STAGE_ID_EDITING, WORKFLOW_STAGE_ID_PRODUCTION])
-                ->orWhereIn('s.submission_id', function (Builder $q) {
+                ->orWhereIn('s.submission_id', function (Builder $q): void {
                     $q->select('pOnDoiPage.submission_id')
                         ->from('publications as pOnDoiPage');
 
@@ -226,7 +226,7 @@ class Collector extends \PKP\submission\Collector
                     // Join review-related tables if TYPE_PEER_REVIEW is enabled
                     $q->when(
                         in_array(Repo::doi()::TYPE_PEER_REVIEW, $this->enabledDoiTypes),
-                        function (Builder $q) {
+                        function (Builder $q): void {
                             // Join review_rounds (needed for peer review)
                             $q->leftJoin(
                                 'review_rounds as rrOnDoiPage',
@@ -244,7 +244,7 @@ class Collector extends \PKP\submission\Collector
                     );
 
                     // PHASE 2: Apply WHERE conditions (after all joins are established)
-                    $q->where(function (Builder $q) {
+                    $q->where(function (Builder $q): void {
                         // Base condition: published publications
                         $q->where('pOnDoiPage.status', '=', Publication::STATUS_PUBLISHED);
 
@@ -283,15 +283,15 @@ class Collector extends \PKP\submission\Collector
     /** @copydoc PKP/classes/submission/Collector::addFilterByAssociatedDoiIdsToQuery() */
     protected function addFilterByAssociatedDoiIdsToQuery(Builder $q)
     {
-        $q->whereIn('s.submission_id', function (Builder $query) {
+        $q->whereIn('s.submission_id', function (Builder $query): void {
             $context = Application::get()->getRequest()->getContext();
 
             // Does two things:
             // 1 - Defaults to empty result when no DOIs are enabled.
             // 2 - Ensures that the union clause can be safely used if the query with the union clause is the only one that is executed.
             $query->selectRaw('NULL AS submission_id')->whereRaw('1 = 0');
-            $query->when($context->isDoiTypeEnabled(Repo::doi()::TYPE_REPRESENTATION), function (Builder $q) {
-                $q->union(function (Builder $q) {
+            $query->when($context->isDoiTypeEnabled(Repo::doi()::TYPE_REPRESENTATION), function (Builder $q): void {
+                $q->union(function (Builder $q): void {
                     $q->select('p.submission_id')
                         ->from('publication_galleys AS g')
                         ->join('dois AS d', 'g.doi_id', '=', 'd.doi_id')
@@ -299,16 +299,16 @@ class Collector extends \PKP\submission\Collector
                         ->whereLike('d.doi', "{$this->searchPhrase}%");
                 });
             })
-                ->when($context->isDoiTypeEnabled(Repo::doi()::TYPE_PUBLICATION), function (Builder $q) {
-                    $q->union(function (Builder $q) {
+                ->when($context->isDoiTypeEnabled(Repo::doi()::TYPE_PUBLICATION), function (Builder $q): void {
+                    $q->union(function (Builder $q): void {
                         $q->select('p.submission_id')
                             ->from('publications AS p')
                             ->join('dois AS d', 'p.doi_id', '=', 'd.doi_id')
                             ->whereLike('d.doi', "{$this->searchPhrase}%");
                     });
                 })
-                ->when($context->isDoiTypeEnabled(Repo::doi()::TYPE_PEER_REVIEW), function (Builder $q) {
-                    $q->union(function (Builder $q) {
+                ->when($context->isDoiTypeEnabled(Repo::doi()::TYPE_PEER_REVIEW), function (Builder $q): void {
+                    $q->union(function (Builder $q): void {
                         $q->select('p.submission_id')
                             ->from('review_assignments AS ra')
                             ->join('dois AS d', 'ra.doi_id', '=', 'd.doi_id')

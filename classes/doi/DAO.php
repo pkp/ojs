@@ -48,10 +48,10 @@ class DAO extends \PKP\doi\DAO
             // A review DOI can be depositable on its own, e.g. when the review is confirmed after the article was deposited
             ->leftJoin('review_assignments as dra', 'dra.doi_id', '=', 'd.doi_id')
             ->where('d.context_id', '=', $context->getId())
-            ->where(function (Builder $q) use ($enabledDoiTypes, $doiVersioning) {
+            ->where(function (Builder $q) use ($enabledDoiTypes, $doiVersioning): void {
                 // Publication DOIs
-                $q->when(in_array(Repo::doi()::TYPE_PUBLICATION, $enabledDoiTypes), function (Builder $q) use ($doiVersioning) {
-                    $q->whereIn('d.doi_id', function (Builder $q) use ($doiVersioning) {
+                $q->when(in_array(Repo::doi()::TYPE_PUBLICATION, $enabledDoiTypes), function (Builder $q) use ($doiVersioning): void {
+                    $q->whereIn('d.doi_id', function (Builder $q) use ($doiVersioning): void {
                         $q->select('p.doi_id')
                             ->from('publications', 'p')
                             ->whereNotNull('p.doi_id')
@@ -60,8 +60,8 @@ class DAO extends \PKP\doi\DAO
                     });
                 })
                     // Galley DOIs
-                    ->when(in_array(Repo::doi()::TYPE_REPRESENTATION, $enabledDoiTypes), function (Builder $q) use ($doiVersioning) {
-                        $q->orWhereIn('d.doi_id', function (Builder $q) use ($doiVersioning) {
+                    ->when(in_array(Repo::doi()::TYPE_REPRESENTATION, $enabledDoiTypes), function (Builder $q) use ($doiVersioning): void {
+                        $q->orWhereIn('d.doi_id', function (Builder $q) use ($doiVersioning): void {
                             $q->select('g.doi_id')
                                 ->from('publication_galleys', 'g')
                                 ->join('publications as p', 'g.publication_id', '=', 'p.publication_id')
@@ -71,8 +71,8 @@ class DAO extends \PKP\doi\DAO
                         });
                     })
                     // Peer Review DOIs
-                    ->when(in_array(Repo::doi()::TYPE_PEER_REVIEW, $enabledDoiTypes), function (Builder $q) {
-                        $q->orWhereIn('d.doi_id', function (Builder $q) {
+                    ->when(in_array(Repo::doi()::TYPE_PEER_REVIEW, $enabledDoiTypes), function (Builder $q): void {
+                        $q->orWhereIn('d.doi_id', function (Builder $q): void {
                             $q->select('ra.doi_id')
                                 ->from('review_assignments', 'ra')
                                 ->leftJoin('review_rounds as rr', 'ra.review_round_id', '=', 'rr.review_round_id')

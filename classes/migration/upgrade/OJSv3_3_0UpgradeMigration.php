@@ -118,7 +118,7 @@ class OJSv3_3_0UpgradeMigration extends \PKP\migration\upgrade\PKPv3_3_0UpgradeM
     {
         parent::migrateSubmissionFiles();
 
-        Schema::table('publication_galleys', function (Blueprint $table) {
+        Schema::table('publication_galleys', function (Blueprint $table): void {
             $table->renameColumn('file_id', 'submission_file_id');
         });
         DB::statement('UPDATE publication_galleys SET submission_file_id = NULL WHERE submission_file_id = 0');
@@ -134,7 +134,7 @@ class OJSv3_3_0UpgradeMigration extends \PKP\migration\upgrade\PKPv3_3_0UpgradeM
             DB::table('publication_galleys')->where('galley_id', '=', $galleyId)->delete();
         }
 
-        Schema::table('publication_galleys', function (Blueprint $table) {
+        Schema::table('publication_galleys', function (Blueprint $table): void {
             $table->bigInteger('submission_file_id')->nullable()->unsigned()->change();
             $table->foreign('submission_file_id')->references('submission_file_id')->on('submission_files');
         });

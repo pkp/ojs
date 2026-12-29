@@ -32,7 +32,7 @@ class Collector extends PKPCollector
         $qb = parent::getQueryBuilder();
 
         // add OJS-specific filter
-        $qb->when($this->issueIds !== null, function (Builder $qb) {
+        $qb->when($this->issueIds !== null, function (Builder $qb): void {
             $qb->whereIn('p.issue_id', $this->issueIds);
         });
 

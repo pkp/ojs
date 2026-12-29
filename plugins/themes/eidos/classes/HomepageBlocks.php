@@ -50,7 +50,7 @@ class HomepageBlocks
                 component: 'homepage-blocks.issue-toc',
                 title: __('manager.homepageBlocks.issueToc'),
                 forSite: false,
-                loader: function () {
+                loader: function (): void {
                     $templateMgr = TemplateManager::getManager(Application::get()->getRequest());
                     $templateMgr->assign([
                         'showArticleGalleysInToc' => false,

@@ -154,13 +154,13 @@ class I11241_MissingDecisionConstantsUpdate extends \PKP\migration\upgrade\v3_4_
             ->where('edit_decisions.decision', 8)
             ->whereNull('edit_decisions.updated_at')
             ->where('edit_decisions.date_decided', '<', $firstVersionOf34->date_installed)
-            ->whereExists(function ($query) {
+            ->whereExists(function ($query): void {
                 $query->select(DB::raw(1))
                     ->from('review_rounds')
                     ->whereColumn('review_rounds.submission_id', 'edit_decisions.submission_id')
                     ->where('review_rounds.stage_id', WORKFLOW_STAGE_ID_EXTERNAL_REVIEW);
             })
-            ->whereNotExists(function ($query) use ($firstVersionOf34) {
+            ->whereNotExists(function ($query) use ($firstVersionOf34): void {
                 // If a LATER decision=8 at stage_id=1 exists for the same submission,
                 // then this row was an earlier INITIAL_DECLINE — not the final
                 // EXTERNAL_REVIEW that triggered the review
@@ -177,7 +177,7 @@ class I11241_MissingDecisionConstantsUpdate extends \PKP\migration\upgrade\v3_4_
             // prior application of this logic. Skip it so a genuine INITIAL_DECLINE
             // is not relabeled. The pre-3.4 date filter keeps a legitimate post-3.4
             // EXTERNAL_REVIEW (decision=3) from tripping this.
-            ->whereNotExists(function ($query) use ($firstVersionOf34) {
+            ->whereNotExists(function ($query) use ($firstVersionOf34): void {
                 $query->select(DB::raw(1))
                     ->from('edit_decisions as existing_er')
                     ->whereColumn('existing_er.submission_id', 'edit_decisions.submission_id')
@@ -189,7 +189,7 @@ class I11241_MissingDecisionConstantsUpdate extends \PKP\migration\upgrade\v3_4_
 
         $externalReviewIds
             ->chunk(1000)
-            ->each(function ($chunk) {
+            ->each(function ($chunk): void {
                 DB::table('edit_decisions')
                     ->whereIn('edit_decision_id', $chunk->all())
                     ->update([

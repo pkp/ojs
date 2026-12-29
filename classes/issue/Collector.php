@@ -482,15 +482,15 @@ class Collector implements CollectorInterface
             if ($isSearchPhraseDoi) {
                 $q->when(
                     Application::get()->getRequest()->getContext()->isDoiTypeEnabled(Repo::doi()::TYPE_ISSUE),
-                    function (Builder $query) {
-                        $query->whereIn('i.issue_id', function (Builder $query) {
+                    function (Builder $query): void {
+                        $query->whereIn('i.issue_id', function (Builder $query): void {
                             $query->select('is.issue_id')
                                 ->from('issues as is')
                                 ->join('dois AS d', 'is.doi_id', '=', 'd.doi_id')
                                 ->whereLike('d.doi', "{$this->searchPhrase}%");
                         });
                     },
-                    function (Builder $query) {
+                    function (Builder $query): void {
                         // Default to empty result if searching by DOI when issue DOI is not enabled.
                         $query->whereRaw('1 = 0');
                     }
@@ -499,7 +499,7 @@ class Collector implements CollectorInterface
         }
 
         // Ordering for query-builder-based and legacy-based orderings
-        $q->when($this->resultOrderings !== null, function (Builder $q) {
+        $q->when($this->resultOrderings !== null, function (Builder $q): void {
             foreach ($this->resultOrderings as $resultOrdering) {
                 if ($resultOrdering['orderBy'] === static::ORDER_CURRENT_ISSUE) {
                     // Custom query to order by current issue status from the journals table

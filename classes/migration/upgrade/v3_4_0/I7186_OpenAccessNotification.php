@@ -28,7 +28,7 @@ class I7186_OpenAccessNotification extends Migration
     public function up(): void
     {
         $userIds = DB::table('users')
-            ->whereNotIn('user_id', function (Builder $query) {
+            ->whereNotIn('user_id', function (Builder $query): void {
                 $query->select('user_id')
                     ->from('user_settings')
                     ->where('setting_name', 'openAccessNotification')

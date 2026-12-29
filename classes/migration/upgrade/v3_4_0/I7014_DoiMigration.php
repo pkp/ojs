@@ -32,14 +32,14 @@ class I7014_DoiMigration extends PKPI7014_DoiMigration
         parent::up();
 
         // Add doiId to issue
-        Schema::table('issues', function (Blueprint $table) {
+        Schema::table('issues', function (Blueprint $table): void {
             $table->bigInteger('doi_id')->nullable();
             $table->foreign('doi_id')->references('doi_id')->on('dois')->nullOnDelete();
             $table->index(['doi_id'], 'issues_doi_id');
         });
 
         // Add doiId to galley
-        Schema::table('publication_galleys', function (Blueprint $table) {
+        Schema::table('publication_galleys', function (Blueprint $table): void {
             $table->bigInteger('doi_id')->nullable();
             $table->foreign('doi_id')->references('doi_id')->on('dois')->nullOnDelete();
             $table->index(['doi_id'], 'publication_galleys_doi_id');
@@ -119,7 +119,7 @@ class I7014_DoiMigration extends PKPI7014_DoiMigration
             ->whereIn('ss.setting_name', ['crossref::registeredDoi', 'crossref::status', 'crossref::batchId', 'crossref::failedMsg'])
             ->select(['ss.submission_id', 'ss.setting_name', 'ss.setting_value'])
             ->get()
-            ->each(function ($item) use (&$doisBySubmission) {
+            ->each(function ($item) use (&$doisBySubmission): void {
                 if (!isset($doisBySubmission[$item->submission_id])) {
                     return;
                 }
@@ -285,14 +285,14 @@ class I7014_DoiMigration extends PKPI7014_DoiMigration
 
         // If any Crossref settings are configured, assume plugin is in use and enable
         $contextsWithPluginEnabled = DB::table('journals')
-            ->whereIn('journal_id', function (Builder $q) {
+            ->whereIn('journal_id', function (Builder $q): void {
                 $q->select('context_id')
                     ->from('plugin_settings')
                     ->where('plugin_name', '=', 'crossrefexportplugin');
             })
             ->select(['journal_id'])
             ->get();
-        $contextsWithPluginEnabled->each(function ($item) {
+        $contextsWithPluginEnabled->each(function ($item): void {
             DB::table('plugin_settings')
                 ->insert(
                     [
@@ -307,7 +307,7 @@ class I7014_DoiMigration extends PKPI7014_DoiMigration
 
         // Enable automatic DOI deposit if configured
         $contextsWithAutomaticDeposit = DB::table('journals')
-            ->whereIn('journal_id', function (Builder $q) {
+            ->whereIn('journal_id', function (Builder $q): void {
                 $q->select(['context_id'])
                     ->from('plugin_settings')
                     ->where('plugin_name', '=', 'crossrefexportplugin')
@@ -316,7 +316,7 @@ class I7014_DoiMigration extends PKPI7014_DoiMigration
             })
             ->select(['journal_id'])
             ->get();
-        $contextsWithAutomaticDeposit->each(function ($item) {
+        $contextsWithAutomaticDeposit->each(function ($item): void {
             DB::table('journal_settings')
                 ->upsert(
                     [
@@ -553,14 +553,14 @@ class I7014_DoiMigration extends PKPI7014_DoiMigration
 
         // If any Datacite settings are configured, assume plugin is in use and enable
         $contextsWithPluginEnabled = DB::table('journals')
-            ->whereIn('journal_id', function (Builder $q) {
+            ->whereIn('journal_id', function (Builder $q): void {
                 $q->select('context_id')
                     ->from('plugin_settings')
                     ->where('plugin_name', '=', 'dataciteexportplugin');
             })
             ->select(['journal_id'])
             ->get();
-        $contextsWithPluginEnabled->each(function ($item) {
+        $contextsWithPluginEnabled->each(function ($item): void {
             DB::table('plugin_settings')
                 ->insert(
                     [
@@ -575,7 +575,7 @@ class I7014_DoiMigration extends PKPI7014_DoiMigration
 
         // Enable automatic DOI deposit if configured
         $contextsWithAutomaticDeposit = DB::table('journals')
-            ->whereIn('journal_id', function (Builder $q) {
+            ->whereIn('journal_id', function (Builder $q): void {
                 $q->select(['context_id'])
                     ->from('plugin_settings')
                     ->where('plugin_name', '=', 'dataciteexportplugin')
@@ -584,7 +584,7 @@ class I7014_DoiMigration extends PKPI7014_DoiMigration
             })
             ->select(['journal_id'])
             ->get();
-        $contextsWithAutomaticDeposit->each(function ($item) {
+        $contextsWithAutomaticDeposit->each(function ($item): void {
             DB::table('journal_settings')
                 ->upsert(
                     [
@@ -626,7 +626,7 @@ class I7014_DoiMigration extends PKPI7014_DoiMigration
             ->leftJoin('publication_galley_settings as pgss', 'pgss.galley_id', '=', 'pg.galley_id')
             ->where('pgss.setting_name', '=', 'pub-id::doi');
 
-        $q->chunkById(1000, function ($items) {
+        $q->chunkById(1000, function ($items): void {
             foreach ($items as $item) {
                 // Double-check to ensure a DOI object does not already exist for galley
                 if ($item->doi_id === null) {
@@ -654,7 +654,7 @@ class I7014_DoiMigration extends PKPI7014_DoiMigration
             ->leftJoin('issue_settings as iss', 'iss.issue_id', '=', 'i.issue_id')
             ->where('iss.setting_name', '=', 'pub-id::doi');
 
-        $q->chunkById(1000, function ($items) {
+        $q->chunkById(1000, function ($items): void {
             foreach ($items as $item) {
                 // Double-check to ensure a DOI object does not already exist for issue
                 if ($item->doi_id === null) {
