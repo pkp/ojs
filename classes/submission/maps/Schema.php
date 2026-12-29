@@ -189,7 +189,7 @@ class Schema extends \PKP\submission\maps\Schema
         // and currently has a published publication (any version stage) for Done to represent.
         if ($stageId !== WORKFLOW_STAGE_ID_DONE && $submission->getData('stageId') === $stageId) {
             $hasPublishedPublication = collect($submission->getData('publications'))
-                ->contains(fn (Publication $publication) => $publication->getData('status') === Publication::STATUS_PUBLISHED);
+                ->contains(fn (Publication $publication): bool => $publication->getData('status') === Publication::STATUS_PUBLISHED);
 
             if ($hasPublishedPublication && Repo::decision()->hasDoneHistory($submission->getId())) {
                 $decisionTypes[] = new ReturnToDone();
@@ -221,7 +221,7 @@ class Schema extends \PKP\submission\maps\Schema
 
         return $submissions->mapWithKeys(function ($submission) use ($issues, $publications, $issueIdsGroupedBySubmission) {
             $submissionIssueIds = collect($issueIdsGroupedBySubmission[$submission->getId()] ?? []);
-            return [$submission->getId() => $submissionIssueIds->mapWithKeys(fn ($id) => [$id => $issues->get($id)])];
+            return [$submission->getId() => $submissionIssueIds->mapWithKeys(fn ($id): array => [$id => $issues->get($id)])];
         });
     }
 
@@ -234,7 +234,7 @@ class Schema extends \PKP\submission\maps\Schema
     {
         /** @var Publication $latestScheduledPublication */
         $latestScheduledPublication = $publications
-            ->filter(fn ($publication) => $publication->getData('status') === Submission::STATUS_SCHEDULED)
+            ->filter(fn ($publication): bool => $publication->getData('status') === Submission::STATUS_SCHEDULED)
             ->sortByDesc(fn (Publication $publication) => $publication->getData('version'))
             ->first();
 

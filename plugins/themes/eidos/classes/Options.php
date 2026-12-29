@@ -491,7 +491,7 @@ class Options
             'label' => __('plugins.themes.eidos.option.homepageBlocks.label'),
             'description' => __('plugins.themes.eidos.option.homepageBlocks.description'),
             'options' => $blocks->map(
-                fn (HomepageBlock $block) => [
+                fn (HomepageBlock $block): array => [
                     'value' => $block->id,
                     'label' => $block->title,
                 ]
@@ -631,7 +631,7 @@ class Options
             'label' => __('plugins.themes.eidos.option.highlightArticleMetadata.label'),
             'description' => __('plugins.themes.eidos.option.highlightArticleMetadata.description'),
             'options' => $blocks->map(
-                fn (MetadataBlock $block) => [
+                fn (MetadataBlock $block): array => [
                     'value' => $block->id,
                     'label' => $block->title,
                 ]
@@ -660,7 +660,7 @@ class Options
             'label' => __('plugins.themes.eidos.option.sidebarArticleMetadata.label'),
             'description' => __('plugins.themes.eidos.option.sidebarArticleMetadata.description'),
             'options' => $blocks->map(
-                fn (MetadataBlock $block) => [
+                fn (MetadataBlock $block): array => [
                     'value' => $block->id,
                     'label' => $block->title,
                 ]

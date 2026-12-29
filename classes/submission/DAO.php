@@ -76,7 +76,7 @@ class DAO extends \PKP\submission\DAO
                 )
             )
             ->where('s.context_id', '=', $contextId)
-            ->whereIn('p.version_stage', array_map(fn (VersionStage $stage) => $stage->value, $versionStages))
+            ->whereIn('p.version_stage', array_map(fn (VersionStage $stage): string => $stage->value, $versionStages))
             ->where('p.status', '=', Publication::STATUS_PUBLISHED)
             ->when($ids !== null, fn (Builder $q) => $q->whereIn('s.submission_id', $ids))
             ->when($pubIdType != null, fn (Builder $q) => $q->where('pspidt.setting_name', '=', "pub-id::{$pubIdType}")->whereNotNull('pspidt.setting_value'))

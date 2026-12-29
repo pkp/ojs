@@ -98,7 +98,7 @@ class ReviewerRecommendationsListPanel extends ListPanel
         $data['visibleLocales'] = [$contextLocale];
 
         $data['supportedFormLocales'] = collect($this->locales)
-            ->sortBy([fn (array $a, array $b) => $b['key'] === $contextLocale ? 1 : -1])
+            ->sortBy([fn (array $a, array $b): int => $b['key'] === $contextLocale ? 1 : -1])
             ->values()
             ->toArray();
 
