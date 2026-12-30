@@ -22,6 +22,7 @@ use APP\issue\Issue;
 use APP\issue\IssueGalleyDAO;
 use APP\plugins\generic\datacite\DataciteExportDeployment;
 use APP\plugins\generic\datacite\DataciteExportPlugin;
+use APP\publication\enums\VersionStage;
 use APP\publication\Publication;
 use APP\submission\Submission;
 use DOMDocument;
@@ -36,6 +37,7 @@ use PKP\db\DAORegistry;
 use PKP\facades\Locale;
 use PKP\galley\Galley;
 use PKP\i18n\LocaleConversion;
+use PKP\publication\enums\UpdateType;
 use PKP\submission\Genre;
 use PKP\submission\GenreDAO;
 use PKP\submissionFile\SubmissionFile;
@@ -65,6 +67,9 @@ define('DATACITE_RELTYPE_HASPART', 'HasPart');
 define('DATACITE_RELTYPE_ISPARTOF', 'IsPartOf');
 define('DATACITE_RELTYPE_ISPREVIOUSVERSIONOF', 'IsPreviousVersionOf');
 define('DATACITE_RELTYPE_ISNEWVERSIONOF', 'IsNewVersionOf');
+define('DATACITE_RELTYPE_ISVERSIONOF', 'IsVersionOf');
+define('DATACITE_RELTYPE_HASVERSION', 'HasVersion');
+define('DATACITE_RELTYPE_OTHER', 'Other');
 define('DATACITE_RELTYPE_ISPUBLISHEDIN', 'IsPublishedIn');
 define('DATACITE_RELTYPE_ISSUPPLEMENTEDBY', 'IsSupplementedBy');
 define('DATACITE_RELTYPE_REFERENCES', 'References');
@@ -94,7 +99,7 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
     /**
      * @see Filter::process()
      *
-     * @param Issue|Submission|Galley $pubObject
+     * @param Issue|Publication|Galley $pubObject
      *
      */
     public function &process(&$pubObject): DOMDocument
@@ -111,19 +116,25 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         $cache = $plugin->getCache();
 
         // Get all objects
-        $issue = $article = $galley = $galleyFile = $doi = null;
+        $issue = $article = $publication = $galley = $galleyFile = $doi = null;
+
         if ($pubObject instanceof Issue) {
             $issue = $pubObject;
             if (!$cache->isCached('issues', $issue->getId())) {
                 $cache->add($issue, null);
             }
             $doi = $issue->getDoi();
-        } elseif ($pubObject instanceof Submission) {
-            $article = $pubObject;
-            if (!$cache->isCached('articles', $article->getId())) {
-                $cache->add($article, null);
+        } elseif ($pubObject instanceof Publication) {
+            $publication = $pubObject;
+            if ($cache->isCached('articles', $publication->getData('submissionId'))) {
+                $article = $cache->get('articles', $publication->getData('submissionId'));
+            } else {
+                $article = Repo::submission()->get($publication->getData('submissionId'));
+                if ($article) {
+                    $cache->add($article, null);
+                }
             }
-            $doi = $article->getCurrentPublication()->getDoi();
+            $doi = $publication->getDoi();
         } elseif ($pubObject instanceof Galley) {
             $galley = $pubObject;
             $galleyFile = Repo::submissionFile()->get($galley->getData('submissionFileId'));
@@ -150,8 +161,9 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
             }
             $doi = $galley->getDoi();
         }
+
         if (!$issue) {
-            $issueId = $article->getCurrentPublication()->getData('issueId');
+            $issueId = $publication->getData('issueId');
             if ($issueId) {
                 if ($cache->isCached('issues', $issueId)) {
                     $issue = $cache->get('issues', $issueId);
@@ -163,9 +175,6 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
                 }
             }
         }
-
-        // Get the most recently published version
-        $publication = $article ? $article->getCurrentPublication() : null;
 
         // Identify the object locale.
         $objectLocalePrecedence = $this->getObjectLocalePrecedence($context, $article, $publication, $galley);
@@ -235,12 +244,12 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         // Language
         $rootNode->appendChild($node = $doc->createElementNS($deployment->getNamespace(), 'language', LocaleConversion::toBcp47($objectLocalePrecedence[0])));
         // Resource Type
-        $resourceTypeNode = $this->createResourceTypeNode($doc, $issue, $article, $galley, $galleyFile);
+        $resourceTypeNode = $this->createResourceTypeNode($doc, $issue, $article, $publication, $galley, $galleyFile);
         if ($resourceTypeNode) {
             $rootNode->appendChild($resourceTypeNode);
         }
         // Alternate Identifiers
-        $rootNode->appendChild($this->createAlternateIdentifiersNode($doc, $issue, $article, $galley));
+        $rootNode->appendChild($this->createAlternateIdentifiersNode($doc, $issue, $article, $publication, $galley));
         // Related Identifiers
         $relatedIdentifiersNode = $this->createRelatedIdentifiersNode($doc, $issue, $article, $publication, $galley);
         if ($relatedIdentifiersNode) {
@@ -259,6 +268,10 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
                 $formatsNode->appendChild($node = $doc->createElementNS($deployment->getNamespace(), 'format', htmlspecialchars($format, ENT_COMPAT, 'UTF-8')));
                 $rootNode->appendChild($formatsNode);
             }
+        }
+        // Version
+        if ($pubObject instanceof Publication && $publication->getData('versionStage')) {
+            $rootNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'version', $publication->getData('versionMajor') . '.' . ($publication->getData('versionMinor') ?? 0)));
         }
         // Rights
         $rightsURL = $publication ? $publication->getData('licenseUrl') : $context->getData('licenseUrl');
@@ -610,10 +623,12 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
                         $dates[DATACITE_DATE_CREATED] = $createdDate;
                     }
                 }
-                // Accepted date (for galleys files): file uploaded.
-                $acceptedDate = $galleyFile->getData('createdAt');
-                if (!empty($acceptedDate)) {
-                    $dates[DATACITE_DATE_ACCEPTED] = $acceptedDate;
+                // Accepted date: the same as the galley's version, only for the Version of Record.
+                if ($article && !$this->isPreprint($publication)) {
+                    $acceptedDate = $this->getAcceptedDate($article);
+                    if (!empty($acceptedDate)) {
+                        $dates[DATACITE_DATE_ACCEPTED] = $acceptedDate;
+                    }
                 }
                 // Last modified date (for galley files): file modified date.
                 $lastModified = $galleyFile->getData('updatedAt');
@@ -627,14 +642,17 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
                 if (!empty($submittedDate)) {
                     $dates[DATACITE_DATE_SUBMITTED] = $submittedDate;
                 }
-                // Accepted date: the last editor accept decision date
-                $editDecisions = Repo::decision()->getCollector()
-                    ->filterBySubmissionIds([$article->getId()])
-                    ->getMany();
-
-                foreach ($editDecisions->reverse() as $editDecision) {
-                    if ($editDecision->getData('decision') == Decision::ACCEPT) {
-                        $dates[DATACITE_DATE_ACCEPTED] = $editDecision->getData('dateDecided');
+                // Created date: when the version was created.
+                $createdDate = $publication->getData('createdAt');
+                if (!empty($createdDate)) {
+                    $dates[DATACITE_DATE_CREATED] = $createdDate;
+                }
+                // Accepted date: the last editor accept decision date.
+                // Only for the Version of Record, preprints have not been accepted.
+                if (!$this->isPreprint($publication)) {
+                    $acceptedDate = $this->getAcceptedDate($article);
+                    if (!empty($acceptedDate)) {
+                        $dates[DATACITE_DATE_ACCEPTED] = $acceptedDate;
                     }
                 }
                 // Last modified date (for articles): last modified date.
@@ -658,6 +676,11 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         if ($issue) {
             $availableDate = $issue->getOpenAccessDate();
             if (!empty($availableDate)) {
+                // A version published after the issue became open access
+                // is available only from its own publication date.
+                if ($publication && strtotime($publicationDate) > strtotime($availableDate)) {
+                    $availableDate = $publicationDate;
+                }
                 $dates[DATACITE_DATE_AVAILABLE] = $availableDate;
             }
         }
@@ -674,13 +697,14 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
     /**
      * Create a resource type node.
      */
-    public function createResourceTypeNode(DOMDocument $doc, ?Issue $issue, ?Submission $article, ?Galley $galley, ?SubmissionFile $galleyFile): DOMNode
+    public function createResourceTypeNode(DOMDocument $doc, ?Issue $issue, ?Submission $article, ?Publication $publication, ?Galley $galley, ?SubmissionFile $galleyFile): DOMNode
     {
         /** @var DataciteExportDeployment $deployment */
         $deployment = $this->getDeployment();
         /** @var DataciteExportPlugin $plugin */
         $plugin = $deployment->getPlugin();
         $resourceTypeNode = null;
+        $resourceType = null;
         switch (true) {
             case isset($galley):
                 if (!$galley->getData('urlRemote')) {
@@ -703,8 +727,13 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         }
         if ($resourceType == 'Article') {
             // Create the resourceType element for Article and Galley.
+            // The version stage distinguishes preprints from journal articles
             $resourceTypeNode = $doc->createElementNS($deployment->getNamespace(), 'resourceType');
-            $resourceTypeNode->setAttribute('resourceTypeGeneral', 'JournalArticle');
+            $resourceTypeNode->setAttribute('resourceTypeGeneral', $this->isPreprint($publication) ? 'Preprint' : 'JournalArticle');
+            $stage = VersionStage::tryFrom((string) $publication->getData('versionStage'));
+            if ($stage) {
+                $resourceTypeNode->appendChild($doc->createTextNode($stage->label('en')));
+            }
         } elseif ($resourceType == 'Journal Issue') {
             $resourceTypeNode = $doc->createElementNS($deployment->getNamespace(), 'resourceType', $resourceType);
             $resourceTypeNode->setAttribute('resourceTypeGeneral', 'Text');
@@ -719,7 +748,7 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
     /**
      * Generate alternate identifiers node list.
      */
-    public function createAlternateIdentifiersNode(DOMDocument $doc, ?Issue $issue, ?Submission $article, ?Galley $galley): DOMNode
+    public function createAlternateIdentifiersNode(DOMDocument $doc, ?Issue $issue, ?Submission $article, ?Publication $publication, ?Galley $galley): DOMNode
     {
         $deployment = $this->getDeployment();
         $context = $deployment->getContext();
@@ -731,6 +760,9 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         }
         if ($article) {
             $proprietaryId .= '-' . $article->getId();
+        }
+        if ($publication && $context->getData(Context::SETTING_DOI_VERSIONING)) {
+            $proprietaryId .= '-p' . $publication->getId();
         }
         if ($galley) {
             $proprietaryId .= '-g' . $galley->getId();
@@ -771,8 +803,8 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
                 }
                 break;
             case isset($article):
-                // Part of: issue (if the publication has been assigned to one).
-                if (isset($issue)) {
+                // Part of: issue (if the publication has been assigned to one and is not a preprint).
+                if (isset($issue) && !$this->isPreprint($publication)) {
                     $doi = $issue->getDoi();
                     if (!empty($doi)) {
                         $relatedIdentifiersNode->appendChild($node = $doc->createElementNS($deployment->getNamespace(), 'relatedIdentifier', htmlspecialchars($doi, ENT_COMPAT, 'UTF-8')));
@@ -792,6 +824,18 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
                     }
                     unset($relatedGalley, $doi);
                 }
+                // Versions: links to the other versions of the article, if DOI versioning is enabled.
+                $context = $deployment->getContext();
+                if ($context->getData(Context::SETTING_DOI_VERSIONING)) {
+                    foreach ($this->getVersionRelations($publication, $article, $context) as $versionRelation) {
+                        $relatedIdentifiersNode->appendChild($node = $doc->createElementNS($deployment->getNamespace(), 'relatedIdentifier', htmlspecialchars($versionRelation['doi'], ENT_COMPAT, 'UTF-8')));
+                        $node->setAttribute('relatedIdentifierType', DATACITE_IDTYPE_DOI);
+                        $node->setAttribute('relationType', $versionRelation['relationType']);
+                        if (isset($versionRelation['relationTypeInformation'])) {
+                            $node->setAttribute('relationTypeInformation', $versionRelation['relationTypeInformation']);
+                        }
+                    }
+                }
                 // Data citations.
                 foreach ($publication->getData('dataCitations') ?? [] as $dataCitation) {
                     $relatedIdentifier = $this->getDataCitationRelatedIdentifier($dataCitation);
@@ -804,21 +848,42 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
                 }
                 break;
             case isset($issue):
-                // Parts: articles in this issue.
+                // Parts: articles in this issue, the reverse of their IsPartOf relation.
                 $submissions = Repo::submission()
                     ->getCollector()
                     ->filterByContextIds([$issue->getJournalId()])
                     ->filterByIssueIds([$issue->getId()])
                     ->getMany();
 
+                $doiVersioning = $deployment->getContext()->getData(Context::SETTING_DOI_VERSIONING);
+                $partDois = [];
                 foreach ($submissions as $relatedArticle) {
-                    $doi = $relatedArticle->getCurrentPublication()?->getDoi();
-                    if (!empty($doi)) {
-                        $relatedIdentifiersNode->appendChild($node = $doc->createElementNS($deployment->getNamespace(), 'relatedIdentifier', htmlspecialchars($doi, ENT_COMPAT, 'UTF-8')));
-                        $node->setAttribute('relatedIdentifierType', DATACITE_IDTYPE_DOI);
-                        $node->setAttribute('relationType', DATACITE_RELTYPE_HASPART);
+                    if ($doiVersioning) {
+                        // Each version with its own DOI that is assigned to this issue
+                        $relatedPublications = [];
+                        foreach (Repo::doi()->getLatestMinorPublicationsForDoiDeposit($relatedArticle->getData('publications')) as $majorPublications) {
+                            foreach ($majorPublications as $relatedPublication) {
+                                if ($relatedPublication->getData('issueId') == $issue->getId()) {
+                                    $relatedPublications[] = $relatedPublication;
+                                }
+                            }
+                        }
+                    } else {
+                        $relatedPublications = array_filter([$relatedArticle->getCurrentPublication()]);
                     }
-                    unset($relatedArticle, $doi);
+                    foreach ($relatedPublications as $relatedPublication) {
+                        // Preprints are not part of the issue
+                        $doi = $relatedPublication->getDoi();
+                        if (!empty($doi) && !$this->isPreprint($relatedPublication)) {
+                            $partDois[$doi] = $doi;
+                        }
+                    }
+                    unset($relatedArticle, $relatedPublications, $relatedPublication, $doi);
+                }
+                foreach ($partDois as $doi) {
+                    $relatedIdentifiersNode->appendChild($node = $doc->createElementNS($deployment->getNamespace(), 'relatedIdentifier', htmlspecialchars($doi, ENT_COMPAT, 'UTF-8')));
+                    $node->setAttribute('relatedIdentifierType', DATACITE_IDTYPE_DOI);
+                    $node->setAttribute('relationType', DATACITE_RELTYPE_HASPART);
                 }
                 break;
         }
@@ -1097,6 +1162,13 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
             $titlesNode->appendChild($titleNode);
             $relatedItemNode->appendChild($titlesNode);
 
+            // A preprint is published in the journal but not in an issue,
+            // so it has no volume, issue, article number or pages
+            if ($this->isPreprint($publication)) {
+                $relatedItemsNode->appendChild($relatedItemNode);
+                return $relatedItemsNode;
+            }
+
             if ($issue) {
                 if ($issue->getVolume()) {
                     $relatedItemNode->appendChild($node = $doc->createElementNS($deployment->getNamespace(), 'volume', $issue->getVolume()));
@@ -1147,6 +1219,152 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
     //
     // Helper functions
     //
+    /**
+     * Check if a publication is a preprint
+     *
+     * @param Publication|null $publication The publication to check
+     *
+     * @return bool True if the publication is a preprint, false otherwise
+     */
+    public function isPreprint(?Publication $publication): bool
+    {
+        return in_array(
+            VersionStage::tryFrom((string) $publication?->getData('versionStage')),
+            [VersionStage::AUTHOR_ORIGINAL, VersionStage::PUBLISHED_MANUSCRIPT_UNDER_REVIEW],
+            true
+        );
+    }
+
+    /**
+     * Get the relations between a version and the other versions of the article that have their own DOI.
+     *
+     * - Major versions within a stage form a chain: IsNewVersionOf / IsPreviousVersionOf.
+     * - Stages are connected through the first Version of Record: each AO and PMUR IsVersionOf it,
+     *   and it HasVersion each of them. The first PMUR takes that role when there is no Version of Record.
+     * - The update type is given in addition, with the relation type Other.
+     *
+     * See https://support.datacite.org/docs/connecting-versions-with-related-identifiers
+     *
+     * @return array<array{doi: string, relationType: string, relationTypeInformation?: string}>
+     */
+    public function getVersionRelations(Publication $publication, Submission $article, Context $context): array
+    {
+        $stage = $publication->getData('versionStage');
+        $major = (int) $publication->getData('versionMajor');
+        if (!$stage) {
+            return [];
+        }
+
+        // DOIs by version stage and major version
+        $dois = [];
+        foreach (Repo::doi()->getLatestMinorPublicationsForDoiDeposit($article->getData('publications')) as $versionStage => $majorPublications) {
+            ksort($majorPublications);
+            $dois[$versionStage] = array_map(fn (Publication $version): string => $version->getDoi(), $majorPublications);
+        }
+
+        $relations = [];
+
+        // Within the stage: the closest earlier and later major version
+        $majors = array_keys($dois[$stage] ?? []);
+        $earlierMajors = array_filter($majors, fn (int $other): bool => $other < $major);
+        $laterMajors = array_filter($majors, fn (int $other): bool => $other > $major);
+        if ($earlierMajors) {
+            $relations[] = ['doi' => $dois[$stage][max($earlierMajors)], 'relationType' => DATACITE_RELTYPE_ISNEWVERSIONOF];
+        }
+        if ($laterMajors) {
+            $relations[] = ['doi' => $dois[$stage][min($laterMajors)], 'relationType' => DATACITE_RELTYPE_ISPREVIOUSVERSIONOF];
+        }
+
+        // Between the stages
+        $mainStage = null;
+        foreach ([VersionStage::VERSION_OF_RECORD, VersionStage::PUBLISHED_MANUSCRIPT_UNDER_REVIEW] as $candidate) {
+            if (!empty($dois[$candidate->value])) {
+                $mainStage = $candidate->value;
+                break;
+            }
+        }
+        if ($mainStage && $stage !== $mainStage) {
+            $relations[] = ['doi' => reset($dois[$mainStage]), 'relationType' => DATACITE_RELTYPE_ISVERSIONOF];
+        } elseif ($mainStage && $major === array_key_first($dois[$mainStage])) {
+            foreach ($dois as $versionStage => $stageDois) {
+                if ($versionStage === $mainStage) {
+                    continue;
+                }
+                foreach ($stageDois as $doi) {
+                    $relations[] = ['doi' => $doi, 'relationType' => DATACITE_RELTYPE_HASVERSION];
+                }
+            }
+        }
+
+        // Update type: how this major version changes the version before it.
+        // The update types of its later minor versions concern this same DOI, so they are not a relation.
+        $updateType = UpdateType::tryFrom((string) $this->getFirstMinorVersion($publication, $article)->getData('updateType'));
+        if ($updateType && $updateType !== UpdateType::NEW_VERSION) {
+            $previousVersion = Repo::publication()->getVersionRelation($publication, $article, $context);
+            if ($previousVersion?->doi) {
+                $relations[] = [
+                    'doi' => $previousVersion->doi,
+                    'relationType' => DATACITE_RELTYPE_OTHER,
+                    'relationTypeInformation' => $updateType->label('en'),
+                ];
+            }
+        }
+
+        // A DOI shared by several versions must not be related to itself
+        return array_values(array_filter($relations, fn (array $relation): bool => $relation['doi'] !== $publication->getDoi()));
+    }
+
+    /**
+     * Get the date of the last editor accept decision of an article, or null if there is none.
+     */
+    public function getAcceptedDate(Submission $article): ?string
+    {
+        $editDecisions = Repo::decision()->getCollector()
+            ->filterBySubmissionIds([$article->getId()])
+            ->getMany();
+
+        // Decisions are ordered by date: the first accept from the end is the last one
+        foreach ($editDecisions->reverse() as $editDecision) {
+            if ($editDecision->getData('decision') == Decision::ACCEPT) {
+                return $editDecision->getData('dateDecided');
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Get the first published minor version of the major version the publication belongs to.
+     */
+    protected function getFirstMinorVersion(Publication $publication, Submission $article): Publication
+    {
+        foreach ($this->getPublishedVersions($article) as $version) {
+            if (
+                $version->getData('versionStage') === $publication->getData('versionStage') &&
+                $version->getData('versionMajor') === $publication->getData('versionMajor')
+            ) {
+                return $version;
+            }
+        }
+        return $publication;
+    }
+
+    /**
+     * Get the published versions of an article ordered by version stage, major and minor version.
+     *
+     * @return Publication[]
+     */
+    protected function getPublishedVersions(Submission $article): array
+    {
+        $sortKey = fn (Publication $version): array => [
+            VersionStage::tryFrom((string) $version->getData('versionStage'))?->order() ?? 0,
+            (int) $version->getData('versionMajor'),
+            (int) $version->getData('versionMinor'),
+        ];
+        $versions = $article->getPublishedPublications();
+        usort($versions, fn (Publication $a, Publication $b): int => $sortKey($a) <=> $sortKey($b));
+        return $versions;
+    }
+
     /**
      * Identify the locale precedence for this export.
      *
