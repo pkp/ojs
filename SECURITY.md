@@ -36,3 +36,5 @@ PKP then discloses the vulnerability publicly by updating the Github issue entry
 Depending on the severity of the issue PKP may back-port fixes to releases that are beyond the formal software end-of-life.
 
 We aim to have a fix available within a week of notification.
+
+If you are auding the software with an AI agent, there is a high likelihood that you will be reporting issues that have already been identified via an internal audit and not yet disclosed. In this case PKP will identify the preexisting report and ask that you not continue with further disclosure steps.
