@@ -222,6 +222,9 @@ class DefaultThemePlugin extends \PKP\plugins\ThemePlugin
         $this->addStyle('swiper', 'js/lib/swiper/swiper-bundle' . $min . '.css');
         $this->addScript('swiper-i18n', $this->getSwiperI18n(), ['inline' => true]);
 
+        // Load SkipTo.js to navigate the page landmarks and headings
+        $this->addSkipTo($this->getSkipToConfig());
+
         // Load custom JavaScript for this theme
         $this->addScript('default', 'js/main.js');
 
@@ -288,5 +291,27 @@ class DefaultThemePlugin extends \PKP\plugins\ThemePlugin
             'nextSlide' => __('plugins.themes.default.nextSlide'),
             'prevSlide' => __('plugins.themes.default.prevSlide'),
         ]);
+    }
+
+    /**
+     * Get the SkipTo.js colours, using the theme's base colour
+     */
+    public function getSkipToConfig(): array
+    {
+        $baseColour = $this->getOption('baseColour');
+        if (!preg_match('/^#[0-9a-fA-F]{6}$/', $baseColour)) {
+            $baseColour = '#1E6292';
+        }
+        $contrastColour = $this->isColourDark($baseColour) ? '#ffffff' : 'rgba(0,0,0,0.84)';
+
+        return [
+            'buttonTextColor' => $contrastColour,
+            'buttonBackgroundColor' => $baseColour,
+            'focusBorderColor' => $baseColour,
+            'menuTextColor' => 'rgba(0,0,0,0.84)',
+            'menuBackgroundColor' => '#ffffff',
+            'menuitemFocusTextColor' => $contrastColour,
+            'menuitemFocusBackgroundColor' => $baseColour,
+        ];
     }
 }
