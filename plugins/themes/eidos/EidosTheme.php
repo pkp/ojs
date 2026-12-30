@@ -61,6 +61,24 @@ class EidosTheme extends ThemePlugin implements HasMetadataBlocks, HasHomepageBl
     }
 
     /**
+     * Get the name of the settings file to be installed on new journal
+     * creation.
+     */
+    public function getContextSpecificPluginSettingsFile(): string
+    {
+        return $this->getPluginPath() . '/settings.xml';
+    }
+
+    /**
+     * Get the name of the settings file to be installed site-wide when
+     * OJS is installed.
+     */
+    public function getInstallSitePluginSettingsFile(): string
+    {
+        return $this->getPluginPath() . '/settings.xml';
+    }
+
+    /**
      * Add the script, style and other assets compiled by Vite
      *
      * @param array $args Pass arguments to ThemePlugin::addStyle() or TemplateManager::addStylesheet()

@@ -372,6 +372,10 @@
 				"nullable"
 			]
 		},
+		"themePluginPath": {
+			"type": "string",
+			"default": "eidos"
+		},
 		"doiVersioning": {
 		  	"type": "boolean",
 		  	"default": false,
