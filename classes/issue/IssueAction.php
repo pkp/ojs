@@ -145,7 +145,7 @@ class IssueAction
         $subscriptionDao = DAORegistry::getDAO('InstitutionalSubscriptionDAO'); /** @var InstitutionalSubscriptionDAO $subscriptionDao */
         $result = false;
         if (isset($journal)) {
-            $result = $subscriptionDao->isValidInstitutionalSubscription($request->getRemoteDomain(), $request->getRemoteAddr(), $journal->getId());
+            $result = $subscriptionDao->isValidInstitutionalSubscription($request->getRemoteDomain(...), $request->getRemoteAddr(), $journal->getId());
 
             // If no valid subscription, check if there is an expired subscription
             // that was valid during publication date of requested content
@@ -153,12 +153,12 @@ class IssueAction
                 if ($submission) {
                     $publication = $submission->getCurrentPublication();
                     if ($submission->getData('status') === PKPSubmission::STATUS_PUBLISHED) {
-                        $result = $subscriptionDao->isValidInstitutionalSubscription($request->getRemoteDomain(), $request->getRemoteAddr(), $journal->getId(), Subscription::SUBSCRIPTION_DATE_END, $publication->getData('datePublished'));
+                        $result = $subscriptionDao->isValidInstitutionalSubscription($request->getRemoteDomain(...), $request->getRemoteAddr(), $journal->getId(), Subscription::SUBSCRIPTION_DATE_END, $publication->getData('datePublished'));
                     }
                 } elseif (isset($issueId)) {
                     $issue = Repo::issue()->get($issueId);
                     if (isset($issue) && $issue->getPublished()) {
-                        $result = $subscriptionDao->isValidInstitutionalSubscription($request->getRemoteDomain(), $request->getRemoteAddr(), $journal->getId(), Subscription::SUBSCRIPTION_DATE_END, $issue->getDatePublished());
+                        $result = $subscriptionDao->isValidInstitutionalSubscription($request->getRemoteDomain(...), $request->getRemoteAddr(), $journal->getId(), Subscription::SUBSCRIPTION_DATE_END, $issue->getDatePublished());
                     }
                 }
             }

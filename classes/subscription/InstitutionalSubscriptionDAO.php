@@ -491,7 +491,7 @@ class InstitutionalSubscriptionDAO extends SubscriptionDAO
     /**
      * Check whether there is a valid institutional subscription for a given journal.
      *
-     * @param string $domain
+     * @param string|\Closure $domain Resolved name or a callback that resolves it on demand.
      * @param string $IP
      * @param int $journalId
      * @param int $check Test using either start date, end date, or both (default)
@@ -505,6 +505,7 @@ class InstitutionalSubscriptionDAO extends SubscriptionDAO
             return false;
         }
 
+        $originalCheckDate = $checkDate;
         $today = $this->dateToDB(Core::getCurrentDate());
 
         if ($checkDate == null) {
@@ -524,23 +525,26 @@ class InstitutionalSubscriptionDAO extends SubscriptionDAO
                 $dateSql = sprintf('%s BETWEEN s.date_start AND s.date_end', $checkDate);
         }
 
-        // Check if domain match
-        if (!empty($domain)) {
+        $domainIsLazy = is_object($domain) && is_callable($domain);
+        $domainSql = '
+            SELECT iss.subscription_id
+            FROM institutional_subscriptions iss
+                JOIN subscriptions s ON (iss.subscription_id = s.subscription_id)
+                JOIN subscription_types st ON (s.type_id = st.type_id)
+            WHERE iss.domain != \'\'
+                AND s.journal_id = ?
+                AND s.status = ' . Subscription::SUBSCRIPTION_STATUS_ACTIVE . '
+                AND st.institutional = 1
+                AND (st.duration IS NULL OR (' . $dateSql . '))
+                AND (st.format = ' . SubscriptionType::SUBSCRIPTION_TYPE_FORMAT_ONLINE . '
+                OR st.format = ' . SubscriptionType::SUBSCRIPTION_TYPE_FORMAT_PRINT_ONLINE . ')';
+
+        // Preserve domain precedence for callers that supply a resolved name.
+        if (!$domainIsLazy && !empty($domain)) {
             $result = $this->retrieve(
-                '
-                SELECT	iss.subscription_id
-                FROM	institutional_subscriptions iss
-                    JOIN subscriptions s ON (iss.subscription_id = s.subscription_id)
-                    JOIN subscription_types st ON (s.type_id = st.type_id)
-                WHERE	POSITION(UPPER(LPAD(iss.domain, LENGTH(iss.domain)+1, \'.\')) IN UPPER(LPAD(?, LENGTH(?)+1, \'.\'))) != 0
-                    AND iss.domain != \'\'
-                    AND s.journal_id = ?
-                    AND s.status = ' . Subscription::SUBSCRIPTION_STATUS_ACTIVE . '
-                    AND st.institutional = 1
-                    AND ((st.duration IS NULL) OR (st.duration IS NOT NULL AND (' . $dateSql . ')))
-                    AND (st.format = ' . SubscriptionType::SUBSCRIPTION_TYPE_FORMAT_ONLINE . '
-                    OR st.format = ' . SubscriptionType::SUBSCRIPTION_TYPE_FORMAT_PRINT_ONLINE . ')',
-                [$domain, $domain, (int) $journalId]
+                $domainSql . '
+                    AND POSITION(UPPER(LPAD(iss.domain, LENGTH(iss.domain)+1, \'.\')) IN UPPER(LPAD(?, LENGTH(?)+1, \'.\'))) != 0',
+                [(int) $journalId, $domain, $domain]
             );
             $row = $result->current();
             if ($row) {
@@ -575,6 +579,11 @@ class InstitutionalSubscriptionDAO extends SubscriptionDAO
             if ($row) {
                 return $row->subscription_id;
             }
+        }
+
+        // Resolve the client's name only if an eligible domain could grant access.
+        if ($domainIsLazy && $this->retrieve($domainSql . ' LIMIT 1', [(int) $journalId])->current()) {
+            return $this->isValidInstitutionalSubscription($domain(), null, $journalId, $check, $originalCheckDate);
         }
 
         return false;
