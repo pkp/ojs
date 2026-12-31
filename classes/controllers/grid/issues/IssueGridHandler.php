@@ -62,9 +62,6 @@ use PKP\security\Role;
 
 class IssueGridHandler extends GridHandler
 {
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();
@@ -287,8 +284,6 @@ class IssueGridHandler extends GridHandler
 
 
     /**
-     * Update an issue
-     *
      * @param array $args
      * @param Request $request
      *
@@ -473,8 +468,6 @@ class IssueGridHandler extends GridHandler
     }
 
     /**
-     * Clear issue objects pub ids
-     *
      * @param array $args
      * @param Request $request
      *
@@ -536,8 +529,6 @@ class IssueGridHandler extends GridHandler
     }
 
     /**
-     * Publish issue
-     *
      * @param array $args
      * @param Request $request
      *

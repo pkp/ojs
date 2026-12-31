@@ -35,8 +35,6 @@ class PubIdExportIssuesListGridCellProvider extends DataObjectGridCellProvider
     public $_authorizedRoles;
 
     /**
-     * Constructor
-     *
      * @param null|mixed $authorizedRoles
      */
     public function __construct($plugin, $authorizedRoles = null)

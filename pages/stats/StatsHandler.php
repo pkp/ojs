@@ -28,9 +28,6 @@ use PKP\statistics\PKPStatisticsHelper;
 
 class StatsHandler extends PKPStatsHandler
 {
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         parent::__construct();

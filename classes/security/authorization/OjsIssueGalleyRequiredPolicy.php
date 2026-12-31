@@ -27,8 +27,6 @@ use PKP\security\authorization\DataObjectRequiredPolicy;
 class OjsIssueGalleyRequiredPolicy extends DataObjectRequiredPolicy
 {
     /**
-     * Constructor
-     *
      * @param Request $request
      * @param array $args request parameters
      * @param array $operations

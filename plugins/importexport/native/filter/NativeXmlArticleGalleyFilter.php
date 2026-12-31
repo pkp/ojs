@@ -38,8 +38,6 @@ class NativeXmlArticleGalleyFilter extends \PKP\plugins\importexport\native\filt
     }
 
     /**
-     * Get the singular element name
-     *
      * @return string
      */
     public function getSingularElementName()

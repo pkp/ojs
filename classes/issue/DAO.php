@@ -386,10 +386,6 @@ class DAO extends EntityDAO implements \PKP\plugins\PKPPubIdPluginDAO
         return $this->fromRow($row, [$row->issue_id], (object) []);
     }
 
-    /**
-     * Set the DOI object
-     *
-     */
     protected function setDoiObject(Issue $issue)
     {
         if (!empty($issue->getData('doiId'))) {

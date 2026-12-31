@@ -18,10 +18,6 @@ namespace APP\core;
 
 class PageRouter extends \PKP\core\PKPPageRouter
 {
-    /**
-     * get the cacheable pages
-     *
-     */
     public function getCacheablePages(): array
     {
         return ['about', 'announcement', 'help', 'index', 'information', 'issue', ''];

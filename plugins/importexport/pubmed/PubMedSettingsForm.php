@@ -24,9 +24,6 @@ class PubMedSettingsForm extends Form
     public int $contextId;
     public Plugin $plugin;
 
-    /**
-     * Constructor
-     */
     public function __construct(Plugin $plugin, int $contextId)
     {
         $this->contextId = $contextId;
@@ -39,17 +36,11 @@ class PubMedSettingsForm extends Form
         $this->addCheck(new FormValidatorCSRF($this));
     }
 
-    /**
-     * Get the context ID.
-     */
     public function getContextId(): int
     {
         return $this->contextId;
     }
 
-    /**
-     * Get the plugin.
-     */
     public function getPlugin(): Plugin
     {
         return $this->plugin;
@@ -92,8 +83,6 @@ class PubMedSettingsForm extends Form
     }
 
     /**
-     * Get form fields
-     *
      * @return array (field name => field type)
      */
     public function getFormFields(): array

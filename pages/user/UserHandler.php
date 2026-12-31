@@ -118,8 +118,6 @@ class UserHandler extends PKPUserHandler
     // Payments
     //
     /**
-     * Purchase a subscription.
-     *
      * @param array $args
      * @param \APP\core\Request $request
      */
@@ -417,8 +415,6 @@ class UserHandler extends PKPUserHandler
     }
 
     /**
-     * Pay for a membership.
-     *
      * @param array $args
      * @param \APP\core\Request $request
      */

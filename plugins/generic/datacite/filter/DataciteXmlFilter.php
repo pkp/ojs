@@ -78,8 +78,6 @@ define('DATACITE_DESCTYPE_OTHER', 'Other');
 class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeExportFilter
 {
     /**
-     * Constructor
-     *
      * @param \PKP\filter\FilterGroup $filterGroup
      */
     public function __construct($filterGroup)
@@ -303,9 +301,6 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         return $rootNode;
     }
 
-    /**
-     * Create creators node.
-     */
     public function createCreatorsNode(DOMDocument $doc, ?Issue $issue, ?Publication $publication, ?SubmissionFile $galleyFile, string $publisher, array $objectLocalePrecedence): DOMNode
     {
         /** @var DataciteExportDeployment $deployment */
@@ -424,9 +419,6 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         return $creatorsNode;
     }
 
-    /**
-     * Create contributors node
-     */
     public function createContributorsNode(DOMDocument $doc, ?Publication $publication): ?DOMNode
     {
         /** @var DataciteExportDeployment $deployment */
@@ -536,9 +528,6 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         return $contributorsNode;
     }
 
-    /**
-     * Create titles node.
-     */
     public function createTitlesNode(
         DOMDocument $doc,
         ?Issue $issue,
@@ -671,9 +660,6 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         return $datesNode;
     }
 
-    /**
-     * Create a resource type node.
-     */
     public function createResourceTypeNode(DOMDocument $doc, ?Issue $issue, ?Submission $article, ?Galley $galley, ?SubmissionFile $galleyFile): DOMNode
     {
         /** @var DataciteExportDeployment $deployment */
@@ -829,9 +815,6 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         }
     }
 
-    /**
-     * Create funding references node.
-     */
     public function createFundingReferencesNode(DOMDocument $doc, ?Publication $publication, ?Submission $submission): ?DOMNode
     {
         /** @var DataciteExportDeployment $deployment */
@@ -1055,9 +1038,6 @@ class DataciteXmlFilter extends \PKP\plugins\importexport\native\filter\NativeEx
         return $descriptionsNode;
     }
 
-    /**
-     * Create related items node.
-     */
     public function createRelatedItemsNode(DOMDocument $doc, ?Issue $issue, ?Submission $article, ?Publication $publication, string $publisher, array $objectLocalePrecedence): ?DOMNode
     {
         /** @var DataciteExportDeployment $deployment */

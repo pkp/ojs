@@ -39,8 +39,6 @@ class IssueGalleyForm extends Form
     public $_issueGalley = null;
 
     /**
-     * Constructor.
-     *
      * @param Request $request
      * @param Issue $issue
      * @param IssueGalley $issueGalley (optional)

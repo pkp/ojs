@@ -29,8 +29,6 @@ use PKP\plugins\importexport\PKPImportExportFilter;
 class DOAJJsonFilter extends PKPImportExportFilter
 {
     /**
-     * Constructor
-     *
      * @param \PKP\filter\FilterGroup $filterGroup
      */
     public function __construct($filterGroup)

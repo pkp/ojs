@@ -27,8 +27,6 @@ class AssignPublicIdentifiersForm extends PKPAssignPublicIdentifiersForm
     public $_formParams;
 
     /**
-     * Constructor.
-     *
      * @param string $template Form template
      * @param object $pubObject
      * @param bool $approval

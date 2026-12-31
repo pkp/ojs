@@ -60,8 +60,6 @@ class CounterReport
     public $_errors;
 
     /**
-     * Constructor
-     *
      * @param string $release
      */
     public function __construct($release)
@@ -263,8 +261,6 @@ class CounterReport
     }
 
     /**
-     * Get the Vendor Id
-     *
      * @return string
      */
     public function getVendorId()
@@ -273,8 +269,6 @@ class CounterReport
     }
 
     /**
-     * Get the Vendor Name
-     *
      * @return string
      */
     public function getVendorName()
@@ -283,8 +277,6 @@ class CounterReport
     }
 
     /**
-     * Get the Vendor Contacts
-     *
      * @return array() Contact
      */
     public function getVendorContacts()
@@ -293,8 +285,6 @@ class CounterReport
     }
 
     /**
-     * Get the Vendor Website URL
-     *
      * @return string
      */
     public function getVendorWebsiteUrl()

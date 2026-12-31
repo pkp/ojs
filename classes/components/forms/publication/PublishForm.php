@@ -40,8 +40,6 @@ class PublishForm extends FormComponent
     public $submissionContext;
 
     /**
-     * Constructor
-     *
      * @param string $action URL to submit the form to
      * @param \APP\publication\Publication $publication The publication to change settings for
      * @param \APP\journal\Journal $submissionContext journal or press

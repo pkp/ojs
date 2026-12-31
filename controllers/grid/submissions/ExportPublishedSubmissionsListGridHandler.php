@@ -35,9 +35,6 @@ class ExportPublishedSubmissionsListGridHandler extends GridHandler
     /** @var ImportExportPlugin */
     public $_plugin;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();

@@ -26,9 +26,6 @@ use PKP\security\Role;
 
 class SettingsPluginGridHandler extends PluginGridHandler
 {
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         $roles = [Role::ROLE_ID_SITE_ADMIN, Role::ROLE_ID_MANAGER];

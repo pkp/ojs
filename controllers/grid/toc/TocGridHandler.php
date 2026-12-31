@@ -35,9 +35,6 @@ class TocGridHandler extends CategoryGridHandler
 {
     public $submissionsBySectionId = [];
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();

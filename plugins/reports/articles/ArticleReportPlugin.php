@@ -329,8 +329,6 @@ class ArticleReportPlugin extends ReportPlugin
     }
 
     /**
-     * Get stage label
-     *
      * @param int $stageId WORKFLOW_STAGE_ID_...
      *
      * @return string
@@ -351,8 +349,6 @@ class ArticleReportPlugin extends ReportPlugin
     }
 
     /**
-     * Get decision message
-     *
      * @param int $decision Decision::*...
      *
      * @return string

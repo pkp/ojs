@@ -31,8 +31,6 @@ use PKP\notification\Notification;
 class IndividualSubscriptionForm extends SubscriptionForm
 {
     /**
-     * Constructor
-     *
      * @param Request $request
      * @param int $subscriptionId leave as default for new subscription
      */

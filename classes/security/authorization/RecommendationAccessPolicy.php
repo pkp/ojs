@@ -19,9 +19,6 @@ use PKP\security\authorization\PolicySet;
 
 class RecommendationAccessPolicy extends PolicySet
 {
-    /**
-     * Constructor
-     */
     public function __construct(PKPRequest $request, int $reviewerRecommendationId)
     {
         parent::__construct();

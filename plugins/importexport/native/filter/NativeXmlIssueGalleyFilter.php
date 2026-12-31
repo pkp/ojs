@@ -30,8 +30,6 @@ use PKP\filter\FilterGroup;
 class NativeXmlIssueGalleyFilter extends \PKP\plugins\importexport\native\filter\NativeImportFilter
 {
     /**
-     * Constructor
-     *
      * @param FilterGroup $filterGroup
      */
     public function __construct($filterGroup)
@@ -54,8 +52,6 @@ class NativeXmlIssueGalleyFilter extends \PKP\plugins\importexport\native\filter
     }
 
     /**
-     * Get the singular element name
-     *
      * @return string
      */
     public function getSingularElementName()

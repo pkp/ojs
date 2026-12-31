@@ -36,9 +36,6 @@ class ReviewerHandler extends PKPReviewerHandler
     /** @var User */
     public $user;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         parent::__construct();
