@@ -85,9 +85,32 @@
 	}
 
 	// Toggle nav menu on small screens
-	$('.pkp_site_nav_toggle').click(function(e) {
-  		$('.pkp_site_nav_menu').toggleClass('pkp_site_nav_menu--isOpen');
-  		$('.pkp_site_nav_toggle').toggleClass('pkp_site_nav_toggle--transform');
+	var $navToggle = $('.pkp_site_nav_toggle');
+	var $navMenu = $('.pkp_site_nav_menu');
+
+	function isNavMenuOpen() {
+		return $navMenu.hasClass('pkp_site_nav_menu--isOpen');
+	}
+
+	function setNavMenuOpen(isOpen) {
+		$navMenu.toggleClass('pkp_site_nav_menu--isOpen', isOpen);
+		$navToggle
+			.toggleClass('pkp_site_nav_toggle--transform', isOpen)
+			.attr('aria-expanded', isOpen);
+	}
+
+	setNavMenuOpen(false);
+
+	$navToggle.click(function() {
+		setNavMenuOpen(!isNavMenuOpen());
+	});
+
+	$navToggle.add($navMenu).on('keydown', function(e) {
+		// The toggle is hidden on large screens, where the menu is always shown
+		if (e.key === 'Escape' && isNavMenuOpen() && $navToggle.is(':visible')) {
+			setNavMenuOpen(false);
+			$navToggle.trigger('focus');
+		}
 	});
 
 	// Modify the Chart.js display options used by UsageStats plugin
