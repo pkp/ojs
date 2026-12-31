@@ -135,7 +135,7 @@ class HtmlArticleGalleyPlugin extends \PKP\plugins\GenericPlugin
                 $htmlGalleyHelper = new HtmlGalleyHelper();
                 $htmlContents = match(Validation::isLoggedIn()) {
                     true => $htmlGalleyHelper->getHTMLContents($request, $galley, $publication, $article, $issue),
-                    false => Cache::remember('htmlArticleGalley-' . $galley->getId(), 60 * 60 * 24, fn () => $htmlGalleyHelper->getHTMLContents($request, $galley, $publication, $article, $issue)),
+                    false => Cache::remember('htmlArticleGalley-' . $galley->getId(), 60 * 60 * 24, fn (): string => $htmlGalleyHelper->getHTMLContents($request, $galley, $publication, $article, $issue)),
                 };
                 echo $htmlContents;
 

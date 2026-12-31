@@ -115,13 +115,13 @@ class PubMedExportPluginTest extends PKPTestCase
      */
     public function testLoaderIsRestored(): void
     {
-        $this->executeExportFilter(fn () => new DOMDocument());
+        $this->executeExportFilter(fn (): DOMDocument => new DOMDocument());
         $this->loadDtd(ArticlePubMedXmlFilter::DTD_URL . 'PubMed.dtd');
         self::assertSame([ArticlePubMedXmlFilter::DTD_URL . 'PubMed.dtd'], array_values($this->https::$requested));
         $this->https::$requested = [];
 
         try {
-            $this->executeExportFilter(fn () => throw new Exception('Export failed'));
+            $this->executeExportFilter(fn (): never => throw new Exception('Export failed'));
             self::fail('The exception was not rethrown.');
         } catch (Exception $e) {
             self::assertSame('Export failed', $e->getMessage());

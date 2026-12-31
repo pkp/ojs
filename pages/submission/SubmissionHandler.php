@@ -87,7 +87,7 @@ class SubmissionHandler extends PKPSubmissionHandler
     {
         $languageCount = count($context->getSupportedSubmissionLocales()) > 1;
         $sectionCount = count($sections) > 1;
-        $section = collect($sections)->first(fn ($section) => $section->getId() === $submission->getCurrentPublication()->getData('sectionId'));
+        $section = collect($sections)->first(fn ($section): bool => $section->getId() === $submission->getCurrentPublication()->getData('sectionId'));
 
         if ($sectionCount && $languageCount) {
             return __(
@@ -129,7 +129,7 @@ class SubmissionHandler extends PKPSubmissionHandler
     protected function getDetailsForm(string $publicationApiUrl, array $locales, Publication $publication, Context $context, array $sections, string $suggestionUrlBase): TitleAbstractForm
     {
         /** @var Section $section */
-        $section = collect($sections)->first(fn ($section) => $section->getId() === $publication->getData('sectionId'));
+        $section = collect($sections)->first(fn ($section): bool => $section->getId() === $publication->getData('sectionId'));
 
         return new Details(
             $publicationApiUrl,

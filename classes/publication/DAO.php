@@ -116,7 +116,7 @@ class DAO extends \PKP\publication\DAO
                 )
             )
             ->where('s.context_id', '=', $contextId)
-            ->whereIn('p.version_stage', array_map(fn (VersionStage $stage) => $stage->value, $versionStages))
+            ->whereIn('p.version_stage', array_map(fn (VersionStage $stage): string => $stage->value, $versionStages))
             ->where('p.status', '=', Publication::STATUS_PUBLISHED)
             ->when($ids !== null, fn (Builder $q) => $q->whereIn('p.publication_id', $ids))
             ->whereNull('p2.publication_id')

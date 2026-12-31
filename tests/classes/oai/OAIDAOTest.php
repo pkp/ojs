@@ -93,7 +93,7 @@ class OAIDAOTest extends DatabaseTestCase
             ->groupBy('submission_id')
             ->havingRaw('COUNT(*) = 1')
             ->pluck('submission_id')
-            ->map(fn ($submissionId) => (int) $submissionId)
+            ->map(fn ($submissionId): int => (int) $submissionId)
             ->all();
     }
 
@@ -105,8 +105,8 @@ class OAIDAOTest extends DatabaseTestCase
     private function getRecordKeys(array $setIds, array $submissionIds): array
     {
         return $this->getQuery($setIds)->get()
-            ->filter(fn (object $row) => in_array((int) $row->submission_id, $submissionIds, true))
-            ->map(fn (object $row) => [(int) $row->submission_id, $row->publication_id === null ? null : (int) $row->publication_id])
+            ->filter(fn (object $row): bool => in_array((int) $row->submission_id, $submissionIds, true))
+            ->map(fn (object $row): array => [(int) $row->submission_id, $row->publication_id === null ? null : (int) $row->publication_id])
             ->values()
             ->all();
     }

@@ -37,7 +37,7 @@ class ReviewerRecommendationForm extends FormComponent
         $this->locales = $locales;
 
         $recommendationTypeOptions = collect(Repo::reviewerRecommendation()->getRecommendationTypeLabels())
-            ->map(fn ($value, $key) => [
+            ->map(fn ($value, $key): array => [
                 'label' => $value,
                 'value' => $key,
             ])->all();

@@ -68,7 +68,7 @@ class HtmlGalleyHelper
             )
             ->filterByFileStages([SubmissionFile::SUBMISSION_FILE_MEDIA])
             ->getMany()
-            ->filter(fn ($file) => $file->getData('variantType') !== MediaVariantType::HIGH_RESOLUTION->value);
+            ->filter(fn ($file): bool => $file->getData('variantType') !== MediaVariantType::HIGH_RESOLUTION->value);
 
         // Dedupe by filename (dependent, concatenated last, wins over a same-named media
         // file). collect() makes keyBy() dedupe eagerly; toArray() yields a plain array.

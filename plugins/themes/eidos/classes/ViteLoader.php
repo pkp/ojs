@@ -176,10 +176,10 @@ class ViteLoader
 
         return array_filter(
             array_map(
-                fn (array $chunk) => ViteManifestFile::create($chunk),
+                fn (array $chunk): ViteManifestFile => ViteManifestFile::create($chunk),
                 json_decode(file_get_contents($this->manifestPath), true)
             ),
-            fn (ViteManifestFile $file) => in_array($file->src, $entryPoints)
+            fn (ViteManifestFile $file): bool => in_array($file->src, $entryPoints)
         );
     }
 

@@ -125,7 +125,7 @@ class DOAJExportPluginTest extends PKPTestCase
             self::assertSame($loader, libxml_get_external_entity_loader());
 
             try {
-                $this->exportXML(fn () => throw new Exception('Export failed'));
+                $this->exportXML(fn (): never => throw new Exception('Export failed'));
                 self::fail('The exception was not rethrown.');
             } catch (Exception $e) {
                 self::assertSame('Export failed', $e->getMessage());

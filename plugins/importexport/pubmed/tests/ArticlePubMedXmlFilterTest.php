@@ -166,10 +166,10 @@ class ArticlePubMedXmlFilterTest extends PKPTestCase
             ['grant', ['id' => 'R01 GM123456', 'grantor' => 'National Institutes of Health']],
             ['grant', ['id' => 'R01 GM654321', 'grantor' => 'National Institutes of Health']],
             ['grant', ['grantor' => 'Wellcome Trust']],
-        ], array_map(fn (DOMElement $objectNode) => [
+        ], array_map(fn (DOMElement $objectNode): array => [
             $objectNode->getAttribute('Type'),
             array_column(array_map(
-                fn (DOMElement $paramNode) => [$paramNode->getAttribute('Name'), $paramNode->textContent],
+                fn (DOMElement $paramNode): array => [$paramNode->getAttribute('Name'), $paramNode->textContent],
                 iterator_to_array($objectNode->getElementsByTagName('Param'))
             ), 1, 0),
         ], $objectNodes));

@@ -144,7 +144,7 @@ class ArticlePubMedXmlFilter extends PersistableFilter
             $editorDecision = Repo::decision()->getCollector()
                 ->filterBySubmissionIds([$submission->getId()])
                 ->getMany()
-                ->first(fn (Decision $decision, $key) => $decision->getData('decision') === Decision::ACCEPT);
+                ->first(fn (Decision $decision, $key): bool => $decision->getData('decision') === Decision::ACCEPT);
 
             if ($editorDecision) {
                 $historyNode->appendChild($this->generatePubDateDom($doc, $editorDecision->getData('dateDecided'), 'accepted'));
@@ -323,9 +323,9 @@ class ArticlePubMedXmlFilter extends PersistableFilter
                 continue;
             }
             $grantNumbers = array_filter(array_map(
-                fn (array $grant) => trim((string) ($grant['grantNumber'] ?? '')),
+                fn (array $grant): string => trim((string) ($grant['grantNumber'] ?? '')),
                 $funder->grants ?? []
-            ), fn (string $grantNumber) => $grantNumber !== '');
+            ), fn (string $grantNumber): bool => $grantNumber !== '');
 
             if (empty($grantNumbers)) {
                 $objectNodes[] = $this->createObjectNode($doc, 'grant', ['grantor' => $grantor]);

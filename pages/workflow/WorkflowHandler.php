@@ -69,7 +69,7 @@ class WorkflowHandler extends PKPWorkflowHandler
 
         $submissionLocale = $submission->getData('locale');
         $locales = collect($submissionContext->getSupportedSubmissionMetadataLocaleNames() + $submission->getPublicationLanguageNames())
-            ->map(fn (string $name, string $locale) => ['key' => $locale, 'label' => $name])
+            ->map(fn (string $name, string $locale): array => ['key' => $locale, 'label' => $name])
             ->sortBy('key')
             ->values()
             ->toArray();

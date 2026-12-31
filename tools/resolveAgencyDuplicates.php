@@ -103,10 +103,10 @@ class resolveAgencyDuplicates extends \PKP\cliTool\CommandLineTool
             exit(0);
         }
 
-        $agencies = array_filter($this->agencies, fn ($key) => $key !== $this->agency_name, ARRAY_FILTER_USE_KEY);
+        $agencies = array_filter($this->agencies, fn ($key): bool => $key !== $this->agency_name, ARRAY_FILTER_USE_KEY);
         $this->print('Removing duplicate registration info for ' . implode(', ', array_keys($agencies)) . '...');
 
-        $agencyFields = array_reduce($agencies, fn ($carry, $item) => array_merge($carry, [$item['status']], $item['additionalFields']), []);
+        $agencyFields = array_reduce($agencies, fn ($carry, $item): array => array_merge($carry, [$item['status']], $item['additionalFields']), []);
         $submissionIds = $this->getSubmissionIds();
         $galleyIds = $this->getGalleyIds();
         $issueIds = $this->getIssueIds();

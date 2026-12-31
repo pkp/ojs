@@ -69,7 +69,7 @@ class ArticleGalleyForm extends Form
                 'locale',
                 'required',
                 'editor.issues.galleyLocaleRequired',
-                fn ($locale) => in_array($locale, $locales)
+                fn ($locale): bool => in_array($locale, $locales)
             )
         );
     }

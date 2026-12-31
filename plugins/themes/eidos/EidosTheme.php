@@ -203,7 +203,7 @@ class EidosTheme extends ThemePlugin implements HasMetadataBlocks, HasHomepageBl
         $blockIds = $this->getOption($option);
         $matchingBlocks = collect([]);
         foreach ($blockIds as $blockId) {
-            $block = $blocks->first(fn ($block) => $block->id === $blockId);
+            $block = $blocks->first(fn ($block): bool => $block->id === $blockId);
             if ($block) {
                 $matchingBlocks->push($block);
             }

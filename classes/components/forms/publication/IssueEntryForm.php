@@ -139,7 +139,7 @@ class IssueEntryForm extends FormComponent
                 'label' => __('publication.updateType.label'),
                 'description' => __('publication.updateType.description'),
                 'options' => array_map(
-                    fn (UpdateType $case) => ['value' => $case->value, 'label' => $case->label()],
+                    fn (UpdateType $case): array => ['value' => $case->value, 'label' => $case->label()],
                     UpdateType::cases()
                 ),
                 'value' => $publication->getData('updateType') ?? UpdateType::NEW_VERSION->value,

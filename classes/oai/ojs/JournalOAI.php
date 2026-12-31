@@ -108,7 +108,7 @@ class JournalOAI extends OAI
             return [false, null, null];
         }
         $suffix = substr($identifier, strlen($prefix));
-        $stages = implode('|', array_map(fn (VersionStage $stage) => preg_quote($stage->value, '#'), VersionStage::cases()));
+        $stages = implode('|', array_map(fn (VersionStage $stage): string => preg_quote($stage->value, '#'), VersionStage::cases()));
         if (!preg_match('#^(\d+)(?:/version/(' . $stages . ')/(\d+))?$#', $suffix, $matches)) {
             return [false, null, null];
         }

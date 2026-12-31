@@ -21,7 +21,7 @@ $finder = PhpCsFixer\Finder::create()
         $recursiveIterator->setMaxDepth(1);
         $gitFolders = new CallbackFilterIterator(
             $recursiveIterator,
-            fn (SplFileInfo $file) => $recursiveIterator->getDepth() === $recursiveIterator->getMaxDepth()
+            fn (SplFileInfo $file): bool => $recursiveIterator->getDepth() === $recursiveIterator->getMaxDepth()
                 && $file->isDir()
                 // Covers submodules (.git file) and external repositories (.git directory)
                 && file_exists("{$file}/.git")
