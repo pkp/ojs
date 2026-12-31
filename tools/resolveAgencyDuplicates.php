@@ -154,7 +154,7 @@ class resolveAgencyDuplicates extends \PKP\cliTool\CommandLineTool
     {
         return DB::table('publication_galley_settings')
             ->whereIn('setting_name', array_map(fn ($item) => $item['status'], $this->agencies))
-            ->orWhereIn('galley_id', function (Builder $q) {
+            ->orWhereIn('galley_id', function (Builder $q): void {
                 $q->select('pg.galley_id')
                     ->from('publication_galleys', 'pg')
                     ->leftJoin('publications as p', 'pg.publication_id', '=', 'p.publication_id')

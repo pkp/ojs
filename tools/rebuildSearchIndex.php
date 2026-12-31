@@ -82,7 +82,7 @@ class rebuildSearchIndex extends CommandLineTool
             ->filterByContextIds([$journal?->getId() ?? Application::SITE_CONTEXT_ID_ALL])
             ->getIds()
             ->chunk(100)
-            ->each(function (Collection $submissionIds) use ($searchEngine) {
+            ->each(function (Collection $submissionIds) use ($searchEngine): void {
                 $submissions = Repo::submission()->getCollector()
                     ->filterByContextIds([Application::SITE_CONTEXT_ID_ALL])
                     ->filterBySubmissionIds($submissionIds->all())

@@ -25,7 +25,7 @@ class JournalsMigration extends \PKP\migration\Migration
     public function up(): void
     {
         // Journals and basic journal settings.
-        Schema::create('journals', function (Blueprint $table) {
+        Schema::create('journals', function (Blueprint $table): void {
             $table->comment('A list of all journals in the installation of OJS.');
             $table->bigInteger('journal_id')->autoIncrement();
             $table->string('path', 32);
@@ -37,7 +37,7 @@ class JournalsMigration extends \PKP\migration\Migration
         });
 
         // Journal settings.
-        Schema::create('journal_settings', function (Blueprint $table) {
+        Schema::create('journal_settings', function (Blueprint $table): void {
             $table->comment('More data about journals, including localized properties like policies.');
             $table->bigIncrements('journal_setting_id');
 

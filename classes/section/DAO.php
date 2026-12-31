@@ -88,7 +88,7 @@ class DAO extends \PKP\section\DAO
 
             $rows = DB::table('sections', 's')
                 ->select('s.*', DB::raw('COALESCE(o.seq, s.seq) AS section_seq'))
-                ->leftJoin('custom_section_orders AS o', function ($join) use ($issueId) {
+                ->leftJoin('custom_section_orders AS o', function ($join) use ($issueId): void {
                     $join->on('s.section_id', '=', 'o.section_id')
                         ->on('o.issue_id', '=', DB::raw($issueId));
                 })

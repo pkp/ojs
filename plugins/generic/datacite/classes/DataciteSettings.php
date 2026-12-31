@@ -113,7 +113,7 @@ class DataciteSettings extends \PKP\doi\RegistrationAgencySettings
     protected function addValidationChecks(Validator &$validator, $props): void
     {
         // If in test mode, the test DOI prefix must be set
-        $validator->after(function (Validator $validator) use ($props) {
+        $validator->after(function (Validator $validator) use ($props): void {
             if ($props['testMode']) {
                 if (empty($props['testDOIPrefix'])) {
                     $validator->errors()->add('testDOIPrefix', __('plugins.importexport.datacite.settings.form.testDOIPrefixRequired'));

@@ -41,7 +41,7 @@ class I9231_FixMetricsIndexes extends Migration
             'usage_stats_institution_temporary_records'
         ];
         foreach ($loadIdTables as $loadIdTable) {
-            Schema::table($loadIdTable, function (Blueprint $table) {
+            Schema::table($loadIdTable, function (Blueprint $table): void {
                 $table->string('load_id', 50)->change();
             });
         }
@@ -50,7 +50,7 @@ class I9231_FixMetricsIndexes extends Migration
         // msgd_uc_load_context_submission_c_r_c_date and
         // msgm_uc_context_submission_c_r_c_month,
         // and create new ones using city column prefix for MySQL
-        Schema::table('metrics_submission_geo_daily', function (Blueprint $table) {
+        Schema::table('metrics_submission_geo_daily', function (Blueprint $table): void {
             $table->dropUnique('msgd_uc_load_context_submission_c_r_c_date');
             match (DB::getDriverName()) {
                 'mysql', 'mariadb' =>
@@ -59,7 +59,7 @@ class I9231_FixMetricsIndexes extends Migration
                     $table->unique(['load_id', 'context_id', 'submission_id', 'country', 'region', 'city', 'date'], 'msgd_uc_load_context_submission_c_r_c_date'),
             };
         });
-        Schema::table('metrics_submission_geo_monthly', function (Blueprint $table) {
+        Schema::table('metrics_submission_geo_monthly', function (Blueprint $table): void {
             $table->dropUnique('msgm_uc_context_submission_c_r_c_month');
             match (DB::getDriverName()) {
                 'mysql', 'mariadb' =>

@@ -31,7 +31,7 @@ class I7596_RemoveNonExpiring extends \PKP\migration\Migration
         // Installations that began with OJS 3.3.0 will not have this column.
         // Older installations will.
         if (Schema::hasColumn('subscription_types', 'non_expiring')) {
-            Schema::table('subscription_types', function (Blueprint $table) {
+            Schema::table('subscription_types', function (Blueprint $table): void {
                 $table->dropColumn('non_expiring');
             });
         }

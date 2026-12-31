@@ -26,7 +26,7 @@ class I6782_CreateNewMetricsTables extends Migration
      */
     public function up(): void
     {
-        Schema::create('metrics_context', function (Blueprint $table) {
+        Schema::create('metrics_context', function (Blueprint $table): void {
             $table->bigIncrements('metrics_context_id');
 
             $table->string('load_id', 255);
@@ -40,7 +40,7 @@ class I6782_CreateNewMetricsTables extends Migration
             $table->integer('metric');
         });
 
-        Schema::create('metrics_submission', function (Blueprint $table) {
+        Schema::create('metrics_submission', function (Blueprint $table): void {
             $table->bigIncrements('metrics_submission_id');
 
             $table->string('load_id', 255);
@@ -70,7 +70,7 @@ class I6782_CreateNewMetricsTables extends Migration
             $table->index(['context_id', 'submission_id', 'assoc_type', 'file_type'], 'ms_context_id_submission_id_assoc_type_file_type');
         });
 
-        Schema::create('metrics_issue', function (Blueprint $table) {
+        Schema::create('metrics_issue', function (Blueprint $table): void {
             $table->bigIncrements('metrics_issue_id');
 
             $table->string('load_id', 255);
@@ -94,7 +94,7 @@ class I6782_CreateNewMetricsTables extends Migration
             $table->index(['context_id', 'issue_id'], 'metrics_issue_context_id_issue_id');
         });
 
-        Schema::create('metrics_counter_submission_daily', function (Blueprint $table) {
+        Schema::create('metrics_counter_submission_daily', function (Blueprint $table): void {
             $table->bigIncrements('metrics_counter_submission_daily_id');
 
             $table->string('load_id', 255);
@@ -118,7 +118,7 @@ class I6782_CreateNewMetricsTables extends Migration
             $table->unique(['load_id', 'context_id', 'submission_id', 'date'], 'msd_uc_load_id_context_id_submission_id_date');
         });
 
-        Schema::create('metrics_counter_submission_monthly', function (Blueprint $table) {
+        Schema::create('metrics_counter_submission_monthly', function (Blueprint $table): void {
             $table->bigIncrements('metrics_counter_submission_monthly_id');
 
             $table->bigInteger('context_id');
@@ -139,7 +139,7 @@ class I6782_CreateNewMetricsTables extends Migration
             $table->unique(['context_id', 'submission_id', 'month'], 'msm_uc_context_id_submission_id_month');
         });
 
-        Schema::create('metrics_counter_submission_institution_daily', function (Blueprint $table) {
+        Schema::create('metrics_counter_submission_institution_daily', function (Blueprint $table): void {
             $table->bigIncrements('metrics_counter_submission_institution_daily_id');
 
             $table->string('load_id', 255);
@@ -167,7 +167,7 @@ class I6782_CreateNewMetricsTables extends Migration
             $table->unique(['load_id', 'context_id', 'submission_id', 'institution_id', 'date'], 'msid_uc_load_id_context_id_submission_id_institution_id_date');
         });
 
-        Schema::create('metrics_counter_submission_institution_monthly', function (Blueprint $table) {
+        Schema::create('metrics_counter_submission_institution_monthly', function (Blueprint $table): void {
             $table->bigIncrements('metrics_counter_submission_institution_monthly_id');
 
             $table->bigInteger('context_id');
@@ -192,7 +192,7 @@ class I6782_CreateNewMetricsTables extends Migration
             $table->unique(['context_id', 'submission_id', 'institution_id', 'month'], 'msim_uc_context_id_submission_id_institution_id_month');
         });
 
-        Schema::create('metrics_submission_geo_daily', function (Blueprint $table) {
+        Schema::create('metrics_submission_geo_daily', function (Blueprint $table): void {
             $table->bigIncrements('metrics_submission_geo_daily_id');
 
             $table->string('load_id', 255);
@@ -217,7 +217,7 @@ class I6782_CreateNewMetricsTables extends Migration
             $table->unique(['load_id', 'context_id', 'submission_id', 'country', 'region', 'city', 'date'], 'msgd_uc_load_context_submission_c_r_c_date');
         });
 
-        Schema::create('metrics_submission_geo_monthly', function (Blueprint $table) {
+        Schema::create('metrics_submission_geo_monthly', function (Blueprint $table): void {
             $table->bigIncrements('metrics_submission_geo_monthly_id');
 
             $table->bigInteger('context_id');
@@ -240,7 +240,7 @@ class I6782_CreateNewMetricsTables extends Migration
         });
 
         // Usage stats total item temporary records
-        Schema::create('usage_stats_total_temporary_records', function (Blueprint $table) {
+        Schema::create('usage_stats_total_temporary_records', function (Blueprint $table): void {
             $table->bigIncrements('usage_stats_temp_total_id');
 
             $table->dateTime('date', $precision = 0);
@@ -284,7 +284,7 @@ class I6782_CreateNewMetricsTables extends Migration
         // Usage stats unique item investigations temporary records
         // No need to consider issue_id and issue_galley_id here because
         // investigations are only relevant/calculated on submission level.
-        Schema::create('usage_stats_unique_item_investigations_temporary_records', function (Blueprint $table) {
+        Schema::create('usage_stats_unique_item_investigations_temporary_records', function (Blueprint $table): void {
             $table->bigIncrements('usage_stats_temp_unique_item_id');
 
             $table->dateTime('date', $precision = 0);
@@ -319,7 +319,7 @@ class I6782_CreateNewMetricsTables extends Migration
         // Usage stats unique item requests temporary records
         // No need to consider issue_id and issue_galley_id here because
         // requests are only relevant/calculated on submission level.
-        Schema::create('usage_stats_unique_item_requests_temporary_records', function (Blueprint $table) {
+        Schema::create('usage_stats_unique_item_requests_temporary_records', function (Blueprint $table): void {
             $table->bigIncrements('usage_stats_temp_item_id');
             $table->dateTime('date', $precision = 0);
             $table->string('ip', 255);
@@ -352,7 +352,7 @@ class I6782_CreateNewMetricsTables extends Migration
 
         // Usage stats institution temporary records
         // This table is needed because of data normalization
-        Schema::create('usage_stats_institution_temporary_records', function (Blueprint $table) {
+        Schema::create('usage_stats_institution_temporary_records', function (Blueprint $table): void {
             $table->bigIncrements('usage_stats_temp_institution_id');
 
             $table->string('load_id', 255);

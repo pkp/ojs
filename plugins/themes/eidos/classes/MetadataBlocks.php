@@ -35,7 +35,7 @@ class MetadataBlocks
             new MetadataBlock(
                 component: 'metadata-blocks.metrics',
                 title: __('plugins.themes.eidos.metrics'),
-                loader: function (Publication $publication, Submission $submission) use ($templateMgr) {
+                loader: function (Publication $publication, Submission $submission) use ($templateMgr): void {
                     $metrics = $templateMgr->getTemplateVars('metricsByType');
                     if (!$metrics) {
                         return;

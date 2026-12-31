@@ -26,7 +26,7 @@ class I7128_SectionEntityDAORefactor extends \PKP\migration\Migration
     public function up(): void
     {
         if (Schema::hasColumn('section_settings', 'setting_type')) {
-            Schema::table('section_settings', function (Blueprint $table) {
+            Schema::table('section_settings', function (Blueprint $table): void {
                 $table->dropColumn('setting_type');
             });
         }

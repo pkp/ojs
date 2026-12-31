@@ -61,7 +61,7 @@ class I12046_AssignMachineReadableRecommendationType extends BaseI12046_AssignMa
 
         DB::table('journals')
             ->orderBy('journal_id')
-            ->chunk(100, function ($contexts) use ($recommendationTypes) {
+            ->chunk(100, function ($contexts) use ($recommendationTypes): void {
                 foreach ($contexts as $context) {
                     $contextId = $context->journal_id;
 

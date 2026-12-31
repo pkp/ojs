@@ -264,7 +264,7 @@ class OAIDAO extends PKPOAIDAO
 
         // Exclude all journals that do not have OAI-PMH specifically turned on, see #pkp/pkp-lib#6503
         $excludeJournals = DB::table('journals')
-            ->whereNotIn('journal_id', function ($query) {
+            ->whereNotIn('journal_id', function ($query): void {
                 $query->select('journal_id')
                     ->from('journal_settings')
                     ->where('setting_name', 'enableOai')
@@ -280,7 +280,7 @@ class OAIDAO extends PKPOAIDAO
         $versioningJournalIds = DB::table('journal_settings')
             ->where('setting_name', '=', Context::SETTING_DOI_VERSIONING)
             ->where('setting_value', '=', '1')
-            ->whereIn('journal_id', function ($query) {
+            ->whereIn('journal_id', function ($query): void {
                 $query->select('journal_id')
                     ->from('journal_settings')
                     ->where('setting_name', '=', Context::SETTING_ENABLE_DOIS)
@@ -369,7 +369,7 @@ class OAIDAO extends PKPOAIDAO
                 ])
                 ->join('publications AS p', 'p.submission_id', '=', 'a.submission_id')
                 // Keep only the latest minor version of each major version of record.
-                ->leftJoin('publications AS p2', function ($join) {
+                ->leftJoin('publications AS p2', function ($join): void {
                     $join->on('p2.submission_id', '=', 'p.submission_id')
                         ->on('p2.version_stage', '=', 'p.version_stage')
                         ->on('p2.version_major', '=', 'p.version_major')
@@ -421,7 +421,7 @@ class OAIDAO extends PKPOAIDAO
                 'dot.oai_identifier'
             ])
             ->when(isset($journalId), function ($query) use ($journalId) {
-                return $query->join('data_object_tombstone_oai_set_objects AS tsoj', function ($join) use ($journalId) {
+                return $query->join('data_object_tombstone_oai_set_objects AS tsoj', function ($join) use ($journalId): void {
                     $join->on('tsoj.tombstone_id', '=', 'dot.tombstone_id');
                     $join->where('tsoj.assoc_type', '=', Application::ASSOC_TYPE_JOURNAL);
                     $join->where('tsoj.assoc_id', '=', (int) $journalId);
@@ -430,7 +430,7 @@ class OAIDAO extends PKPOAIDAO
                 return $query->addSelect([DB::raw('NULL AS assoc_id')]);
             })
             ->when(isset($sectionId), function ($query) use ($sectionId) {
-                return $query->join('data_object_tombstone_oai_set_objects AS tsos', function ($join) use ($sectionId) {
+                return $query->join('data_object_tombstone_oai_set_objects AS tsos', function ($join) use ($sectionId): void {
                     $join->on('tsos.tombstone_id', '=', 'dot.tombstone_id');
                     $join->where('tsos.assoc_type', '=', Application::ASSOC_TYPE_SECTION);
                     $join->where('tsos.assoc_id', '=', (int) $sectionId);
@@ -446,7 +446,7 @@ class OAIDAO extends PKPOAIDAO
                 DB::raw('NULL AS version_stage'),
             ])
             ->when(isset($set), function ($query) use ($set) {
-                return $query->where(function ($query) use ($set) {
+                return $query->where(function ($query) use ($set): void {
                     $query->where('dot.set_spec', '=', $set)
                         ->orWhere('dot.set_spec', 'like', $set . ':%');
                 });

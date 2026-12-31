@@ -17,12 +17,12 @@ class I10157_CreateAndMigrateIssueIdField extends \PKP\migration\Migration
     public function up(): void
     {
         // add the new column to publications table
-        Schema::table('publications', function (Blueprint $table) {
+        Schema::table('publications', function (Blueprint $table): void {
             $table->bigInteger('issue_id')->nullable()->after('submission_id');
         });
 
         // add the foreign key constraint and index
-        Schema::table('publications', function (Blueprint $table) {
+        Schema::table('publications', function (Blueprint $table): void {
             $table->foreign('issue_id')
                 ->references('issue_id')
                 ->on('issues')
@@ -70,7 +70,7 @@ class I10157_CreateAndMigrateIssueIdField extends \PKP\migration\Migration
      */
     public function down(): void
     {
-        Schema::table('publications', function (Blueprint $table) {
+        Schema::table('publications', function (Blueprint $table): void {
             $table->dropForeign(['issue_id']);
             $table->dropIndex('publications_issue_id_index');
             $table->dropColumn('issue_id');

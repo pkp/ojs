@@ -26,11 +26,11 @@ class I9892_FloatToDecimalColumnTypeUpdate extends \PKP\migration\Migration
      */
     public function up(): void
     {
-        Schema::table('subscription_types', function (Blueprint $table) {
+        Schema::table('subscription_types', function (Blueprint $table): void {
             $table->decimal('cost', 8, 2)->unsigned()->change();
         });
 
-        Schema::table('completed_payments', function (Blueprint $table) {
+        Schema::table('completed_payments', function (Blueprint $table): void {
             $table->decimal('amount', 8, 2)->unsigned()->change();
         });
     }
@@ -40,11 +40,11 @@ class I9892_FloatToDecimalColumnTypeUpdate extends \PKP\migration\Migration
      */
     public function down(): void
     {
-        Schema::table('subscription_types', function (Blueprint $table) {
+        Schema::table('subscription_types', function (Blueprint $table): void {
             $table->double('cost')->change();
         });
 
-        Schema::table('completed_payments', function (Blueprint $table) {
+        Schema::table('completed_payments', function (Blueprint $table): void {
             $table->double('amount')->change();
         });
     }

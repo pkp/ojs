@@ -29,7 +29,7 @@ class I1660_ReviewerRecommendations extends \APP\migration\install\ReviewerRecom
      */
     public function up(): void
     {
-        Schema::table('review_assignments', function (Blueprint $table) {
+        Schema::table('review_assignments', function (Blueprint $table): void {
             $table->bigInteger('reviewer_recommendation_id')->nullable()->after('reviewer_id');
             $table
                 ->foreign('reviewer_recommendation_id')
@@ -41,7 +41,7 @@ class I1660_ReviewerRecommendations extends \APP\migration\install\ReviewerRecom
 
         $this->seedDefaultRecommendations();
 
-        Schema::table('review_assignments', function (Blueprint $table) {
+        Schema::table('review_assignments', function (Blueprint $table): void {
             $table->dropColumn('recommendation');
         });
     }

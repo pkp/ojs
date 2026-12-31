@@ -45,7 +45,7 @@ class StatsGeoQueryBuilder extends PKPStatsGeoQueryBuilder
     protected function _getAppSpecificQuery(Builder &$q): void
     {
         if (!empty($this->issueIds)) {
-            $q->whereExists(function ($query) {
+            $q->whereExists(function ($query): void {
                 $query->select(DB::raw(1))
                     ->from('publications as p')
                     ->whereRaw('p.submission_id = metrics_submission_geo_monthly.' . PKPStatisticsHelper::STATISTICS_DIMENSION_SUBMISSION_ID)

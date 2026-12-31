@@ -187,7 +187,7 @@ class DAO extends EntityDAO implements \PKP\plugins\PKPPubIdPluginDAO
             ->orderBy('o.seq')
             ->select('i.issue_id')
             ->get();
-        $results->each(function ($item, $key) use ($contextId) {
+        $results->each(function ($item, $key) use ($contextId): void {
             $newSeq = $key + 1;
             DB::table('custom_issue_orders')
                 ->updateOrInsert(

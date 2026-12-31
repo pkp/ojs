@@ -26,18 +26,18 @@ class I7129_IssueEntityDAORefactor extends \PKP\migration\Migration
     public function up(): void
     {
         // Remove deprecated setting_type requirement
-        Schema::table('issue_settings', function (Blueprint $table) {
+        Schema::table('issue_settings', function (Blueprint $table): void {
             $table->string('setting_type', 6)->nullable()->change();
         });
 
         // Move current issue status from Issue to Journal
-        Schema::table('journals', function (Blueprint $table) {
+        Schema::table('journals', function (Blueprint $table): void {
             $table->bigInteger('current_issue_id')->nullable()->default(null);
             $table->foreign('current_issue_id')->references('issue_id')->on('issues')->onDelete('set null');
             $table->index(['current_issue_id'], 'journals_current_issue_id');
         });
         $this->transferCurrentStatusToJournal();
-        Schema::table('issues', function (Blueprint $table) {
+        Schema::table('issues', function (Blueprint $table): void {
             $table->dropColumn('current');
         });
     }
@@ -48,16 +48,16 @@ class I7129_IssueEntityDAORefactor extends \PKP\migration\Migration
     public function down(): void
     {
         // Restore deprecated setting_type requirement
-        Schema::table('issue_settings', function (Blueprint $table) {
+        Schema::table('issue_settings', function (Blueprint $table): void {
             $table->string('setting_type', 6)->change();
         });
 
         // Move current issue status back to Issue from Journal
-        Schema::table('issues', function (Blueprint  $table) {
+        Schema::table('issues', function (Blueprint  $table): void {
             $table->smallInteger('current')->default(0);
         });
         $this->transferCurrentStatusToIssue();
-        Schema::table('journals', function (Blueprint $table) {
+        Schema::table('journals', function (Blueprint $table): void {
             $table->dropForeign('journals_current_issue_id_foreign');
             $table->dropColumn('current_issue_id');
         });

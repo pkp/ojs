@@ -221,7 +221,7 @@ class Repository extends \PKP\doi\Repository
         // Peer reviews
         if ($context->isDoiTypeEnabled(self::TYPE_PEER_REVIEW)) {
             $reviewAssignments = Repo::publication()->getCompletedReviewAssignments($publicationIds);
-            $reviewAssignments->each(function (ReviewAssignment $reviewAssignment) use ($context, $doiIds) {
+            $reviewAssignments->each(function (ReviewAssignment $reviewAssignment) use ($context, $doiIds): void {
                 $reviewAssignmentDoiId = $reviewAssignment->getData('doiId');
                 if (!empty($reviewAssignmentDoiId)) {
                     $doiIds->add($reviewAssignmentDoiId);
@@ -267,7 +267,7 @@ class Repository extends \PKP\doi\Repository
         // Peer reviews
         if ($context->isDoiTypeEnabled(self::TYPE_PEER_REVIEW)) {
             $reviewAssignments = Repo::publication()->getCompletedReviewAssignments([$publication->getId()]);
-            $reviewAssignments->each(function (ReviewAssignment $reviewAssignment) use ($doiIds) {
+            $reviewAssignments->each(function (ReviewAssignment $reviewAssignment) use ($doiIds): void {
                 $reviewAssignmentDoiId = $reviewAssignment->getData('doiId');
                 if (!empty($reviewAssignmentDoiId)) {
                     $doiIds->add($reviewAssignmentDoiId);

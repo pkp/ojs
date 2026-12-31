@@ -29,7 +29,7 @@ class I6895_Institutions extends Migration
     {
         // Requires that institution tables are already there
         // Add the new column institution_id to the table institutional_subscriptions
-        Schema::table('institutional_subscriptions', function (Blueprint $table) {
+        Schema::table('institutional_subscriptions', function (Blueprint $table): void {
             $table->bigInteger('institution_id')->default(0);
         });
 
@@ -64,12 +64,12 @@ class I6895_Institutions extends Migration
         Schema::drop('institutional_subscription_ip');
 
         // Drop column institution_name form institutional_subscriptions
-        Schema::table('institutional_subscriptions', function (Blueprint $table) {
+        Schema::table('institutional_subscriptions', function (Blueprint $table): void {
             $table->dropColumn('institution_name');
         });
 
         // Create the foreign key constraint (now that the values are correct and match the IDs in the parent table)
-        Schema::table('institutional_subscriptions', function (Blueprint $table) {
+        Schema::table('institutional_subscriptions', function (Blueprint $table): void {
             $table->foreign('institution_id')->references('institution_id')->on('institutions')->onDelete('cascade');
             $table->index(['institution_id'], 'institutional_subscriptions_institution_id');
         });
