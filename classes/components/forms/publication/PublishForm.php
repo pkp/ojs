@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @file classes/components/form/publication/PublishForm.php
  *
@@ -18,11 +19,11 @@
 namespace APP\components\forms\publication;
 
 use APP\facades\Repo;
+use Carbon\Carbon;
 use PKP\components\forms\FieldHTML;
 use PKP\components\forms\FormComponent;
 use PKP\core\Core;
-use PKP\core\PKPString;
-use PKP\facades\Locale;
+use PKP\core\enums\DateFormat;
 
 class PublishForm extends FormComponent
 {
@@ -73,13 +74,10 @@ class PublishForm extends FormComponent
             // If a publication date has already been set and the date has passed this will
             // be published immediately regardless of the issue assignment
             if ($publication->getData('datePublished') && $publication->getData('datePublished') <= Core::getCurrentDate()) {
-                $dateFormatLong = PKPString::convertStrftimeFormat($submissionContext->getLocalizedDateFormatLong());
                 $msg = __(
                     'publication.publish.confirmation.datePublishedInPast',
                     [
-                        'datePublished' => (new \Carbon\Carbon($publication->getData('datePublished')))
-                            ->locale(Locale::getLocale())
-                            ->translatedFormat($dateFormatLong),
+                        'datePublished' => Carbon::pkpParse($publication->getData('datePublished'))?->pkpFormat(DateFormat::DATE_LONG, $submissionContext),
                     ]
                 );
                 $submitLabel = __('publication.publish');

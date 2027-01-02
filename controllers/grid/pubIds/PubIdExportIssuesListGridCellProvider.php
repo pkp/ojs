@@ -19,6 +19,7 @@ namespace APP\controllers\grid\pubIds;
 use APP\core\Application;
 use APP\issue\Issue;
 use APP\plugins\PubObjectsExportPlugin;
+use Carbon\Carbon;
 use PKP\controllers\grid\DataObjectGridCellProvider;
 use PKP\controllers\grid\GridHandler;
 use PKP\core\PKPApplication;
@@ -115,7 +116,8 @@ class PubIdExportIssuesListGridCellProvider extends DataObjectGridCellProvider
             case 'identification':
                 return ['label' => ''];
             case 'published':
-                return ['label' => $publishedIssue->getDatePublished()];
+                $datePublished = $publishedIssue->getDatePublished();
+                return ['label' => Carbon::pkpParse($datePublished)?->pkpFormat() ?? ''];
             case 'pubId':
                 return ['label' => $publishedIssue->getStoredPubId($this->_plugin->getPubIdType())];
             case 'status':
