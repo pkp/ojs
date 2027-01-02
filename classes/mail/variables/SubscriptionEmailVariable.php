@@ -19,6 +19,8 @@ namespace APP\mail\variables;
 use APP\facades\Repo;
 use APP\journal\Journal;
 use APP\subscription\Subscription;
+use Carbon\Carbon;
+use PKP\core\enums\DateFormat;
 use PKP\core\PKPString;
 use PKP\mail\Mailable;
 use PKP\mail\variables\Variable;
@@ -62,11 +64,13 @@ class SubscriptionEmailVariable extends Variable
     public function values(string $locale): array
     {
         $context = $this->getContext();
+        $dateEnd = $this->subscription->getDateEnd();
+
         return
         [
             self::SUBSCRIBER_DETAILS => PKPString::stripUnsafeHtml($this->subscriber->getSignature($locale) ?? ''),
             self::SUBSCRIPTION_SIGNATURE => $this->getSubscriptionSignature($context),
-            self::EXPIRY_DATE => $this->subscription->getDateEnd(),
+            self::EXPIRY_DATE => Carbon::pkpParse($dateEnd)?->pkpFormat(DateFormat::DATE_SHORT, $context, $locale),
             self::MEMBERSHIP => htmlspecialchars($this->subscription->getMembership()),
         ];
     }

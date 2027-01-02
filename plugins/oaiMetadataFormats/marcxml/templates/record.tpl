@@ -13,7 +13,7 @@
 	xsi:schemaLocation="http://www.loc.gov/MARC21/slim https://www.loc.gov/standards/marcxml/schema/MARC21slim.xsd">
 	<leader>     nmb a2200000Iu 4500</leader>
 	{if $publication->getData('datePublished')}
-		<controlfield tag="008">"{$publication->getData('datePublished')|strtotime|date_format:"%y%m%d %Y"}                        eng  "</controlfield>
+		<controlfield tag="008">"{$publication->getData('datePublished')|date_format:"ymd Y"}                        eng  "</controlfield>
 	{/if}
 	{if $publication->getOnlineIssn($journal)}
 		<datafield tag="022" ind1="#" ind2="#">
