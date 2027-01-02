@@ -18,11 +18,11 @@ namespace APP\controllers\grid\issues;
 
 use APP\core\Application;
 use APP\issue\Issue;
+use Carbon\Carbon;
 use PKP\controllers\grid\GridCellProvider;
 use PKP\controllers\grid\GridColumn;
 use PKP\controllers\grid\GridHandler;
 use PKP\core\PKPString;
-use PKP\facades\Locale;
 use PKP\linkAction\LinkAction;
 use PKP\linkAction\request\AjaxModal;
 
@@ -90,7 +90,7 @@ class IssueGridCellProvider extends GridCellProvider
                 return ['label' => '']; // Title returned as action
             case 'published':
                 $datePublished = $issue->getDatePublished();
-                return ['label' => $datePublished ? (new \Carbon\Carbon($datePublished))->locale(Locale::getLocale())->translatedFormat($this->dateFormatShort) : ''];
+                return ['label' => Carbon::pkpParse($datePublished)?->pkpFormat($this->dateFormatShort) ?? ''];
             case 'numArticles':
                 return ['label' => $issue->getNumArticles()];
             default: assert(false);

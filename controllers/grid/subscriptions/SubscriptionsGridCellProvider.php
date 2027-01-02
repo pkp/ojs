@@ -19,6 +19,7 @@ namespace APP\controllers\grid\subscriptions;
 use APP\facades\Repo;
 use APP\subscription\IndividualSubscription;
 use APP\subscription\InstitutionalSubscription;
+use Carbon\Carbon;
 use PKP\controllers\grid\GridCellProvider;
 use PKP\controllers\grid\GridColumn;
 
@@ -59,9 +60,11 @@ class SubscriptionsGridCellProvider extends GridCellProvider
             case 'status':
                 return ['label' => $subscription->getStatusString()];
             case 'dateStart':
-                return ['label' => $subscription->getDateStart()];
+                $dateStart = $subscription->getDateStart();
+                return ['label' => Carbon::pkpParse($dateStart)?->pkpFormat() ?? ''];
             case 'dateEnd':
-                return ['label' => $subscription->getDateEnd()];
+                $dateEnd = $subscription->getDateEnd();
+                return ['label' => Carbon::pkpParse($dateEnd)?->pkpFormat() ?? ''];
             case 'referenceNumber':
                 return ['label' => $subscription->getReferenceNumber()];
         }
